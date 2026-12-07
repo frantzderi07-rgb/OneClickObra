@@ -28,6 +28,8 @@ export default function PostJobPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [savedLocally, setSavedLocally] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
+  const [formError, setFormError] = useState('');
 
   const update = (field: keyof typeof form, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -35,7 +37,29 @@ export default function PostJobPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFormError('');
     if (!user) return;
+    if (honeypot.trim()) {
+      setFormError('Publicação bloqueada pela verificação anti-spam.');
+      return;
+    }
+    if (form.title.trim().length < 5) {
+      setFormError('Informe um título com pelo menos 5 caracteres.');
+      return;
+    }
+    if (form.description.trim().length < 15) {
+      setFormError('Descreva os detalhes do serviço (mínimo de 15 caracteres).');
+      return;
+    }
+    if (!form.state || !form.city.trim()) {
+      setFormError('Selecione o estado e a cidade da obra.');
+      return;
+    }
+    const phoneDigits = form.company_phone.replace(/\D/g, '');
+    if (form.company_phone.trim() && phoneDigits.length < 10) {
+      setFormError('Informe um telefone/WhatsApp válido com DDD.');
+      return;
+    }
     setSubmitting(true);
     const [cityName, cityState] = form.city.split(' - ');
     const job = {
@@ -127,6 +151,17 @@ export default function PostJobPage() {
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="card p-6 sm:p-8 space-y-5">
+            <div className="hidden" aria-hidden="true">
+              <label htmlFor="job-website">Website</label>
+              <input
+                id="job-website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+              />
+            </div>
             <div>
               <label className="mb-1.5 block text-sm font-medium text-navy-700">Nome da empresa / contratante</label>
               <input
@@ -228,6 +263,12 @@ export default function PostJobPage() {
                 />
               </div>
             </div>
+
+            {formError && (
+              <div role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
+                {formError}
+              </div>
+            )}
 
             <button type="submit" disabled={submitting} className="btn-primary w-full">
               <Briefcase size={18} /> {submitting ? 'Publicando...' : 'Publicar Vaga'}

@@ -102,7 +102,7 @@ export default function ProfessionalCard({ professional: p }: ProfessionalCardPr
           {p.avg_rating !== null ? (
             <StarRating rating={p.avg_rating} count={p.review_count} />
           ) : (
-            <span className="text-xs text-gray-400">Sem avaliações</span>
+            <span className="text-xs text-slate-600">Sem avaliações</span>
           )}
           <span className="text-xs font-semibold text-navy-600">
             {p.experience_years ?? 0} anos de experiência

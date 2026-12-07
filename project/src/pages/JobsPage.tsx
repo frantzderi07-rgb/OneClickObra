@@ -221,7 +221,7 @@ export default function JobsPage({ initialSpecialty = 'all', initialCity = 'all'
               <div className="grid gap-4 md:grid-cols-2">
                 {opportunityModels.map((model, index) => (
                   <article key={model.title} className="group relative isolate flex min-h-56 flex-col justify-end overflow-hidden rounded-2xl p-5 text-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg motion-safe:animate-slide-up" style={{ animationDelay: `${index * 100}ms` }}>
-                    <img src={model.image} alt="" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                    <img src={model.image} alt={model.title} loading="lazy" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                     <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950/95 via-navy-950/40 to-transparent" />
                     <span className="mb-auto self-start rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold text-navy-800">Modelo de Oportunidade</span>
                     <span className="text-xs font-semibold text-orange-300">{model.specialty}</span>

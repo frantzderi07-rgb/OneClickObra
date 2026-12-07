@@ -13,7 +13,10 @@ export type Page =
   | { name: 'about' }
   | { name: 'partners' }
   | { name: 'dashboard' }
-  | { name: 'reset-password' };
+  | { name: 'reset-password' }
+  | { name: 'privacy' }
+  | { name: 'terms' }
+  | { name: 'not-found' };
 
 interface NavContextValue {
   page: Page;
@@ -35,7 +38,9 @@ function pageFromPath(pathname: string): Page {
   if (path === '/parceiros') return { name: 'partners' };
   if (path === '/painel') return { name: 'dashboard' };
   if (path === '/redefinir-senha') return { name: 'reset-password' };
-  return { name: 'home' };
+  if (path === '/privacidade' || path === '/politica-de-privacidade') return { name: 'privacy' };
+  if (path === '/termos' || path === '/termos-de-uso') return { name: 'terms' };
+  return { name: 'not-found' };
 }
 
 function pathFromPage(page: Page): string {
@@ -53,6 +58,9 @@ function pathFromPage(page: Page): string {
     case 'partners': return '/parceiros';
     case 'dashboard': return '/painel';
     case 'reset-password': return '/redefinir-senha';
+    case 'privacy': return '/privacidade';
+    case 'terms': return '/termos';
+    case 'not-found': return window.location.pathname || '/404';
   }
 }
 

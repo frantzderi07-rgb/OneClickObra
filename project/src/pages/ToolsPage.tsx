@@ -604,6 +604,8 @@ export default function ToolsPage() {
                   <img
                     src={card.image}
                     alt={card.alt}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                   <span className="absolute left-3 top-3 rounded-full bg-slate-900/85 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-xs">

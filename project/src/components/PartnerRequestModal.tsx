@@ -55,6 +55,7 @@ export default function PartnerRequestModal({
   const [tier, setTier] = useState(initialTier);
   const [message, setMessage] = useState('');
   const [sent, setSent] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const partnerNumber = (import.meta.env.VITE_WHATSAPP_PARTNERS_NUMBER || whatsappAssistantNumber).replace(/\D/g, '');
@@ -65,6 +66,14 @@ export default function PartnerRequestModal({
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     setError('');
+    if (honeypot.trim()) {
+      setError('Solicitação bloqueada pela verificação anti-spam.');
+      return;
+    }
+    if (!name.trim() || !organization.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setError('Preencha nome, empresa e um e-mail válido.');
+      return;
+    }
     const cnpjDigits = cnpj.replace(/\D/g, '');
     const phoneDigits = phone.replace(/\D/g, '');
     const locationMatch = cityState.trim().match(/^(.+?)\s*[-,]\s*([A-Za-z]{2})$/);
@@ -133,6 +142,17 @@ export default function PartnerRequestModal({
             <h2 id="partner-contact-title" className="mt-2 pr-8 font-display text-2xl font-bold text-navy-900">Vamos conversar sobre parceria</h2>
             <p className="mt-1 text-sm text-slate-600">Conte um pouco sobre sua empresa. Os campos marcados são obrigatórios.</p>
             <form onSubmit={(event) => void submit(event)} className="mt-5 grid gap-4 sm:grid-cols-2">
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="partner-website">Website</label>
+                <input
+                  id="partner-website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(event) => setHoneypot(event.target.value)}
+                />
+              </div>
               <label className="block text-sm font-medium text-navy-700">Seu nome<input required maxLength={120} value={name} onChange={(event) => setName(event.target.value)} className="input-field mt-1" /></label>
               <label className="block text-sm font-medium text-navy-700">Loja ou organização<input required maxLength={120} value={organization} onChange={(event) => setOrganization(event.target.value)} className="input-field mt-1" /></label>
               <label className="block text-sm font-medium text-navy-700">E-mail para retorno<input type="email" required autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} className="input-field mt-1" /></label>

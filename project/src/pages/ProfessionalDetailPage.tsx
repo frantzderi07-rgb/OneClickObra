@@ -189,7 +189,7 @@ export default function ProfessionalDetailPage({ id }: ProfessionalDetailPagePro
                   ))}
                 </div>
               ) : (
-                <p className="mt-3 text-sm text-gray-400">Ainda não há fotos no portfólio.</p>
+                <p className="mt-3 text-sm text-slate-600">Ainda não há fotos no portfólio.</p>
               )}
             </div>
 
@@ -211,7 +211,7 @@ export default function ProfessionalDetailPage({ id }: ProfessionalDetailPagePro
                   ))}
                 </div>
               ) : (
-                <p className="mt-3 text-sm text-gray-400">Ainda não há avaliações para este profissional.</p>
+                <p className="mt-3 text-sm text-slate-600">Ainda não há avaliações para este profissional.</p>
               )}
             </div>
           </div>

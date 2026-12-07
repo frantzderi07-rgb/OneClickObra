@@ -135,6 +135,9 @@ export default function PageHero({
               <img
                 src={resolvedSrc}
                 alt={resolvedAlt}
+                width={1200}
+                height={720}
+                decoding="async"
                 className="h-48 w-full object-cover sm:h-56 lg:h-60"
               />
               <span className="absolute bottom-3 left-3 rounded-full border border-white/15 bg-slate-900/80 px-3 py-1 text-[11px] font-semibold tracking-wide text-slate-200 backdrop-blur-sm">

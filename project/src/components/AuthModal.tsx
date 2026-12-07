@@ -54,6 +54,7 @@ export default function AuthModal({
   const [cnpj, setCnpj] = useState('');
   const [available, setAvailable] = useState(true);
   const [acceptedTerms, setAcceptedTerms] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState('');
   const [pendingCheckoutUserId, setPendingCheckoutUserId] = useState<string | null>(null);
@@ -151,6 +152,18 @@ export default function AuthModal({
     e.preventDefault();
     setError(null);
     setSuccess('');
+
+    if (honeypot.trim()) {
+      setError('Solicitação bloqueada pela verificação anti-spam.');
+      return;
+    }
+
+    const normalizedEmail = email.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+      setError('Informe um endereço de e-mail válido.');
+      return;
+    }
+
     setLoading(true);
     try {
       if (mode === 'recovery') {
@@ -177,8 +190,8 @@ export default function AuthModal({
             setError('Informe seu nome completo ou o nome da sua empresa.');
             return;
           }
-          if (!phone.trim()) {
-            setError('Informe seu WhatsApp para continuar.');
+          if (phone.replace(/\D/g, '').length < 10) {
+            setError('Informe um WhatsApp válido com DDD.');
             return;
           }
 
@@ -326,6 +339,17 @@ export default function AuthModal({
           )}
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+            <div className="hidden" aria-hidden="true">
+              <label htmlFor="auth-company-website">Site da empresa</label>
+              <input
+                id="auth-company-website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+              />
+            </div>
             {mode === 'signup' && (
               <>
                 {!isProExpressSignup && userType === 'professional' && (
@@ -444,7 +468,31 @@ export default function AuthModal({
               )}
               <label className="flex items-start gap-2 text-sm text-gray-600">
                 <input required type="checkbox" checked={acceptedTerms} onChange={(e) => setAcceptedTerms(e.target.checked)} className="mt-0.5 h-4 w-4 accent-orange-500" />
-                <span>Li e concordo com os Termos de Uso e Política de Privacidade (LGPD).</span>
+                <span>
+                  Li e concordo com os{' '}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      navigate({ name: 'terms' });
+                    }}
+                    className="font-semibold text-[#D94E28] underline underline-offset-2 hover:text-[#BF411F]"
+                  >
+                    Termos de Uso
+                  </button>{' '}
+                  e a{' '}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      navigate({ name: 'privacy' });
+                    }}
+                    className="font-semibold text-[#D94E28] underline underline-offset-2 hover:text-[#BF411F]"
+                  >
+                    Política de Privacidade (LGPD)
+                  </button>
+                  .
+                </span>
               </label>
             </>}
             {mode === 'signin' && <button type="button" onClick={() => { setMode('recovery'); setError(null); setSuccess(''); }} className="text-sm font-semibold text-orange-600 hover:text-orange-700">Esqueci minha senha</button>}

@@ -89,12 +89,21 @@ export default function CommunityFeed() {
   const authorName = profile?.full_name || 'Profissional da comunidade';
   const visitorId = user?.id ?? 'OneClickObra-visitor';
   const canPublish = profile?.user_type === 'professional';
+  const [honeypot, setHoneypot] = useState('');
 
   const handlePublish = async (event: React.FormEvent) => {
     event.preventDefault();
     setError('');
+    if (honeypot.trim()) {
+      setError('Publicação bloqueada pela verificação anti-spam.');
+      return;
+    }
     if (!canPublish) {
       setAuthOpen(true);
+      return;
+    }
+    if (form.title.trim().length < 4 || form.description.trim().length < 10) {
+      setError('Preencha um título e uma descrição válida.');
       return;
     }
     if (!form.city.trim() || !form.state) {
@@ -218,6 +227,17 @@ export default function CommunityFeed() {
 
         {canPublish ? (
           <form onSubmit={handlePublish} className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+            <div className="hidden" aria-hidden="true">
+              <label htmlFor="community-website">Website</label>
+              <input
+                id="community-website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(event) => setHoneypot(event.target.value)}
+              />
+            </div>
             <h3 className="font-display text-lg font-bold text-navy-900">Compartilhe um serviço recente</h3>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <label className="text-sm font-medium text-navy-700">Título do serviço

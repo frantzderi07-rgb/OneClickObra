@@ -767,12 +767,12 @@ export default function DashboardPage() {
                 <div className="card p-6">
                   <h2 className="font-display text-lg font-bold text-navy-900">Fotos do portfólio ({portfolioPhotos.length})</h2>
                   {portfolioPhotos.length === 0 ? (
-                    <p className="mt-3 text-sm text-gray-400">Ainda não há fotos. Adicione fotos de suas obras para destacar seu trabalho.</p>
+                    <p className="mt-3 text-sm text-slate-600">Ainda não há fotos. Adicione fotos de suas obras para destacar seu trabalho.</p>
                   ) : (
                     <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
                       {portfolioPhotos.map((photo) => (
                         <div key={photo.id} className="group relative aspect-square overflow-hidden rounded-xl bg-gray-100">
-                          <img src={photo.image_url} alt={photo.caption ?? ''} className="h-full w-full object-cover" />
+                          <img src={photo.image_url} alt={photo.caption || 'Foto de obra do portfólio'} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                           {photo.caption && (
                             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-2">
                               <p className="text-[10px] text-white line-clamp-2">{photo.caption}</p>
@@ -856,7 +856,7 @@ export default function DashboardPage() {
                         <div className="mt-4 border-t border-gray-100 pt-4">
                           <p className="text-xs font-semibold text-navy-700">Candidaturas ({apps.length})</p>
                           {apps.length === 0 ? (
-                            <p className="mt-2 text-sm text-gray-400">Nenhuma candidatura ainda.</p>
+                            <p className="mt-2 text-sm text-slate-600">Nenhuma candidatura ainda.</p>
                           ) : (
                             <div className="mt-3 space-y-3">
                               {apps.map((app) => (

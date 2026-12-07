@@ -23,7 +23,7 @@ const RECOMMENDED_TOOLS: ToolProduct[] = [
     title: 'Nível a Laser Autonivelante Linhas Cruzadas',
     price: 'A partir de R$ 189,90',
     coupon: 'PRONTO10',
-    image: 'https://unsplash.com',
+    image: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=640&q=80',
     fallbackGradient: 'from-amber-500 to-orange-600',
     mlUrl: 'https://mercadolivre.com.br',
     amazonUrl: 'https://amazon.com.br',
@@ -36,7 +36,7 @@ const RECOMMENDED_TOOLS: ToolProduct[] = [
     title: 'Furadeira / Parafusadeira de Impacto Bivolt',
     price: 'A partir de R$ 249,90',
     coupon: 'OBRA15',
-    image: 'https://unsplash.com',
+    image: 'https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=640&q=80',
     fallbackGradient: 'from-slate-700 to-slate-900',
     mlUrl: 'https://mercadolivre.com.br',
     amazonUrl: 'https://amazon.com.br',
@@ -49,7 +49,7 @@ const RECOMMENDED_TOOLS: ToolProduct[] = [
     title: 'Trena Digital a Laser 40m Alta Precisão',
     price: 'A partir de R$ 139,90',
     coupon: 'MEDIDA10',
-    image: 'https://unsplash.com',
+    image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=640&q=80',
     fallbackGradient: 'from-blue-600 to-indigo-800',
     mlUrl: 'https://mercadolivre.com.br',
     amazonUrl: 'https://amazon.com.br',
@@ -62,7 +62,7 @@ const RECOMMENDED_TOOLS: ToolProduct[] = [
     title: 'Kit EPI Completo (Capacete, Óculos, Luvas e Protetor)',
     price: 'A partir de R$ 89,90',
     coupon: 'SEGURANCA10',
-    image: 'https://unsplash.com',
+    image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=640&q=80',
     fallbackGradient: 'from-emerald-600 to-teal-800',
     mlUrl: 'https://mercadolivre.com.br',
     amazonUrl: 'https://amazon.com.br',
@@ -136,7 +136,9 @@ export const RecommendedTools: React.FC = () => {
               <div className={`relative h-44 w-full bg-gradient-to-br ${tool.fallbackGradient} overflow-hidden`}>
                 <img
                   src={tool.image}
-                  alt=""
+                  alt={tool.title}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                   onError={(e) => {
                     e.currentTarget.style.display = 'none';
@@ -149,7 +151,7 @@ export const RecommendedTools: React.FC = () => {
 
               {/* Enfòmasyon Pwodwi */}
               <div className="p-5">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
                   {tool.category}
                 </p>
                 <h3 className="font-bold text-slate-900 text-base mt-1.5 line-clamp-2 min-h-[3rem]">
@@ -259,7 +261,8 @@ export const ServicePriceReference: React.FC = () => {
   // Voye kalkil la dirèkteman sou WhatsApp (1 klik)
   const handleSendWhatsApp = () => {
     const text = `Olá! Fiz uma simulação na *OneClickObra*:%0A%0A🛠️ *Serviço:* ${selectedService.service}%0A📐 *Quantidade:* ${quantity} ${selectedService.unit}%0A💰 *Estimativa de Mão de Obra:* R$ ${estimatedMin.toLocaleString('pt-BR')} a R$ ${estimatedMax.toLocaleString('pt-BR')}%0A%0AGostaria de solicitar um orçamento!`;
-    window.open(`https://wa.me{text}`, '_blank');
+    const whatsappNumber = '5567996936753';
+    window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -333,7 +336,7 @@ export const ServicePriceReference: React.FC = () => {
           </div>
 
           <div className="bg-slate-900 text-white rounded-2xl p-4 flex flex-col justify-center">
-            <span className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
+            <span className="text-[11px] uppercase tracking-wider text-slate-600 font-semibold">
               Estimativa de Mão de Obra
             </span>
             <p className="text-lg md:text-xl font-extrabold text-orange-400 mt-0.5">
@@ -361,7 +364,7 @@ export const ServicePriceReference: React.FC = () => {
       {/* 3. Tablo Preços Médios de Serviços (Pi Rich ak Bouton Simular) */}
       <div className="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm">
         <div className="p-6 border-b border-slate-100">
-          <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-600">
             REFERÊNCIA PARA PLANEJAR
           </p>
           <h3 className="text-xl font-bold text-slate-900 mt-0.5">

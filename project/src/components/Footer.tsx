@@ -84,11 +84,27 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-slate-800 pt-6 text-center text-xs text-slate-400 sm:text-left">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-800 pt-6 text-center text-xs text-slate-400 sm:flex-row sm:text-left">
           <p>
             © 2026 OneClickObra — Todos os direitos reservados. Proibida a reprodução sem
             autorização.
           </p>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={() => handleNav({ name: 'privacy' })}
+              className="text-slate-300 underline-offset-4 transition hover:text-[#F97316] hover:underline"
+            >
+              Política de Privacidade (LGPD)
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNav({ name: 'terms' })}
+              className="text-slate-300 underline-offset-4 transition hover:text-[#F97316] hover:underline"
+            >
+              Termos de Uso
+            </button>
+          </div>
         </div>
       </div>
     </footer>

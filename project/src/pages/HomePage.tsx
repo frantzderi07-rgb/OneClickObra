@@ -12,7 +12,7 @@ import {
 import { useNav, type Page } from '@/lib/nav';
 
 const SALON_MODERNE_SRC =
-  'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85';
+  'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80';
 
 interface PillarCard {
   badge: string;
@@ -111,6 +111,10 @@ export default function HomePage() {
               <img
                 src={SALON_MODERNE_SRC}
                 alt="Sala moderna com sofá em L, painel de madeira e cozinha integrada na OneClickObra"
+                width={1200}
+                height={800}
+                decoding="async"
+                fetchPriority="high"
                 className="h-72 w-full object-cover sm:h-96 lg:h-[430px]"
               />
 

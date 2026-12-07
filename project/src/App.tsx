@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { AuthProvider } from './lib/auth';
 import { NavProvider, useNav } from './lib/nav';
 import * as queries from './lib/queries';
@@ -6,24 +6,118 @@ import type { Job, ProfessionalWithStats } from './lib/types';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
-import ProfessionalsPage from './pages/ProfessionalsPage';
-import ProfessionalDetailPage from './pages/ProfessionalDetailPage';
-import JobsPage from './pages/JobsPage';
-import JobDetailPage from './pages/JobDetailPage';
-import PostJobPage from './pages/PostJobPage';
-import DashboardPage from './pages/DashboardPage';
-import LearnPage from './pages/LearnPage';
-import AboutPage from './pages/AboutPage';
-import PartnersPage from './pages/PartnersPage';
-import ToolsPage from './pages/ToolsPage';
-import CommunityPage from './pages/CommunityPage';
-import ResetPasswordPage from './pages/ResetPasswordPage';
 import WhatsAppAssistantButton from './components/WhatsAppAssistantButton';
+import CookieConsentBanner from './components/CookieConsentBanner';
+import AnalyticsManager from './components/AnalyticsManager';
+
+const ProfessionalsPage = lazy(() => import('./pages/ProfessionalsPage'));
+const ProfessionalDetailPage = lazy(() => import('./pages/ProfessionalDetailPage'));
+const JobsPage = lazy(() => import('./pages/JobsPage'));
+const JobDetailPage = lazy(() => import('./pages/JobDetailPage'));
+const PostJobPage = lazy(() => import('./pages/PostJobPage'));
+const DashboardPage = lazy(() => import('./pages/DashboardPage'));
+const LearnPage = lazy(() => import('./pages/LearnPage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const PartnersPage = lazy(() => import('./pages/PartnersPage'));
+const ToolsPage = lazy(() => import('./pages/ToolsPage'));
+const CommunityPage = lazy(() => import('./pages/CommunityPage'));
+const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage'));
+const LegalPage = lazy(() => import('./pages/LegalPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+
+function PageFallback() {
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div className="h-64 animate-pulse rounded-2xl border border-stone-200 bg-[#FFFDF9]" />
+    </div>
+  );
+}
+
+const PAGE_META: Record<string, { title: string; description: string }> = {
+  home: {
+    title: 'OneClickObra — Quem entende de obra, encontra na OneClickObra',
+    description: 'Conecte-se a profissionais verificados, vagas de obra, ferramentas de orçamento e capacitação técnica em todo o Brasil.',
+  },
+  professionals: {
+    title: 'Profissionais da Construção | OneClickObra',
+    description: 'Encontre pedreiros, eletricistas, encanadores, engenheiros e arquitetos avaliados perto da sua obra.',
+  },
+  'professional-detail': {
+    title: 'Perfil Profissional | OneClickObra',
+    description: 'Veja portfólio, avaliações reais e solicite orçamento direto pelo WhatsApp na OneClickObra.',
+  },
+  jobs: {
+    title: 'Vagas e Oportunidades de Obra | OneClickObra',
+    description: 'Confira frentes de trabalho, reformas e projetos abertos na construção civil em todo o Brasil.',
+  },
+  'job-detail': {
+    title: 'Detalhes da Vaga | OneClickObra',
+    description: 'Veja os detalhes da oportunidade e envie sua proposta pela OneClickObra.',
+  },
+  'post-job': {
+    title: 'Publicar Vaga ou Orçamento | OneClickObra',
+    description: 'Divulgue sua obra gratuitamente e receba propostas de profissionais qualificados.',
+  },
+  learn: {
+    title: 'Aprender e Certificados | OneClickObra',
+    description: 'Estude resumos técnicos práticos, faça avaliações rápidas e emita seu selo digital OneClickObra.',
+  },
+  tools: {
+    title: 'Ferramentas da Obra e Orçamento PDF | OneClickObra',
+    description: 'Calculadora de materiais por m², gerador de orçamento em PDF, checklist técnico e diário de obra.',
+  },
+  community: {
+    title: 'Comunidade e Clube de Descontos | OneClickObra',
+    description: 'Compartilhe obras reais, troque experiências técnicas e resgate cupons exclusivos com parceiros.',
+  },
+  about: {
+    title: 'Sobre a OneClickObra | Missão, Visão e LGPD',
+    description: 'Conheça a história da OneClickObra, nossos valores, gestão e compromisso com a transparência na construção civil.',
+  },
+  partners: {
+    title: 'Parceiros e Empresas | OneClickObra',
+    description: 'Seja uma loja ou empresa parceira da OneClickObra e conecte sua marca às obras da região.',
+  },
+  dashboard: {
+    title: 'Painel da Conta | OneClickObra',
+    description: 'Gerencie seu perfil, portfólio, vagas, candidaturas e assinatura OneClickObra PRO.',
+  },
+  'reset-password': {
+    title: 'Redefinir Senha | OneClickObra',
+    description: 'Atualize sua senha de acesso com segurança na OneClickObra.',
+  },
+  privacy: {
+    title: 'Política de Privacidade (LGPD) | OneClickObra',
+    description: 'Saiba como a OneClickObra protege e trata seus dados pessoais conforme a LGPD (Lei nº 13.709/2018).',
+  },
+  terms: {
+    title: 'Termos de Uso e Condições Gerais | OneClickObra',
+    description: 'Leia os Termos de Uso e as diretrizes da plataforma OneClickObra.',
+  },
+  'not-found': {
+    title: 'Página não encontrada (404) | OneClickObra',
+    description: 'A página solicitada não foi encontrada na OneClickObra. Volte ao início ou busque profissionais.',
+  },
+};
 
 function AppContent() {
   const { page } = useNav();
   const [professionals, setProfessionals] = useState<ProfessionalWithStats[]>([]);
   const [jobs, setJobs] = useState<Job[]>([]);
+
+  useEffect(() => {
+    const meta = PAGE_META[page.name] ?? PAGE_META.home;
+    document.title = meta.title;
+    const setMetaTag = (selector: string, content: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute('content', content);
+    };
+    setMetaTag('meta[name="description"]', meta.description);
+    setMetaTag('meta[property="og:title"]', meta.title);
+    setMetaTag('meta[property="og:description"]', meta.description);
+    setMetaTag('meta[name="twitter:title"]', meta.title);
+    setMetaTag('meta[name="twitter:description"]', meta.description);
+  }, [page.name]);
 
   useEffect(() => {
     const loadInitialData = async () => {
@@ -84,6 +178,12 @@ function AppContent() {
         return <AboutPage />;
       case 'partners':
         return <PartnersPage />;
+      case 'privacy':
+        return <LegalPage mode="privacy" />;
+      case 'terms':
+        return <LegalPage mode="terms" />;
+      case 'not-found':
+        return <NotFoundPage />;
       default:
         return <HomePage />;
     }
@@ -91,12 +191,16 @@ function AppContent() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F5F0] text-slate-900">
+      <AnalyticsManager />
       <Header />
-      {!['home', 'professionals', 'jobs', 'tools', 'learn', 'community', 'about', 'partners'].includes(page.name) && <Breadcrumbs />}
+      {!['home', 'professionals', 'jobs', 'tools', 'learn', 'community', 'about', 'partners', 'not-found'].includes(page.name) && <Breadcrumbs />}
       <main className="flex-1">
-        {renderPage()}
+        <Suspense fallback={<PageFallback />}>
+          {renderPage()}
+        </Suspense>
       </main>
       <Footer />
+      <CookieConsentBanner />
       <WhatsAppAssistantButton />
     </div>
   );
@@ -117,6 +221,8 @@ function Breadcrumbs() {
     community: 'Comunidade',
     about: 'Sobre Nós',
     partners: 'Lojas Parceiras',
+    privacy: 'Política de Privacidade',
+    terms: 'Termos de Uso',
   };
   const section = page.name === 'professional-detail' ? 'professionals'
     : page.name === 'job-detail' || page.name === 'post-job' ? 'jobs'

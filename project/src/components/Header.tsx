@@ -181,7 +181,7 @@ export default function Header() {
             </div>
 
             <div className="flex w-full items-center justify-between xl:hidden">
-              <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+              <span className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
                 Menu
               </span>
               <button

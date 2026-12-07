@@ -57,7 +57,7 @@ export default function QuickContactModal({ professional, open, onClose }: Quick
           )}
           {status && <p role="status" className="rounded-lg bg-blue-50 p-3 text-sm text-blue-800">{status}</p>}
           <button type="submit" className="btn-primary w-full"><MessageCircle size={17} /> Abrir conversa</button>
-          <p className="flex items-center justify-center gap-1 text-center text-xs text-gray-400"><UserRound size={13} /> Sem recarregar a página</p>
+          <p className="flex items-center justify-center gap-1 text-center text-xs text-slate-600"><UserRound size={13} /> Sem recarregar a página</p>
         </form>
       </div>
     </div>
