@@ -6,6 +6,7 @@ import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import { fetchJobsByUser, fetchApplicationsForJob, fetchApplicationsByUser } from '@/lib/queries';
 import { BRAZIL_STATES, SPECIALTIES, CONTRACT_TYPE_LABELS, APPLICATION_STATUS_LABELS } from '@/lib/types';
 import { addLocalPortfolioPhoto, getActiveLocalUser, removeLocalPortfolioPhoto, updateLocalProfile } from '@/lib/localStore';
+import { isSafeImageUrl } from '@/lib/security';
 import type { Job, Application, Profile, PortfolioPhoto } from '@/lib/types';
 import CitySelectorSpMs from '@/components/CitySelectorSpMs';
 
@@ -166,7 +167,12 @@ export default function DashboardPage() {
       return;
     }
     setSavingProfile(true);
-    let avatarUrl = editForm.avatar_url;
+    let avatarUrl = editForm.avatar_url.trim();
+    if (!profileAvatarFile && avatarUrl && !isSafeImageUrl(avatarUrl)) {
+      setProfileMessage('Informe uma URL de imagem válida iniciada com https://, http:// ou data:image/.');
+      setSavingProfile(false);
+      return;
+    }
     if (profileAvatarFile) {
       if (isSupabaseConfigured && !getActiveLocalUser()) {
         const path = `${user.id}/${crypto.randomUUID()}-${profileAvatarFile.name.replace(/[^\w.-]/g, '_')}`;
@@ -222,13 +228,18 @@ export default function DashboardPage() {
   };
 
   const handleAddPhoto = async () => {
-    if (!newPhotoUrl || !profile) return;
+    const safeUrl = newPhotoUrl.trim();
+    if (!safeUrl || !profile) return;
+    if (!isSafeImageUrl(safeUrl)) {
+      setProfileMessage('URL de imagem inválida. Use apenas links iniciados com https://, http:// ou data:image/.');
+      return;
+    }
     let photo: PortfolioPhoto | null = null;
     if (isSupabaseConfigured) {
       try {
         const { data, error } = await supabase.from('portfolio_photos').insert({
           profile_id: profile.id,
-          image_url: newPhotoUrl,
+          image_url: safeUrl,
           caption: newPhotoCaption || null,
         }).select().single();
         if (error) throw error;
@@ -237,7 +248,7 @@ export default function DashboardPage() {
         console.warn('Não foi possível salvar a foto online; salvando neste dispositivo:', error);
       }
     }
-    if (!photo) photo = addLocalPortfolioPhoto(profile.id, newPhotoUrl, newPhotoCaption);
+    if (!photo) photo = addLocalPortfolioPhoto(profile.id, safeUrl, newPhotoCaption);
     setPortfolioPhotos((prev) => [photo as PortfolioPhoto, ...prev]);
     setNewPhotoUrl('');
     setNewPhotoCaption('');
@@ -430,8 +441,8 @@ export default function DashboardPage() {
       <div className="bg-navy-900 py-8">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-4">
-            {profile.avatar_url
-              ? <img src={profile.avatar_url} alt={profile.full_name} className="h-16 w-16 rounded-2xl border-2 border-white/20 object-cover bg-navy-700" />
+            {isSafeImageUrl(profile.avatar_url)
+              ? <img src={profile.avatar_url!} alt={profile.full_name} className="h-16 w-16 rounded-2xl border-2 border-white/20 object-cover bg-navy-700" />
               : <div className="flex h-16 w-16 items-center justify-center rounded-2xl border-2 border-white/20 bg-navy-700 text-xl font-bold text-white">{profile.full_name.slice(0, 1).toUpperCase()}</div>}
             <div>
               <h1 className="font-display text-xl font-bold text-white">{profile.full_name}</h1>
@@ -770,7 +781,7 @@ export default function DashboardPage() {
                     <p className="mt-3 text-sm text-slate-600">Ainda não há fotos. Adicione fotos de suas obras para destacar seu trabalho.</p>
                   ) : (
                     <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-                      {portfolioPhotos.map((photo) => (
+                      {portfolioPhotos.filter((photo) => isSafeImageUrl(photo.image_url)).map((photo) => (
                         <div key={photo.id} className="group relative aspect-square overflow-hidden rounded-xl bg-gray-100">
                           <img src={photo.image_url} alt={photo.caption || 'Foto de obra do portfólio'} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                           {photo.caption && (
@@ -861,7 +872,9 @@ export default function DashboardPage() {
                             <div className="mt-3 space-y-3">
                               {apps.map((app) => (
                                 <div key={app.id} className="flex items-start gap-3 rounded-xl bg-gray-50 p-3">
-                                  <img src={app.professional.avatar_url ?? ''} alt={app.professional.full_name} className="h-10 w-10 rounded-lg object-cover bg-gray-200" />
+                                  {isSafeImageUrl(app.professional.avatar_url)
+                                    ? <img src={app.professional.avatar_url!} alt={app.professional.full_name} className="h-10 w-10 rounded-lg object-cover bg-gray-200" />
+                                    : <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gray-200 text-sm font-bold text-gray-600">{app.professional.full_name.slice(0, 1).toUpperCase()}</div>}
                                   <div className="flex-1 min-w-0">
                                     <button onClick={() => navigate({ name: 'professional-detail', id: app.professional.id })} className="text-sm font-semibold text-navy-900 hover:text-orange-600">
                                       {app.professional.full_name}

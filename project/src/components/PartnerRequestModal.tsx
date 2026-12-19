@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CheckCircle2, Handshake, MessageCircle, X } from 'lucide-react';
 import { BRAZIL_STATES } from '@/lib/types';
 import { isSupabaseConfigured, supabase, whatsappAssistantNumber } from '@/lib/supabase';
+import { getRemainingCooldownSeconds, isValidCnpj, markFormSubmitted } from '@/lib/security';
 
 const partnershipTypes = [
   { value: 'Patrocinador (Ouro, Prata ou Bronze)', label: 'Patrocinador Ouro/Prata/Bronze' },
@@ -70,6 +71,11 @@ export default function PartnerRequestModal({
       setError('Solicitação bloqueada pela verificação anti-spam.');
       return;
     }
+    const remainingSeconds = getRemainingCooldownSeconds('partner-request', 30_000);
+    if (remainingSeconds > 0) {
+      setError(`Aguarde ${remainingSeconds} segundo(s) antes de enviar outra proposta.`);
+      return;
+    }
     if (!name.trim() || !organization.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setError('Preencha nome, empresa e um e-mail válido.');
       return;
@@ -77,8 +83,8 @@ export default function PartnerRequestModal({
     const cnpjDigits = cnpj.replace(/\D/g, '');
     const phoneDigits = phone.replace(/\D/g, '');
     const locationMatch = cityState.trim().match(/^(.+?)\s*[-,]\s*([A-Za-z]{2})$/);
-    if (cnpjDigits.length !== 14) {
-      setError('Informe um CNPJ com 14 dígitos.');
+    if (!isValidCnpj(cnpjDigits)) {
+      setError('Informe um CNPJ válido com dígitos verificadores corretos.');
       return;
     }
     if (phoneDigits.length !== 11) {
@@ -121,6 +127,7 @@ export default function PartnerRequestModal({
         : 'Não foi possível enviar sua proposta. Confira os dados e tente novamente.');
       return;
     }
+    markFormSubmitted('partner-request');
     setSent(true);
   };
 

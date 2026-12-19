@@ -171,6 +171,60 @@ export default function LegalPage({ mode }: LegalPageProps) {
               </section>
             </>
           )}
+
+          <section
+            aria-labelledby="controller-info-title"
+            className="mt-8 rounded-2xl border border-orange-200/80 bg-[#FAF7F2] p-5 sm:p-6"
+          >
+            <h2
+              id="controller-info-title"
+              className="font-display text-base font-bold text-navy-900"
+            >
+              Dados do Controlador da Plataforma e Foro
+            </h2>
+            <p className="mt-1 text-xs text-slate-600">
+              Informações institucionais para fins da LGPD (Lei nº 13.709/2018) e do Marco Civil da Internet.
+            </p>
+            <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+              <div className="rounded-xl border border-stone-200/80 bg-[#FFFDF9] p-3.5">
+                <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  Razão Social / Nome do Controlador
+                </dt>
+                <dd className="mt-1 font-semibold text-navy-900">
+                  OneClickObra — Frantz Derifond (preencher razão social oficial, se aplicável)
+                </dd>
+              </div>
+              <div className="rounded-xl border border-stone-200/80 bg-[#FFFDF9] p-3.5">
+                <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  CNPJ / CPF
+                </dt>
+                <dd className="mt-1 font-semibold text-navy-900">
+                  [Inserir CNPJ ou CPF do responsável antes da publicação]
+                </dd>
+              </div>
+              <div className="rounded-xl border border-stone-200/80 bg-[#FFFDF9] p-3.5">
+                <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  Canal do Encarregado / DPO
+                </dt>
+                <dd className="mt-1 font-semibold text-navy-900">
+                  <a
+                    href="mailto:OneClickObra@gmail.com?subject=Privacidade%20e%20LGPD"
+                    className="text-[#EA580C] hover:underline"
+                  >
+                    OneClickObra@gmail.com
+                  </a>
+                </dd>
+              </div>
+              <div className="rounded-xl border border-stone-200/80 bg-[#FFFDF9] p-3.5">
+                <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  Foro Competente
+                </dt>
+                <dd className="mt-1 font-semibold text-navy-900">
+                  Comarca de Andradina — SP
+                </dd>
+              </div>
+            </dl>
+          </section>
         </article>
       </div>
     </div>

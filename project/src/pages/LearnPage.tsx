@@ -13,6 +13,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import PageHero from '@/components/PageHero';
+import { isValidCpf } from '@/lib/security';
 
 // Emplacement prêt pour vos futurs liens Kiwify / Pix :
 const CHECKOUT_URL = '';
@@ -340,6 +341,7 @@ export default function LearnPage() {
   const [quizSubmitted, setQuizSubmitted] = useState(false);
   const [studentName, setStudentName] = useState('');
   const [studentCpf, setStudentCpf] = useState('');
+  const [cpfError, setCpfError] = useState('');
   const [certificateCode, setCertificateCode] = useState<string | null>(null);
 
   // Modale interactive pour les guides pratiques
@@ -372,7 +374,13 @@ export default function LearnPage() {
 
   const handleEmitCertificate = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedCourse || !passedQuiz || !studentName.trim() || studentCpf.replace(/\D/g, '').length < 11) {
+    setCpfError('');
+    if (!selectedCourse || !passedQuiz || !studentName.trim()) {
+      return;
+    }
+    if (!isValidCpf(studentCpf)) {
+      setCpfError('Informe um CPF válido com dígitos verificadores corretos.');
+      setCertificateCode(null);
       return;
     }
     const randomSuffix = Math.random().toString(36).substring(2, 7).toUpperCase();
@@ -652,10 +660,24 @@ export default function LearnPage() {
                       required
                       placeholder="000.000.000-00"
                       value={studentCpf}
-                      onChange={(e) => setStudentCpf(formatCpf(e.target.value))}
+                      onChange={(e) => {
+                        setStudentCpf(formatCpf(e.target.value));
+                        if (cpfError) setCpfError('');
+                      }}
                       className="mt-1 w-full rounded-xl border border-stone-300 bg-[#FAF7F2] px-3.5 py-2 text-sm text-slate-900 focus:border-[#EA580C] focus:outline-none"
                     />
+                    {cpfError && (
+                      <p role="alert" className="mt-1 text-xs font-medium text-red-600">
+                        {cpfError}
+                      </p>
+                    )}
                   </div>
+                  <p className="sm:col-span-2 rounded-xl border border-stone-200 bg-[#FAF7F2] px-3.5 py-2.5 text-xs leading-relaxed text-slate-600">
+                    <strong className="text-slate-800">Privacidade (LGPD):</strong> seu CPF é
+                    utilizado exclusivamente neste momento para compor a emissão visual do
+                    certificado no seu navegador, sem armazenamento em nossos servidores nem
+                    compartilhamento com terceiros.
+                  </p>
                   <div className="sm:col-span-2">
                     <button
                       type="submit"

@@ -4,6 +4,7 @@ import { useAuth } from '@/lib/auth';
 import { BRAZIL_STATES, type CommunityMediaType, type CommunityPostRecord } from '@/lib/types';
 import { addCommunityComment, cacheCommunityPosts, createCommunityPost, getCommunityPosts, getYoutubeEmbedUrl, toggleCommunityLike, type CommunityPost } from '@/lib/community';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
+import { isSafeImageUrl } from '@/lib/security';
 import CitySelectorSpMs from './CitySelectorSpMs';
 import AuthModal from './AuthModal';
 
@@ -108,6 +109,10 @@ export default function CommunityFeed() {
     }
     if (!form.city.trim() || !form.state) {
       setError('Selecione uma cidade e um estado.');
+      return;
+    }
+    if (form.photoUrl.trim() && !isSafeImageUrl(form.photoUrl)) {
+      setError('Informe uma URL de foto válida iniciada com https://, http:// ou data:image/.');
       return;
     }
     if (form.videoUrl && !getYoutubeEmbedUrl(form.videoUrl)) {
@@ -319,10 +324,12 @@ export default function CommunityFeed() {
                 </div>
                 <p className="px-5 pb-4 text-sm leading-relaxed text-gray-600">{post.description}</p>
                 {directVideo ? (
-                  <video src={mediaUrl} controls playsInline className="h-64 w-full rounded-t-lg bg-black object-cover" />
+                  isSafeImageUrl(mediaUrl) && !/^data:/i.test(mediaUrl)
+                    ? <video src={mediaUrl} controls playsInline className="h-64 w-full rounded-t-lg bg-black object-cover" />
+                    : null
                 ) : embedUrl ? (
                   <div className="aspect-video bg-black"><iframe src={embedUrl} title={`Vídeo: ${post.title}`} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen className="h-full w-full border-0" /></div>
-                ) : mediaUrl ? (
+                ) : isSafeImageUrl(mediaUrl) ? (
                   <img src={mediaUrl} alt={post.title} loading="lazy" className="max-h-80 w-full bg-slate-100 object-cover" />
                 ) : null}
                 <div className="flex items-center gap-3 border-t border-slate-100 px-5 py-3">

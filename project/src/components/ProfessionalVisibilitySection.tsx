@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, Award, BadgeCheck, Camera, Check, CheckCircle2, Handshake, Info, MessageCircle, Rocket, ShieldCheck, Star, TrendingUp, X, Zap } from 'lucide-react';
+import { getRemainingCooldownSeconds, markFormSubmitted } from '@/lib/security';
 
 interface ProfessionalRequest {
   fullName: string;
@@ -108,6 +109,7 @@ function ProfessionalPlansModal({
   onFreePlan: () => void;
 }) {
   const [request, setRequest] = useState<ProfessionalRequest>({ fullName: '', specialty: '', whatsapp: '', city: '' });
+  const [honeypot, setHoneypot] = useState('');
   const [error, setError] = useState('');
   const whatsappNumber = (import.meta.env.VITE_WHATSAPP_PARTNERS_NUMBER || import.meta.env.VITE_WHATSAPP_ASSISTANT_NUMBER || '5567996936753').replace(/\D/g, '');
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
@@ -117,10 +119,20 @@ function ProfessionalPlansModal({
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
     setError('');
+    if (honeypot.trim()) {
+      setError('Solicitação bloqueada pela verificação anti-spam.');
+      return;
+    }
+    const remainingSeconds = getRemainingCooldownSeconds('vip-request', 30_000);
+    if (remainingSeconds > 0) {
+      setError(`Aguarde ${remainingSeconds} segundo(s) antes de enviar outra solicitação.`);
+      return;
+    }
     if (request.whatsapp.replace(/\D/g, '').length !== 11) {
       setError('Informe um WhatsApp com DDD e 11 dígitos.');
       return;
     }
+    markFormSubmitted('vip-request');
     onStepChange(3);
   };
 
@@ -162,6 +174,17 @@ function ProfessionalPlansModal({
             <h2 id="vip-modal-title" className="mt-4 pr-10 font-display text-2xl font-bold text-navy-900 sm:text-3xl">Solicite seu Destaque VIP</h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">Preencha seus dados para nossa equipe ativar seu selo de destaque.</p>
             <form onSubmit={submit} className="mt-6 grid gap-4 sm:grid-cols-2">
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="vip-website">Website</label>
+                <input
+                  id="vip-website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(event) => setHoneypot(event.target.value)}
+                />
+              </div>
               <label className="text-sm font-medium text-navy-700">Nome completo
                 <input required maxLength={120} autoComplete="name" value={request.fullName} onChange={(event) => update('fullName', event.target.value)} className="input-field mt-1" />
               </label>

@@ -21,6 +21,7 @@ import ChecklistEtapasSection from '@/components/ChecklistEtapasSection';
 import AuthModal from '@/components/AuthModal';
 import { useAuth } from '@/lib/auth';
 import { buildProCheckoutUrl } from '@/lib/mercadopago';
+import { isSafeImageUrl } from '@/lib/security';
 
 const FREE_QUOTE_STAGES_LIMIT = 3;
 const QUOTE_TEMPLATES_STORAGE_KEY = 'OneClickObra:quote-templates';
@@ -77,8 +78,8 @@ function buildQuotePrintableHtml(params: {
       <header class="pro-header">
         <div class="pro-brand">
           ${
-            companyLogo
-              ? `<img src="${escapeHtml(companyLogo)}" alt="Logo da empresa" class="pro-logo-img" />`
+            isSafeImageUrl(companyLogo)
+              ? `<img src="${escapeHtml(companyLogo.trim())}" alt="Logo da empresa" class="pro-logo-img" />`
               : `<div class="pro-logo-placeholder">LOGO</div>`
           }
           <div>
@@ -460,11 +461,12 @@ export default function ToolsPage() {
     e.preventDefault();
     if (!isProUser) return;
     const resolvedName = templateName.trim() || clientName.trim() || `Modelo ${savedTemplates.length + 1}`;
+    const safeLogo = isSafeImageUrl(companyLogo) ? companyLogo : '';
     const newTemplate: QuoteTemplate = {
       id: String(Date.now()),
       name: resolvedName,
       professionalName,
-      companyLogo,
+      companyLogo: safeLogo,
       items,
       savedAt: new Date().toLocaleDateString('pt-BR'),
     };
@@ -482,7 +484,7 @@ export default function ToolsPage() {
 
   const handleApplyTemplate = (template: QuoteTemplate) => {
     setProfessionalName(template.professionalName);
-    setCompanyLogo(template.companyLogo);
+    setCompanyLogo(isSafeImageUrl(template.companyLogo) ? template.companyLogo : '');
     setItems(template.items.map((item) => ({ ...item, id: `${item.id}-${Date.now()}` })));
   };
 
@@ -501,7 +503,7 @@ export default function ToolsPage() {
       isProUser,
       clientName,
       professionalName,
-      companyLogo: isProUser ? companyLogo : '',
+      companyLogo: isProUser && isSafeImageUrl(companyLogo) ? companyLogo : '',
       items,
       totalQuote,
     });
@@ -798,7 +800,12 @@ export default function ToolsPage() {
                         placeholder="Ou cole a URL da sua logo..."
                         className="min-w-0 flex-1 rounded-xl border border-stone-300 bg-[#FFFDF9] px-3 py-2 text-xs text-slate-900 focus:border-[#EA580C] focus:outline-none"
                       />
-                      {companyLogo && (
+                      {companyLogo.trim() && !isSafeImageUrl(companyLogo) && (
+                        <p role="alert" className="w-full text-[11px] font-medium text-red-600">
+                          URL de imagem inválida. Use apenas links iniciados com https://, http:// ou data:image/.
+                        </p>
+                      )}
+                      {companyLogo && isSafeImageUrl(companyLogo) && (
                         <div className="flex items-center gap-2">
                           <img
                             src={companyLogo}

@@ -5,6 +5,7 @@ import { BRAZIL_STATES, SPECIALTIES } from '@/lib/types';
 import type { Job } from '@/lib/types';
 import { fetchJobs } from '@/lib/queries';
 import { whatsappAssistantNumber } from '@/lib/supabase';
+import { getRemainingCooldownSeconds, markFormSubmitted } from '@/lib/security';
 import JobCard from '@/components/JobCard';
 import CitySelectorSpMs from '@/components/CitySelectorSpMs';
 import PageHero from '@/components/PageHero';
@@ -39,6 +40,7 @@ export default function JobsPage({ initialSpecialty = 'all', initialCity = 'all'
   const [jobs, setJobs] = useState<Job[]>([]);
   const [loading, setLoading] = useState(true);
   const [alertPhone, setAlertPhone] = useState('');
+  const [alertHoneypot, setAlertHoneypot] = useState('');
   const [alertError, setAlertError] = useState('');
   const [alertUrl, setAlertUrl] = useState('');
   const filtersRef = useRef<HTMLElement | null>(null);
@@ -62,6 +64,15 @@ export default function JobsPage({ initialSpecialty = 'all', initialCity = 'all'
     event.preventDefault();
     setAlertError('');
     setAlertUrl('');
+    if (alertHoneypot.trim()) {
+      setAlertError('Solicitação bloqueada pela verificação anti-spam.');
+      return;
+    }
+    const remainingSeconds = getRemainingCooldownSeconds('job-alert', 30_000);
+    if (remainingSeconds > 0) {
+      setAlertError(`Aguarde ${remainingSeconds} segundo(s) antes de gerar outro alerta.`);
+      return;
+    }
     if (alertPhone.replace(/\D/g, '').length !== 11) {
       setAlertError('Informe um WhatsApp com DDD e 11 dígitos.');
       return;
@@ -75,6 +86,7 @@ export default function JobsPage({ initialSpecialty = 'all', initialCity = 'all'
       setAlertError('O canal de alertas via WhatsApp está temporariamente indisponível.');
       return;
     }
+    markFormSubmitted('job-alert');
     const message = `Olá! Quero receber alertas de novas oportunidades da OneClickObra.\nMeu WhatsApp: ${alertPhone}\nCidade de interesse: ${city}`;
     setAlertUrl(`https://wa.me/${number}?text=${encodeURIComponent(message)}`);
   };
@@ -182,6 +194,17 @@ export default function JobsPage({ initialSpecialty = 'all', initialCity = 'all'
               </section>
 
               <form onSubmit={submitJobAlert} className="rounded-3xl border border-blue-100 bg-white p-6 text-stone-900 shadow-sm sm:p-8">
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="job-alert-website">Website</label>
+                  <input
+                    id="job-alert-website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={alertHoneypot}
+                    onChange={(event) => setAlertHoneypot(event.target.value)}
+                  />
+                </div>
                 <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-700"><MessageCircle size={23} /></span>
                 <p className="mt-4 text-xs font-bold uppercase tracking-wider text-blue-700">Alerta de Vagas no WhatsApp</p>
                 <h3 className="mt-1 font-display text-xl font-bold">Saiba quando surgir uma obra na sua cidade.</h3>

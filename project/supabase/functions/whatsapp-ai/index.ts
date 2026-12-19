@@ -707,10 +707,7 @@ Deno.serve(async (request) => {
       return jsonResponse({ error: 'Webhook verification failed.' }, 403);
     } catch (error) {
       console.error('WhatsApp webhook verification configuration error:', error);
-      const message = error instanceof MissingEnvironmentVariableError
-        ? error.message
-        : 'Webhook verification configuration unavailable.';
-      return jsonResponse({ error: message }, 500);
+      return jsonResponse({ error: 'Webhook verification configuration unavailable.' }, 500);
     }
   }
   if (request.method !== 'POST') return jsonResponse({ error: 'Method not allowed.' }, 405);
@@ -760,9 +757,6 @@ Deno.serve(async (request) => {
     return jsonResponse({ ok: true });
   } catch (error) {
     console.error('WhatsApp AI webhook error:', error);
-    const message = error instanceof MissingEnvironmentVariableError
-      ? error.message
-      : 'Não foi possível processar a mensagem agora.';
-    return jsonResponse({ error: message }, 500);
+    return jsonResponse({ error: 'Não foi possível processar a mensagem agora.' }, 500);
   }
 });
