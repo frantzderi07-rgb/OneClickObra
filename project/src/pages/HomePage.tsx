@@ -1,4 +1,5 @@
 import React from 'react';
+import { BarraPesquisaTopo } from '../components/barraPesquisaTopo';import { SecoesComplementares } from '../components/SecoesComplementares';
 import {
   ArrowRight,
   Briefcase,
@@ -67,6 +68,14 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-slate-900">
+      <BarraPesquisaTopo
+        onSearch={(termo) => {
+          if (termo.trim()) {
+  navigate({ name: 'professionals' });
+}
+        }}
+        buttonClassName="bg-[#EA580C] text-white"
+      />
       {/* SECTION 1 : HÉRO EN 2 COLONNES SUR FOND CRÈME ARCHITECTURAL */}
       <section className="border-b border-stone-200/80 bg-[#FFFDF9]">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:py-16 lg:px-8">
@@ -199,6 +208,7 @@ export default function HomePage() {
           <span>OneClickObra — Quem entende de obra, encontra na OneClickObra.</span>
         </div>
       </section>
+      <SecoesComplementares />
     </div>
   );
 }

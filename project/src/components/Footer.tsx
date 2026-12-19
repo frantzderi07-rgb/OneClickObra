@@ -1,4 +1,5 @@
-import React from 'react';
+import { useState, type SyntheticEvent } from 'react';
+import { CheckCircle2, Mail } from 'lucide-react';
 import { useNav, type Page } from '@/lib/nav';
 import Logo from './Logo';
 
@@ -18,6 +19,9 @@ const resourceLinks: { label: string; page: Page }[] = [
 
 export default function Footer() {
   const { navigate } = useNav();
+  const [emailNewsletter, setEmailNewsletter] = useState('');
+  const [erroNewsletter, setErroNewsletter] = useState('');
+  const [inscrito, setInscrito] = useState(false);
 
   const handleNav = (target: Page) => {
     navigate(target);
@@ -26,8 +30,75 @@ export default function Footer() {
     }
   };
 
+  const handleNewsletterSubmit = (e: SyntheticEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const emailLimpo = emailNewsletter.trim();
+
+    if (!emailLimpo || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailLimpo)) {
+      setErroNewsletter('Por favor, insira um e-mail válido.');
+      return;
+    }
+
+    setErroNewsletter('');
+    setInscrito(true);
+    setEmailNewsletter('');
+  };
+
   return (
     <footer className="border-t border-slate-800 bg-slate-900 text-slate-300">
+      {/* Seção Newsletter */}
+      <div className="border-b border-slate-800">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-10 sm:px-6 lg:flex-row lg:items-center lg:px-8">
+          <div>
+            <h3 className="flex items-center gap-2 text-xl font-bold text-white">
+              <Mail className="h-5 w-5 text-[#EA580C]" />
+              Receba novas oportunidades por e-mail
+            </h3>
+            <p className="mt-1 text-sm text-slate-400">
+              Vagas na construção civil, novos profissionais e novidades do OneClickObra direto na sua caixa de entrada.
+            </p>
+          </div>
+
+          <div className="w-full lg:w-auto lg:min-w-[420px]">
+            {inscrito ? (
+              <div className="flex items-center gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/15 px-4 py-3 text-sm text-emerald-300">
+                <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-400" />
+                <span>
+                  Inscrição confirmada! Você receberá nossas novidades em breve.
+                </span>
+              </div>
+            ) : (
+              <form
+                onSubmit={handleNewsletterSubmit}
+                noValidate
+                className="flex flex-col gap-2 sm:flex-row"
+              >
+                <input
+                  type="email"
+                  value={emailNewsletter}
+                  onChange={(e) => {
+                    setEmailNewsletter(e.target.value);
+                    if (erroNewsletter) setErroNewsletter('');
+                  }}
+                  placeholder="Digite seu melhor e-mail"
+                  className="flex-1 rounded-xl border border-slate-700 bg-slate-800/90 px-4 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  className="shrink-0 cursor-pointer rounded-xl bg-[#EA580C] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#C2410C]"
+                >
+                  Quero receber
+                </button>
+              </form>
+            )}
+            {erroNewsletter && (
+              <p className="mt-1.5 text-xs text-rose-400">{erroNewsletter}</p>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Conteúdo Principal do Rodapé */}
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
