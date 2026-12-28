@@ -12,6 +12,13 @@ export interface PageHeroProps {
   backLabel?: string;
   onBack?: () => void;
   children?: React.ReactNode;
+  pageLabel?: string;
+  eyebrow?: string;
+  icon?: any;
+  description?: string;
+  actions?: React.ReactNode;
+  visual?: React.ReactNode;
+  floatingBadges?: React.ReactNode;
 }
 
 interface SectionVisual {

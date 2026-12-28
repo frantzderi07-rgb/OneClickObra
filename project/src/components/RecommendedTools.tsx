@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { ExternalLink, Copy, Check, Tag, ShieldCheck } from 'lucide-react';
 
 interface ToolProduct {
@@ -225,7 +225,7 @@ export const RecommendedTools: React.FC = () => {
 };
 
 export default RecommendedTools;
-import React, { useState } from 'react';
+
 import { Calculator, MessageCircle, Sparkles, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 
 interface ServiceItem {

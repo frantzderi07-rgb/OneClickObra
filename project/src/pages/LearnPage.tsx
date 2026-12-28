@@ -4,6 +4,8 @@ import {
   Award,
   BookOpen,
   CheckCircle2,
+  Download,
+  ExternalLink,
   FileText,
   Printer,
   RefreshCw,
@@ -12,11 +14,19 @@ import {
   X,
   XCircle,
 } from 'lucide-react';
+import {
+  AFFILIATE_LINKS,
+  MONETIZATION_LINKS,
+  HOTMART_CHECKOUT_URL,
+  EDUZZ_CHECKOUT_URL,
+  MERCADOLIVRE_AFFILIATE_URL,
+  KIWIFY_CHECKOUT_URL,
+  STRIPE_CHECKOUT_URL,
+} from '@/config/monetizationLinks';
 import PageHero from '@/components/PageHero';
 import { isValidCpf } from '@/lib/security';
+import { useAuth } from '@/lib/auth';
 
-// Emplacement prêt pour vos futurs liens Kiwify / Pix :
-const CHECKOUT_URL = '';
 
 interface QuizQuestion {
   question: string;
@@ -31,6 +41,10 @@ interface CourseModule {
   hours: string;
   level: string;
   description: string;
+  affiliateKey: keyof typeof AFFILIATE_LINKS;
+  isPaid: boolean;
+  price?: string;
+  checkoutUrl?: string;
   summaryVariants: string[][];
   questionBank: QuizQuestion[];
 }
@@ -47,6 +61,8 @@ interface PracticalGuide {
   format: string;
   description: string;
   previewHighlights: string[];
+  isPaid: boolean;
+  price?: string;
   checkoutUrl?: string;
 }
 
@@ -59,6 +75,10 @@ const COURSES: CourseModule[] = [
     level: 'Essencial',
     description:
       'Cronograma físico-financeiro, compras sem desperdício e controle de produtividade no canteiro.',
+    affiliateKey: 'Planejamento e Gestão de Obra',
+    isPaid: true,
+    price: 'R$ 197,00',
+    checkoutUrl: HOTMART_CHECKOUT_URL,
     summaryVariants: [
       [
         'Defina a sequência lógica das etapas (fundação, estrutura, alvenaria, instalações e acabamento) antes de contratar equipes.',
@@ -136,6 +156,11 @@ const COURSES: CourseModule[] = [
     level: 'Norma Técnica',
     description:
       'Prevenção de choques elétricos, bloqueio e etiquetagem (LOTO) e uso correto de EPIs em canteiro.',
+    affiliateKey: 'NR-10',
+    isPaid: true,
+    price: 'R$ 147,00',
+    checkoutUrl: EDUZZ_CHECKOUT_URL,
+
     summaryVariants: [
       [
         'Toda intervenção em circuitos elétricos exige desenergização comprovada, bloqueio mecânico e sinalização visível.',
@@ -225,6 +250,10 @@ const COURSES: CourseModule[] = [
         'O sistema trava-quedas reduz a força de impacto e evita o contato com o solo em caso de falha de apoio.',
       ],
     ],
+    affiliateKey: 'NR-35',
+    isPaid: true,
+    price: 'R$ 189,00',
+    checkoutUrl: MERCADOLIVRE_AFFILIATE_URL,
     questionBank: [
       {
         question: 'A partir de qual altura a NR-35 classifica a atividade como trabalho em altura?',
@@ -296,7 +325,9 @@ const PRACTICAL_GUIDES: PracticalGuide[] = [
       'Cálculo de BDI e reserva para imprevistos técnicos',
       'Resumo executivo pronto para apresentar ao cliente',
     ],
-    checkoutUrl: CHECKOUT_URL,
+    isPaid: true,
+    price: 'R$ 47,00',
+    checkoutUrl: KIWIFY_CHECKOUT_URL,
   },
   {
     id: 'guia-fiscalizacao',
@@ -309,7 +340,10 @@ const PRACTICAL_GUIDES: PracticalGuide[] = [
       'Verificação de nivelamento e oco em revestimentos cerâmicos',
       'Termo de entrega técnica assinado entre profissional e cliente',
     ],
-    checkoutUrl: CHECKOUT_URL,
+    isPaid: true,
+    price: 'R$ 97,00',
+    checkoutUrl: STRIPE_CHECKOUT_URL,
+
   },
 ];
 
@@ -388,7 +422,7 @@ export default function LearnPage() {
   };
 
   const handleGuideOpen = (guide: PracticalGuide) => {
-    const url = guide.checkoutUrl || CHECKOUT_URL;
+    const url = guide.checkoutUrl || '';
     if (url) {
       window.open(url, '_blank', 'noopener,noreferrer');
     } else {
