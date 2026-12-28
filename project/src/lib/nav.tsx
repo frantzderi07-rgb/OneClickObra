@@ -9,6 +9,7 @@ export type Page =
   | { name: 'post-job' }
   | { name: 'learn' }
   | { name: 'tools' }
+  | { name: 'contracts' }
   | { name: 'community' }
   | { name: 'about' }
   | { name: 'partners' }
@@ -33,6 +34,7 @@ function pageFromPath(pathname: string): Page {
   if (path === '/publicar-vaga') return { name: 'post-job' };
   if (path === '/aprender') return { name: 'learn' };
   if (path === '/ferramentas') return { name: 'tools' };
+  if (path === '/contratos') return { name: 'contracts' };
   if (path === '/comunidade') return { name: 'community' };
   if (path === '/sobre') return { name: 'about' };
   if (path === '/parceiros') return { name: 'partners' };
@@ -53,6 +55,7 @@ function pathFromPage(page: Page): string {
     case 'post-job': return '/publicar-vaga';
     case 'learn': return '/aprender';
     case 'tools': return '/ferramentas';
+    case 'contracts': return '/contratos';
     case 'community': return '/comunidade';
     case 'about': return '/sobre';
     case 'partners': return '/parceiros';

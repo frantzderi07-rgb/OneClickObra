@@ -20,6 +20,7 @@ const LearnPage = lazy(() => import('./pages/LearnPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const PartnersPage = lazy(() => import('./pages/PartnersPage'));
 const ToolsPage = lazy(() => import('./pages/ToolsPage'));
+const ContractGeneratorPage = lazy(() => import('./pages/ContractGeneratorPage'));
 const CommunityPage = lazy(() => import('./pages/CommunityPage'));
 const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage'));
 const LegalPage = lazy(() => import('./pages/LegalPage'));
@@ -65,6 +66,10 @@ const PAGE_META: Record<string, { title: string; description: string }> = {
   tools: {
     title: 'Ferramentas da Obra e Orçamento PDF | OneClickObra',
     description: 'Calculadora de materiais por m², gerador de orçamento em PDF, checklist técnico e diário de obra.',
+  },
+  contracts: {
+    title: 'Gerador de Contratos da Construção Civil | OneClickObra',
+    description: 'Gere contratos completos para reformas PF, empreitada B2B e subempreitada com cláusulas de segurança e PDF pronto para assinatura.',
   },
   community: {
     title: 'Comunidade e Clube de Descontos | OneClickObra',
@@ -172,6 +177,8 @@ function AppContent() {
         return <LearnPage />;
       case 'tools':
         return <ToolsPage />;
+      case 'contracts':
+        return <ContractGeneratorPage />;
       case 'community':
         return <CommunityPage professionals={professionals} jobs={jobs} />;
       case 'about':
@@ -218,6 +225,7 @@ function Breadcrumbs() {
     'reset-password': 'Redefinir senha',
     learn: 'Para Aprender',
     tools: 'Ferramentas da Obra',
+    contracts: 'Gerador de Contratos',
     community: 'Comunidade',
     about: 'Sobre Nós',
     partners: 'Lojas Parceiras',

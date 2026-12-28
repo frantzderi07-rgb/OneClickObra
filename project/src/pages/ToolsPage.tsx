@@ -8,6 +8,7 @@ import {
   Crown,
   ExternalLink,
   FileSpreadsheet,
+  FileText,
   FolderOpen,
   ImagePlus,
   Plus,
@@ -20,6 +21,7 @@ import PageHero from '@/components/PageHero';
 import ChecklistEtapasSection from '@/components/ChecklistEtapasSection';
 import AuthModal from '@/components/AuthModal';
 import { useAuth } from '@/lib/auth';
+import { useNav } from '@/lib/nav';
 import { buildProCheckoutUrl } from '@/lib/mercadopago';
 import { isSafeImageUrl } from '@/lib/security';
 
@@ -352,6 +354,7 @@ const TOOL_CARDS = [
 
 export default function ToolsPage() {
   const [activeTab, setActiveTab] = useState<'calc' | 'quote' | 'checklist'>('quote');
+  const { navigate } = useNav();
 
   // 1. Calculadora de Materiais
   const [areaM2, setAreaM2] = useState<number>(45);
@@ -1038,6 +1041,31 @@ export default function ToolsPage() {
                 <ExternalLink size={14} />
               </button>
             )}
+          </div>
+
+          {/* Atalho para o Gerador de Contratos Blindados */}
+          <div className="mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-stone-200 bg-[#FAF7F2] p-6 sm:flex-row sm:items-center">
+            <div className="flex items-start gap-3.5">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-[#EA580C]">
+                <FileText size={21} />
+              </span>
+              <div>
+                <h4 className="text-base font-extrabold text-slate-900">
+                  Gerador de Contratos Blindados da Construção Civil
+                </h4>
+                <p className="mt-0.5 text-xs text-slate-600 sm:text-sm">
+                  Modelos prontos para PF ↔ Profissional, B2B/NRs e Subempreitada com Não-Aliciamento. Prévia grátis e PDF oficial por R$ 7,89.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate({ name: 'contracts' })}
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-slate-900 bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800"
+            >
+              <FileText size={16} />
+              <span>Criar Contrato</span>
+            </button>
           </div>
         </div>
       </div>

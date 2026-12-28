@@ -326,8 +326,8 @@ const PRACTICAL_GUIDES: PracticalGuide[] = [
       'Resumo executivo pronto para apresentar ao cliente',
     ],
     isPaid: true,
-    price: 'R$ 47,00',
-    checkoutUrl: KIWIFY_CHECKOUT_URL,
+    price: 'R$ 29,90',
+    checkoutUrl: 'https://pay.kiwify.com.br/2oEULJj',
   },
   {
     id: 'guia-fiscalizacao',
@@ -341,8 +341,8 @@ const PRACTICAL_GUIDES: PracticalGuide[] = [
       'Termo de entrega técnica assinado entre profissional e cliente',
     ],
     isPaid: true,
-    price: 'R$ 97,00',
-    checkoutUrl: STRIPE_CHECKOUT_URL,
+    price: 'R$ 19,90',
+    checkoutUrl: 'https://pay.kiwify.com.br/IOQM3IP',
 
   },
 ];

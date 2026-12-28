@@ -8,6 +8,7 @@ const platformLinks: { label: string; page: Page }[] = [
   { label: 'Profissionais', page: { name: 'professionals' } },
   { label: 'Vagas', page: { name: 'jobs' } },
   { label: 'Ferramentas', page: { name: 'tools' } },
+  { label: 'Contratos', page: { name: 'contracts' } },
 ];
 
 const resourceLinks: { label: string; page: Page }[] = [
