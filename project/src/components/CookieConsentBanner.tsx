@@ -4,6 +4,8 @@ import { useNav } from '@/lib/nav';
 import {
   COOKIE_CONSENT_KEY,
   getCookieConsent,
+  clearAnalyticsCookies,
+  unloadAnalyticsScripts,
   type CookieConsentStatus,
 } from '@/lib/cookieConsent';
 
@@ -16,6 +18,11 @@ export default function CookieConsentBanner() {
   const handleChoice = (choice: 'accepted' | 'declined') => {
     try {
       window.localStorage.setItem(COOKIE_CONSENT_KEY, choice);
+      if (choice === 'declined') {
+        // LGPD: remover dados de medição de audiência já carregados
+        clearAnalyticsCookies();
+        unloadAnalyticsScripts();
+      }
       window.dispatchEvent(new CustomEvent('OneClickObra:cookie-consent-changed', { detail: choice }));
     } catch {
       // Ignore storage access errors

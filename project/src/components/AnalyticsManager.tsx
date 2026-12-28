@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { getCookieConsent, type CookieConsentStatus } from '@/lib/cookieConsent';
+import { getCookieConsent, clearAnalyticsCookies, unloadAnalyticsScripts, type CookieConsentStatus } from '@/lib/cookieConsent';
 import { useNav } from '@/lib/nav';
 
 declare global {
@@ -47,12 +47,19 @@ export default function AnalyticsManager() {
   useEffect(() => {
     if (getCookieConsent() === 'accepted') {
       loadAnalyticsScripts();
+    } else {
+      // Se consentimento não aceito, remover scripts/cookies já carregados
+      clearAnalyticsCookies();
+      unloadAnalyticsScripts();
     }
 
     const onConsentChange = (event: Event) => {
       const detail = (event as CustomEvent<CookieConsentStatus>).detail;
       if (detail === 'accepted') {
         loadAnalyticsScripts();
+      } else if (detail === 'declined') {
+        clearAnalyticsCookies();
+        unloadAnalyticsScripts();
       }
     };
 
