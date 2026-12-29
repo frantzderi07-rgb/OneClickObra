@@ -5,7 +5,7 @@ import AuthModal from './AuthModal';
 interface SubLink {
   label: string;
   route: string;
-  variant?: 'default' | 'primary' | 'dark';
+  variant?: 'default' | 'primary' | 'light';
 }
 
 interface SlideItem {
@@ -27,9 +27,9 @@ interface HeroCarousel3DProps {
 const SLIDES: SlideItem[] = [
   {
     id: 0,
-    number: '01',
+    number: '01 • Institucional',
     title: 'Institucional',
-    shortDesc: 'Conheça nossa história, missão e valores na construção civil.',
+    shortDesc: 'Conheça nossa história, missão e valores para modernizar a construção civil.',
     image: 'https://images.unsplash.com/photo-1541888946425-d0fbb1878d65?auto=format&fit=crop&w=800&q=80',
     bgFallback: 'linear-gradient(135deg, #1e2923 0%, #374151 100%)',
     mainRoute: 'sobre-nos',
@@ -41,7 +41,7 @@ const SLIDES: SlideItem[] = [
   },
   {
     id: 1,
-    number: '02',
+    number: '02 • Plataforma & Obras',
     title: 'Plataforma & Obras',
     shortDesc: 'Encontre profissionais verificados e gerencie sua obra em um só lugar.',
     image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80',
@@ -51,21 +51,21 @@ const SLIDES: SlideItem[] = [
       { label: 'Cadastro', route: 'cadastro' },
       { label: 'Entrar', route: 'entrar' },
       { label: 'Sou Profissional', route: 'sou-profissional', variant: 'primary' },
-      { label: 'Contratar', route: 'contratar', variant: 'dark' },
+      { label: 'Contratar', route: 'contratar', variant: 'light' },
     ],
   },
   {
     id: 2,
-    number: '03',
+    number: '03 • Conteúdo & Contratos',
     title: 'Conteúdo & Contratos',
     shortDesc: 'Modelos de contratos digitais e segurança jurídica para seu serviço.',
     image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80',
     bgFallback: 'linear-gradient(135deg, #292524 0%, #78350f 100%)',
-    mainRoute: 'contratos',
+    mainRoute: 'contratar',
     subLinks: [
       { label: 'Nossos Serviços', route: 'servicos' },
       { label: 'Cadastro', route: 'cadastro' },
-      { label: 'Contratar', route: 'contratar', variant: 'dark' },
+      { label: 'Contratar', route: 'contratar', variant: 'light' },
     ],
   },
 ];
@@ -75,7 +75,7 @@ export default function OneClickObraHomeCarousel({
   onSelectSlideIndex,
 }: HeroCarousel3DProps) {
   const { navigate } = useNav();
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(1);
   const [searchQuery, setSearchQuery] = useState('');
   const [imgErrors, setImgErrors] = useState<Record<number, boolean>>({});
   const [authOpen, setAuthOpen] = useState(false);
@@ -121,11 +121,11 @@ export default function OneClickObraHomeCarousel({
   };
 
   const getCardClass = (index: number) => {
-    if (index === activeIndex) return 'oco-card oco-card-center';
+    if (index === activeIndex) return 'oco-hero-card oco-hero-center';
     const isLeft =
       (index < activeIndex && !(activeIndex === SLIDES.length - 1 && index === 0)) ||
       (activeIndex === 0 && index === SLIDES.length - 1);
-    return isLeft ? 'oco-card oco-card-left' : 'oco-card oco-card-right';
+    return isLeft ? 'oco-hero-card oco-hero-left' : 'oco-hero-card oco-hero-right';
   };
 
   return (
@@ -167,54 +167,55 @@ export default function OneClickObraHomeCarousel({
             .oco-stage {
               position: relative;
               width: 100%;
-              max-width: 440px;
-              height: 340px;
-              perspective: 1100px;
+              max-width: 520px;
+              height: 360px;
+              perspective: 1200px;
               margin: 0 auto;
             }
-            .oco-card {
+            .oco-hero-card {
               position: absolute;
               inset: 0;
-              background: #fff;
-              border-radius: 20px;
+              border-radius: 22px;
               overflow: hidden;
-              box-shadow: 0 16px 36px rgba(30,41,35,.14);
-              border: 1px solid rgba(0,0,0,.08);
-              display: flex;
-              flex-direction: column;
-              justify-content: space-between;
+              box-shadow: 0 22px 45px rgba(15,23,19,.28);
+              border: 1px solid rgba(255,255,255,.18);
               transition: transform .55s cubic-bezier(.22,1,.36,1), opacity .55s ease;
               cursor: pointer;
             }
-            .oco-card-center { transform: translate3d(0,0,0) rotateY(0deg) scale(1); opacity: 1; z-index: 20; }
-            .oco-card-left { transform: translate3d(-66%,0,-180px) rotateY(22deg) scale(.84); opacity:.45; z-index:5; }
-            .oco-card-right { transform: translate3d(66%,0,-180px) rotateY(-22deg) scale(.84); opacity:.45; z-index:5; }
-            .oco-banner { position:relative; height:130px; width:100%; display:flex; flex-direction:column; justify-content:flex-end; padding:14px 18px; }
-            .oco-banner img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-            .oco-banner-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(30,41,35,.9) 15%,rgba(30,41,35,.2) 100%); }
-            .oco-badge { position:relative; z-index:2; align-self:flex-start; background:#a34d28; color:#fff; font-size:.72rem; font-weight:700; padding:2px 10px; border-radius:999px; margin-bottom:4px; }
-            .oco-title { position:relative; z-index:2; color:#fff; font-size:1.45rem; font-weight:800; margin:0; line-height:1.15; }
-            .oco-body { padding:12px 18px 6px; }
-            .oco-desc { font-size:.88rem; color:#374151; line-height:1.4; margin:0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-            .oco-pills { display:flex; flex-wrap:wrap; gap:6px; padding:10px 18px 14px; border-top:1px solid rgba(0,0,0,.06); background:#faf8f5; }
+            .oco-hero-center { transform: translate3d(0,0,0) rotateY(0deg) scale(1); opacity:1; z-index:20; }
+            .oco-hero-left { transform: translate3d(-66%,0,-180px) rotateY(22deg) scale(.85); opacity:.55; z-index:5; }
+            .oco-hero-right { transform: translate3d(66%,0,-180px) rotateY(-22deg) scale(.85); opacity:.55; z-index:5; }
+            .oco-bg-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1; }
+            .oco-bg-overlay { position:absolute; inset:0; z-index:2; background:linear-gradient(to top,rgba(15,23,19,.95) 18%,rgba(15,23,19,.62) 58%,rgba(15,23,19,.28) 100%); }
+            .oco-foreground { position:relative; z-index:3; height:100%; padding:22px 24px; display:flex; flex-direction:column; justify-content:flex-end; }
+            .oco-hero-badge { align-self:flex-start; background:rgba(163,77,40,.92); color:#fff; font-size:.74rem; font-weight:700; padding:4px 12px; border-radius:999px; margin-bottom:8px; letter-spacing:.3px; }
+            .oco-hero-title { color:#fff; font-size:1.85rem; font-weight:800; margin:0 0 8px; line-height:1.15; text-shadow:0 2px 10px rgba(0,0,0,.45); }
+            .oco-hero-desc { color:#f3f4f6; font-size:.94rem; line-height:1.45; margin:0 0 18px; max-width:95%; text-shadow:0 1px 6px rgba(0,0,0,.5); }
+            .oco-bottom-tabs { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding-top:14px; border-top:1px solid rgba(255,255,255,.18); }
+            .oco-pill { border:none; font-size:.78rem; font-weight:600; padding:7px 14px; border-radius:999px; cursor:pointer; transition:transform .2s ease; }
+            .oco-pill:hover { transform:translateY(-1px); }
             .oco-pill { border:none; font-size:.75rem; font-weight:600; padding:6px 12px; border-radius:999px; cursor:pointer; }
             .oco-arrow { position:absolute; top:50%; transform:translateY(-50%); width:38px; height:38px; border-radius:50%; border:none; color:#fff; font-size:1.1rem; font-weight:bold; cursor:pointer; z-index:60; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(0,0,0,.25); }
             .oco-arrow-left { left:6px; background:#1e2923; }
             .oco-arrow-right { right:6px; background:#a34d28; }
+            .oco-hero-arrow { position:absolute; top:50%; transform:translateY(-50%); width:42px; height:42px; border-radius:50%; border:1px solid rgba(255,255,255,.25); color:#fff; font-size:1.15rem; font-weight:bold; cursor:pointer; z-index:60; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 16px rgba(0,0,0,.3); }
+            .oco-hero-arrow-left { left:8px; background:rgba(30,41,35,.9); }
+            .oco-hero-arrow-right { right:8px; background:rgba(163,77,40,.92); }
             @media(max-width:640px) {
-              .oco-stage { max-width:74vw; height:315px; }
-              .oco-card-left { transform:translate3d(-52%,0,-160px) rotateY(20deg) scale(.82); opacity:.35; }
-              .oco-card-right { transform:translate3d(52%,0,-160px) rotateY(-20deg) scale(.82); opacity:.35; }
-              .oco-banner { height:112px; padding:12px 14px; }
-              .oco-title { font-size:1.25rem; }
-              .oco-body { padding:10px 14px 4px; }
-              .oco-desc { font-size:.82rem; }
-              .oco-pills { padding:8px 14px 12px; gap:5px; }
-              .oco-pill { font-size:.7rem; padding:5px 10px; }
+              .oco-stage { max-width:78vw; height:310px; }
+              .oco-hero-left { transform:translate3d(-50%,0,-160px) rotateY(20deg) scale(.84); opacity:.4; }
+              .oco-hero-right { transform:translate3d(50%,0,-160px) rotateY(-20deg) scale(.84); opacity:.4; }
+              .oco-foreground { padding:16px; }
+              .oco-hero-title { font-size:1.4rem; }
+              .oco-hero-desc { font-size:.82rem; margin-bottom:12px; }
+              .oco-bottom-tabs { gap:6px; padding-top:10px; }
+              .oco-pill { font-size:.72rem; padding:6px 11px; }
+              .oco-hero-arrow { width:36px; height:36px; left:4px; }
+              .oco-hero-arrow-right { left:auto; right:4px; }
             }
           `}</style>
 
-          <button type="button" onClick={handleSlideLeft} className="oco-arrow oco-arrow-left" aria-label="Slide anterior">&lt;</button>
+          <button type="button" onClick={handleSlideLeft} className="oco-hero-arrow oco-hero-arrow-left" aria-label="Anterior">&lt;</button>
 
           <div className="oco-stage">
             {SLIDES.map((slide, index) => (
@@ -232,27 +233,29 @@ export default function OneClickObraHomeCarousel({
                   }
                 }}
               >
-                <div className="oco-banner" style={{ background: slide.bgFallback }}>
-                  {!imgErrors[slide.id] && (
-                    <img
-                      src={slide.image}
-                      alt={slide.title}
-                      onError={() => setImgErrors((previous) => ({ ...previous, [slide.id]: true }))}
-                    />
-                  )}
-                  <div className="oco-banner-overlay" />
-                  <span className="oco-badge">{slide.number}</span>
-                  <h2 className="oco-title">{slide.title}</h2>
-                </div>
-
-                <div className="oco-body">
-                  <p className="oco-desc">{slide.shortDesc}</p>
-                </div>
-
-                <div className="oco-pills">
+                <div style={{ position: 'absolute', inset: 0, background: slide.bgFallback }} />
+                {!imgErrors[slide.id] && (
+                  <img
+                    src={slide.image}
+                    alt={slide.title}
+                    className="oco-bg-img"
+                    onError={() => setImgErrors((previous) => ({ ...previous, [slide.id]: true }))}
+                  />
+                )}
+                <div className="oco-bg-overlay" />
+                <div className="oco-foreground">
+                  <span className="oco-hero-badge">{slide.number}</span>
+                  <h2 className="oco-hero-title">{slide.title}</h2>
+                  <p className="oco-hero-desc">{slide.shortDesc}</p>
+                  <div className="oco-bottom-tabs">
                   {slide.subLinks.map((link) => {
-                    const bg = link.variant === 'primary' ? '#a34d28' : link.variant === 'dark' ? '#1e2923' : '#ece7df';
-                    const color = link.variant ? '#ffffff' : '#1e2923';
+                    const bg =
+                      link.variant === 'primary'
+                        ? '#a34d28'
+                        : link.variant === 'light'
+                          ? '#f5f2eb'
+                          : '#ece7df';
+                    const color = link.variant === 'light' ? '#1e2923' : link.variant ? '#ffffff' : '#1e2923';
                     return (
                       <button
                         key={link.label}
@@ -268,12 +271,13 @@ export default function OneClickObraHomeCarousel({
                       </button>
                     );
                   })}
+                  </div>
                 </div>
               </div>
             ))}
           </div>
 
-          <button type="button" onClick={handleSlideRight} className="oco-arrow oco-arrow-right" aria-label="Próximo slide">&gt;</button>
+          <button type="button" onClick={handleSlideRight} className="oco-hero-arrow oco-hero-arrow-right" aria-label="Próximo">&gt;</button>
         </div>
       </main>
 
