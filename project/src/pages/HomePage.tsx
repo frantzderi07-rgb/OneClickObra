@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BarraPesquisaTopo } from '../components/barraPesquisaTopo';
+import OneClickObraHomeCarousel from '../components/OneClickObraHomeCarousel';
 import { SecoesComplementares } from '../components/SecoesComplementares';
 import LiveBlueprintCanvas from '../components/LiveBlueprintCanvas';
 import ObraXRayComparator from '../components/ObraXRayComparator';
@@ -75,17 +75,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-[#F5F2EB] text-[#1E1E1E]">
-      {/* Barra de pesquisa rápida preservada */}
-      <div className="border-b border-[#D6CFC7]/70 bg-[#F5F2EB] py-1">
-        <BarraPesquisaTopo
-          onSearch={(termo) => {
-            if (termo.trim()) {
-              navigate({ name: 'professionals' });
-            }
-          }}
-          buttonClassName="bg-[#9E472A] hover:bg-[#7D351E] text-[#F5F2EB]"
-        />
-      </div>
+      <OneClickObraHomeCarousel />
 
       {/* SECTION 1: PLANTA BAIXA VIVA (HERO + SCROLL-DRIVEN BLUEPRINT) */}
       <LiveBlueprintCanvas onOpenSignup={handleOpenSignup} />
