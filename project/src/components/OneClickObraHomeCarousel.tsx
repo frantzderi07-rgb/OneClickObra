@@ -95,11 +95,6 @@ export default function OneClickObraHomeCarousel({
     });
   };
 
-  const selectIndex = (index: number) => {
-    setActiveIndex(index);
-    onSelectSlideIndex?.(index);
-  };
-
   const handleRouteClick = (e: React.MouseEvent<HTMLAnchorElement>, route: string) => {
     e.preventDefault();
     e.stopPropagation();
@@ -126,10 +121,10 @@ export default function OneClickObraHomeCarousel({
     }
   };
 
-  const handleActiveCardClick = (slide: SlideItem) => {
+  const handleCardClick = (slide: SlideItem) => {
     if (slide.id === 0) navigate({ name: 'about' });
     else if (slide.id === 1) navigate({ name: 'services' });
-    else navigate({ name: 'jobs' });
+    else navigate({ name: 'contracts' });
   };
 
   const getCardStyle = (index: number): React.CSSProperties => {
@@ -201,17 +196,16 @@ export default function OneClickObraHomeCarousel({
                 return (
                   <div
                     key={slide.id}
-                    onClick={() => isActive ? handleActiveCardClick(slide) : selectIndex(index)}
+                    onClick={() => handleCardClick(slide)}
                     onKeyDown={(event) => {
                       if (event.key === 'Enter' || event.key === ' ') {
                         event.preventDefault();
-                        if (isActive) handleActiveCardClick(slide);
-                        else selectIndex(index);
+                        handleCardClick(slide);
                       }
                     }}
                     role="button"
                     tabIndex={0}
-                    aria-label={isActive ? `${slide.title}: abrir seção` : `Selecionar ${slide.title}`}
+                    aria-label={`${slide.title}: abrir seção`}
                     style={{
                       ...styles.card,
                       ...getCardStyle(index),
