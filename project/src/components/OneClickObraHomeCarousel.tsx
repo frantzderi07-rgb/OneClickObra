@@ -12,7 +12,9 @@ interface SlideItem {
   id: number;
   number: string;
   title: string;
+  subtitle: string;
   description: string;
+  highlights: string[];
   image: string;
   subLinks: SubLink[];
 }
@@ -22,7 +24,9 @@ const SLIDES: SlideItem[] = [
     id: 0,
     number: '01',
     title: 'Institucional',
-    description: 'Conheça nossa história, missão e valores.',
+    subtitle: 'Conheça nossa história, missão e valores.',
+    description: 'Modernizamos a construção civil conectando clientes, empresas e profissionais qualificados.',
+    highlights: ['Profissionais e empresas verificados', 'Atendimento em todo o Brasil', 'Suporte em cada etapa da obra'],
     image: 'https://images.unsplash.com/photo-1541888946425-d0fbb1878d65?auto=format&fit=crop&w=800&q=80',
     subLinks: [
       { label: 'Home', route: '/' },
@@ -34,7 +38,9 @@ const SLIDES: SlideItem[] = [
     id: 1,
     number: '02',
     title: 'Plataforma & Obras',
-    description: 'Encontre profissionais e gerencie sua obra em um só lugar.',
+    subtitle: 'Encontre profissionais e gerencie sua obra em um só lugar.',
+    description: 'Publique sua demanda ou cadastre seu perfil para receber orçamentos e fechar novos serviços.',
+    highlights: ['Profissionais de diversas especialidades', 'Propostas e avaliações organizadas', 'Cadastro gratuito e rápido'],
     image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80',
     subLinks: [
       { label: 'Home', route: '/' },
@@ -50,7 +56,9 @@ const SLIDES: SlideItem[] = [
     id: 2,
     number: '03',
     title: 'Conteúdo & Contratos',
-    description: 'Modelos de contratos, artigos e segurança jurídica.',
+    subtitle: 'Modelos de contratos, artigos e segurança jurídica.',
+    description: 'Proteja sua obra com contratos claros, guias práticos e gestão de execução.',
+    highlights: ['Contratos digitais prontos', 'Segurança jurídica', 'Dicas técnicas e cronograma'],
     image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80',
     subLinks: [
       { label: 'Aprender', route: '/aprender' },
@@ -66,7 +74,7 @@ export default function OneClickObraHomeCarousel({
   onSelectSlideIndex?: (index: number) => void;
 }) {
   const { navigate } = useNav();
-  const [activeIndex, setActiveIndex] = useState<number>(1);
+  const [activeIndex, setActiveIndex] = useState<number>(0);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [authOpen, setAuthOpen] = useState(false);
 
@@ -121,7 +129,7 @@ export default function OneClickObraHomeCarousel({
       return {
         transform: 'translate3d(0, 0, 0) rotateY(0deg) scale(1)',
         opacity: 1,
-        zIndex: 10,
+        zIndex: 15,
       };
     }
 
@@ -192,22 +200,23 @@ export default function OneClickObraHomeCarousel({
                       cursor: isActive ? 'default' : 'pointer',
                     }}
                   >
-                    <div style={styles.cardTopSplit}>
-                      <div style={styles.cardInfoSide}>
-                        <h2 style={styles.cardTitle}>{slide.title}</h2>
-                        <p style={styles.cardDesc}>{slide.description}</p>
-                        <span style={styles.badge}>
-                          {slide.number} {isActive ? '• Ativo' : ''}
-                        </span>
-                      </div>
+                    <div style={styles.imageBanner}>
+                      <img src={slide.image} alt={slide.title} style={styles.cardImage} />
+                      <div style={styles.imageGradient} />
+                      <span style={styles.badge}>
+                        {slide.number} {isActive ? '• Ativo' : ''}
+                      </span>
+                      <h2 style={styles.cardTitle}>{slide.title}</h2>
+                    </div>
 
-                      <div style={styles.cardImageSide}>
-                        <img
-                          src={slide.image}
-                          alt={slide.title}
-                          style={styles.cardImage}
-                        />
-                      </div>
+                    <div style={styles.cardInfoSide}>
+                      <p style={styles.cardSubtitle}>{slide.subtitle}</p>
+                      <p style={styles.cardDesc}>{slide.description}</p>
+                      <ul style={styles.highlightsList}>
+                        {slide.highlights.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
                     </div>
 
                     <div style={styles.pillsContainer}>
@@ -333,33 +342,44 @@ const styles: Record<string, React.CSSProperties> = {
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'space-between',
-    padding: '24px',
+    padding: 0,
     transition: 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s ease',
     backfaceVisibility: 'hidden',
   },
-  cardTopSplit: { display: 'flex', justifyContent: 'space-between', gap: '16px', alignItems: 'flex-start' },
-  cardInfoSide: { flex: 1 },
-  cardTitle: { fontSize: '1.4rem', fontWeight: 800, color: '#1b302c', marginBottom: '8px' },
-  cardDesc: { fontSize: '0.9rem', color: '#5c4033', lineHeight: 1.4, marginBottom: '12px' },
+  imageBanner: {
+    position: 'relative',
+    height: '165px',
+    width: '100%',
+    overflow: 'hidden',
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'flex-end',
+    padding: '18px 24px',
+  },
+  imageGradient: {
+    position: 'absolute',
+    inset: 0,
+    background: 'linear-gradient(to top, rgba(30,41,35,.92) 15%, rgba(30,41,35,.25) 100%)',
+  },
+  cardInfoSide: { flex: 1, padding: '16px 24px 8px' },
+  cardTitle: { position: 'relative', zIndex: 2, fontSize: '1.65rem', fontWeight: 800, color: '#fff', margin: 0 },
+  cardSubtitle: { fontSize: '0.98rem', fontWeight: 700, color: '#9e472a', margin: '0 0 6px' },
+  cardDesc: { fontSize: '0.88rem', color: '#4b5563', lineHeight: 1.45, margin: '0 0 10px' },
+  highlightsList: { listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '4px', fontSize: '0.78rem', color: '#1b302c' },
   badge: {
-    display: 'inline-block',
+    position: 'relative',
+    zIndex: 2,
+    alignSelf: 'flex-start',
     backgroundColor: '#f5f2eb',
     color: '#9e472a',
     fontSize: '0.75rem',
     fontWeight: 700,
     padding: '4px 10px',
     borderRadius: '9999px',
+    marginBottom: '6px',
   },
-  cardImageSide: {
-    width: '120px',
-    height: '90px',
-    borderRadius: '16px',
-    overflow: 'hidden',
-    flexShrink: 0,
-    backgroundColor: '#f5f2eb',
-  },
-  cardImage: { width: '100%', height: '100%', objectFit: 'cover' },
-  pillsContainer: { display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '16px' },
+  cardImage: { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' },
+  pillsContainer: { display: 'flex', flexWrap: 'wrap', gap: '8px', margin: '8px 24px 20px' },
   pillBase: {
     padding: '6px 14px',
     borderRadius: '9999px',

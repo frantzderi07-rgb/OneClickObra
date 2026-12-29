@@ -47,6 +47,24 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-[#5C4033] bg-[#1B302C] text-[#F5F2EB]">
+      <div className="border-b border-[#D6CFC7] bg-white">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-2 text-[11px] font-medium text-[#5C4033] sm:flex-row sm:px-6 lg:px-8">
+          <span>Quem entende de obra, encontra na OneClickObra.</span>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <button type="button" onClick={() => handleNav({ name: 'home' })} className="hover:text-[#9E472A]">
+              Institucional
+            </button>
+            <span aria-hidden="true">•</span>
+            <button type="button" onClick={() => handleNav({ name: 'professionals' })} className="hover:text-[#9E472A]">
+              Plataforma &amp; Obras
+            </button>
+            <span aria-hidden="true">•</span>
+            <button type="button" onClick={() => handleNav({ name: 'learn' })} className="hover:text-[#9E472A]">
+              Conteúdo &amp; Contratos
+            </button>
+          </div>
+        </div>
+      </div>
       {/* Seção Newsletter */}
       <div className="border-b border-[#5C4033]">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-10 sm:px-6 lg:flex-row lg:items-center lg:px-8">

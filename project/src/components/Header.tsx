@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, Briefcase, LayoutDashboard, LogOut, Menu, Users, X } from 'lucide-react';
+import { Briefcase, LayoutDashboard, LogOut, Menu, Users, X } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { useNav, type Page } from '@/lib/nav';
 import type { UserType } from '@/lib/types';
@@ -58,7 +58,6 @@ export default function Header() {
 
   const group = getNavGroup(page.name);
   const links = group === 2 ? GROUP_2_LINKS : group === 3 ? GROUP_3_LINKS : GROUP_1_LINKS;
-  const showBackHome = group === 2 || group === 3;
   const showFullCtas = group === 1 || group === 2;
 
   const openAuth = (mode: 'signin' | 'signup', type: UserType) => {
@@ -115,25 +114,13 @@ export default function Header() {
               <Logo size="sm" variant="light" showSlogan={false} />
             </button>
 
-            {showBackHome && (
-              <button
-                type="button"
-                onClick={() => goTo({ name: 'home' })}
-                className="hidden items-center gap-1 rounded-full border border-[#D6CFC7] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#5C4033] transition hover:border-[#9E472A] hover:text-[#9E472A] sm:inline-flex"
-              >
-                <ArrowLeft size={12} />
-                <span>Home</span>
-              </button>
-            )}
           </div>
 
-          {/* Navegação Contextual Desktop */}
-          <nav
-            aria-label={`Navegação principal — Grupo ${group}`}
-            className="hidden items-center gap-6 lg:flex xl:gap-8"
-          >
-            {links.map(renderNavLink)}
-          </nav>
+          <div className="hidden min-w-0 flex-1 items-center justify-center px-6 lg:flex">
+            <span className="inline-block truncate text-sm font-semibold text-[#5C4033]">
+              Quem entende de obra, encontra na OneClickObra.
+            </span>
+          </div>
 
           {/* Ações Desktop */}
           <div className="hidden shrink-0 items-center gap-2.5 lg:flex">
@@ -204,54 +191,10 @@ export default function Header() {
           </div>
         </div>
 
-        {/* Faixa discreta de acesso rápido aos 3 grupos contextuais (Desktop) */}
-        <div className="hidden border-t border-[#D6CFC7]/70 bg-white/80 lg:block">
-          <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 text-[11px] font-medium text-[#5C4033] sm:px-6 lg:px-8">
-            <span className="inline-flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#B88A44]" aria-hidden="true" />
-              Quem entende de obra, encontra na OneClickObra.
-            </span>
-            <div className="flex items-center gap-4">
-              <button
-                type="button"
-                onClick={() => goTo({ name: 'home' })}
-                className={`transition hover:text-[#9E472A] ${group === 1 ? 'font-bold text-[#9E472A]' : ''}`}
-              >
-                Institucional
-              </button>
-              <span className="text-[#D6CFC7]" aria-hidden="true">•</span>
-              <button
-                type="button"
-                onClick={() => goTo({ name: 'professionals' })}
-                className={`transition hover:text-[#9E472A] ${group === 2 ? 'font-bold text-[#9E472A]' : ''}`}
-              >
-                Plataforma &amp; Obras
-              </button>
-              <span className="text-[#D6CFC7]" aria-hidden="true">•</span>
-              <button
-                type="button"
-                onClick={() => goTo({ name: 'learn' })}
-                className={`transition hover:text-[#9E472A] ${group === 3 ? 'font-bold text-[#9E472A]' : ''}`}
-              >
-                Conteúdo &amp; Contratos
-              </button>
-            </div>
-          </div>
-        </div>
 
         {/* Drawer Mobile */}
         {mobileOpen && (
           <div className="border-t border-[#D6CFC7] bg-white px-4 py-4 shadow-lg lg:hidden">
-            {showBackHome && (
-              <button
-                type="button"
-                onClick={() => goTo({ name: 'home' })}
-                className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-[#D6CFC7] bg-[#F5F2EB] px-3 py-1.5 text-xs font-semibold text-[#5C4033]"
-              >
-                <ArrowLeft size={13} />
-                Voltar para Home
-              </button>
-            )}
 
             <nav aria-label="Navegação móvel" className="flex flex-col gap-2">
               {links.map(renderNavLink)}

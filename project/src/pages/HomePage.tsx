@@ -3,6 +3,7 @@ import OneClickObraHomeCarousel from '../components/OneClickObraHomeCarousel';
 import { SecoesComplementares } from '../components/SecoesComplementares';
 import LiveBlueprintCanvas from '../components/LiveBlueprintCanvas';
 import ObraXRayComparator from '../components/ObraXRayComparator';
+import Faq3DAndWhy from '../components/Faq3DAndWhy';
 import AuthModal from '../components/AuthModal';
 import {
   ArrowRight,
@@ -140,6 +141,8 @@ export default function HomePage() {
 
       {/* SECTION 3: COMPARADOR INTERATIVO "RAIO-X DA OBRA" */}
       <ObraXRayComparator />
+
+      <Faq3DAndWhy />
 
       {/* SEÇÕES COMPLEMENTARES ORIGINAIS PRESERVADAS */}
       <SecoesComplementares />

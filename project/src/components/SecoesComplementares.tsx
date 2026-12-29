@@ -1,13 +1,4 @@
-import { useState } from 'react';
-import {
-  Zap,
-  ShieldCheck,
-  FileCheck2,
-  Star,
-  ChevronDown,
-  CheckCircle2,
-  XCircle,
-} from 'lucide-react';
+import { Star } from 'lucide-react';
 
 const DEPOIMENTOS = [
   {
@@ -33,28 +24,7 @@ const DEPOIMENTOS = [
   },
 ];
 
-const FAQS = [
-  {
-    q: 'Preciso pagar para usar?',
-    a: 'O cadastro básico e a busca de profissionais ou vagas são gratuitos. Também oferecemos planos opcionais com destaque extra.',
-  },
-  {
-    q: 'Como recebo meu pagamento?',
-    a: 'A negociação é 100% direta entre profissional e cliente (Pix, transferência ou dinheiro), sem intermediários retendo valores.',
-  },
-  {
-    q: 'O OneClickObra me contrata ou só conecta?',
-    a: 'O OneClickObra é uma plataforma de conexão direta entre profissionais da construção civil e contratantes.',
-  },
-  {
-    q: 'Como faço meu cadastro?',
-    a: 'Clique em "Sou Profissional" no menu superior, preencha sua especialidade, cidade e WhatsApp. Em 2 minutos seu perfil fica ativo.',
-  },
-];
-
 export function SecoesComplementares() {
-  const [aberto, setAberto] = useState<number | null>(0);
-
   return (
     <div className="w-full space-y-16 py-10">
       {/* Números de Confiança */}
@@ -71,80 +41,6 @@ export function SecoesComplementares() {
           <div>
             <p className="text-3xl font-extrabold text-[#B88A44]">4.9/5 ★</p>
             <p className="text-sm text-[#F5F2EB]/80 mt-1">Avaliação média</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Por que OneClickObra? */}
-      <section className="max-w-5xl mx-auto px-4">
-        <h2 className="text-2xl sm:text-3xl font-bold text-center text-[#1B302C] mb-8">
-          Por que OneClickObra?
-        </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <div className="p-6 rounded-2xl bg-white border border-[#D6CFC7] shadow-sm">
-            <Zap className="w-7 h-7 text-[#9E472A] mb-3" />
-            <h3 className="font-bold text-lg text-[#1B302C]">Rápido</h3>
-            <p className="text-sm text-[#5C4033] mt-1">
-              Encontre profissionais disponíveis na sua cidade em poucos cliques.
-            </p>
-          </div>
-          <div className="p-6 rounded-2xl bg-white border border-[#D6CFC7] shadow-sm">
-            <ShieldCheck className="w-7 h-7 text-[#9E472A] mb-3" />
-            <h3 className="font-bold text-lg text-[#1B302C]">Seguro</h3>
-            <p className="text-sm text-[#5C4033] mt-1">
-              Perfis organizados por especialidade e avaliações reais de obras.
-            </p>
-          </div>
-          <div className="p-6 rounded-2xl bg-white border border-[#D6CFC7] shadow-sm">
-            <FileCheck2 className="w-7 h-7 text-[#9E472A] mb-3" />
-            <h3 className="font-bold text-lg text-[#1B302C]">Sem burocracia</h3>
-            <p className="text-sm text-[#5C4033] mt-1">
-              Contato direto no WhatsApp sem taxas escondidas ou intermediários.
-            </p>
-          </div>
-        </div>
-
-        {/* Comparativo */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="p-6 rounded-2xl bg-white border-2 border-[#9E472A]/40 shadow-sm">
-            <h3 className="font-bold text-lg text-[#1B302C] mb-4">
-              Com o OneClickObra
-            </h3>
-            <ul className="space-y-3 text-sm text-[#1E1E1E]">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-[#1B302C] shrink-0" />
-                Contato direto no WhatsApp em segundos
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-[#1B302C] shrink-0" />
-                Zero comissão sobre o valor da diária ou empreita
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-[#1B302C] shrink-0" />
-                Filtro por cidade, especialidade e disponibilidade
-              </li>
-            </ul>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-[#EDE7DC] border border-[#D6CFC7]">
-            <h3 className="font-bold text-lg text-[#5C4033] mb-4">
-              Indicação tradicional
-            </h3>
-            <ul className="space-y-3 text-sm text-[#5C4033]">
-              <li className="flex items-center gap-2">
-                <XCircle className="w-5 h-5 text-[#9E472A] shrink-0" />
-                Dias esperando resposta de conhecidos
-              </li>
-              <li className="flex items-center gap-2">
-                <XCircle className="w-5 h-5 text-[#9E472A] shrink-0" />
-                Poucas opções disponíveis na data da obra
-              </li>
-              <li className="flex items-center gap-2">
-                <XCircle className="w-5 h-5 text-[#9E472A] shrink-0" />
-                Sem histórico ou avaliações organizadas
-              </li>
-            </ul>
           </div>
         </div>
       </section>
@@ -186,41 +82,6 @@ export function SecoesComplementares() {
         </div>
       </section>
 
-      {/* Perguntas Frequentes (FAQ) */}
-      <section className="max-w-3xl mx-auto px-4">
-        <h2 className="text-2xl sm:text-3xl font-bold text-center text-[#1B302C] mb-8">
-          Perguntas Frequentes
-        </h2>
-        <div className="space-y-3">
-          {FAQS.map((faq, idx) => {
-            const isOpen = aberto === idx;
-            return (
-              <div
-                key={faq.q}
-                className="rounded-2xl bg-white border border-[#D6CFC7] overflow-hidden"
-              >
-                <button
-                  type="button"
-                  onClick={() => setAberto(isOpen ? null : idx)}
-                  className="w-full flex items-center justify-between p-5 text-left font-semibold text-[#1B302C] hover:bg-[#F5F2EB]/60 transition cursor-pointer"
-                >
-                  <span>{faq.q}</span>
-                  <ChevronDown
-                    className={`w-5 h-5 text-[#9E472A] transition-transform shrink-0 ${
-                      isOpen ? 'rotate-180' : ''
-                    }`}
-                  />
-                </button>
-                {isOpen && (
-                  <div className="px-5 pb-5 text-sm text-[#5C4033] leading-relaxed border-t border-[#D6CFC7]/60 pt-3">
-                    {faq.a}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </section>
     </div>
   );
 }
