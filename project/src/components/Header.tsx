@@ -6,59 +6,13 @@ import type { UserType } from '@/lib/types';
 import Logo from './Logo';
 import AuthModal from './AuthModal';
 
-interface NavItem {
-  label: string;
-  page: Page;
-}
-
-const GROUP_1_LINKS: NavItem[] = [
-  { label: 'Home', page: { name: 'home' } },
-  { label: 'Sobre Nós', page: { name: 'about' } },
-  { label: 'Nossos Serviços', page: { name: 'services' } },
-  { label: 'Cadastro', page: { name: 'register' } },
-];
-
-const GROUP_2_LINKS: NavItem[] = [
-  { label: 'Profissionais', page: { name: 'professionals' } },
-  { label: 'Ferramentas', page: { name: 'tools' } },
-  { label: 'Vagas', page: { name: 'jobs' } },
-  { label: 'Parceiros', page: { name: 'partners' } },
-];
-
-const GROUP_3_LINKS: NavItem[] = [
-  { label: 'Aprender', page: { name: 'learn' } },
-  { label: 'Comunidade', page: { name: 'community' } },
-  { label: 'Contratos', page: { name: 'contracts' } },
-  { label: 'Fale Conosco', page: { name: 'contact' } },
-];
-
-type NavGroup = 1 | 2 | 3;
-
-function getNavGroup(pageName: Page['name']): NavGroup {
-  if (
-    ['professionals', 'professional-detail', 'tools', 'jobs', 'job-detail', 'post-job', 'partners'].includes(
-      pageName,
-    )
-  ) {
-    return 2;
-  }
-  if (['learn', 'community', 'contracts', 'contact'].includes(pageName)) {
-    return 3;
-  }
-  return 1;
-}
-
 export default function Header() {
   const { user, signOut } = useAuth();
-  const { page, navigate } = useNav();
+  const { navigate } = useNav();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState<'signin' | 'signup'>('signup');
   const [authUserType, setAuthUserType] = useState<UserType>('professional');
-
-  const group = getNavGroup(page.name);
-  const links = group === 2 ? GROUP_2_LINKS : group === 3 ? GROUP_3_LINKS : GROUP_1_LINKS;
-  const showFullCtas = group === 1 || group === 2;
 
   const openAuth = (mode: 'signin' | 'signup', type: UserType) => {
     setAuthMode(mode);
@@ -67,63 +21,87 @@ export default function Header() {
     setMobileOpen(false);
   };
 
-  const isActive = (target: Page) =>
-    page.name === target.name ||
-    (target.name === 'professionals' && page.name === 'professional-detail') ||
-    (target.name === 'jobs' && ['job-detail', 'post-job'].includes(page.name));
-
   const goTo = (target: Page) => {
     navigate(target);
     setMobileOpen(false);
   };
 
-  const renderNavLink = ({ label, page: target }: NavItem) => {
-    const active = isActive(target);
-    return (
-      <button
-        key={label}
-        type="button"
-        onClick={() => goTo(target)}
-        aria-current={active ? 'page' : undefined}
-        className={`group relative whitespace-nowrap py-2 text-sm font-semibold transition-colors duration-200 ${
-          active ? 'text-[#9E472A]' : 'text-[#1B302C] hover:text-[#9E472A]'
-        }`}
-      >
-        {label}
-        <span
-          className={`absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded-full bg-[#9E472A] transition-transform duration-300 ease-out ${
-            active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-          }`}
-        />
-      </button>
-    );
-  };
-
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[#D6CFC7] bg-[#F5F2EB]/95 text-[#1B302C] shadow-sm backdrop-blur-md">
-        <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8">
-          {/* Logo original adaptado ao fundo claro + retorno discreto nos Grupos 2 e 3 */}
-          <div className="flex shrink-0 items-center gap-3">
+      <style>{`
+        @keyframes sloganCleanOrbit {
+          0% {
+            left: 24px;
+            transform: translate3d(0, -27px, 0);
+          }
+          45% {
+            left: calc(100% - 365px);
+            transform: translate3d(0, -27px, 0);
+          }
+          50% {
+            left: calc(100% - 365px);
+            transform: translate3d(0, 27px, 0);
+          }
+          95% {
+            left: 24px;
+            transform: translate3d(0, 27px, 0);
+          }
+          100% {
+            left: 24px;
+            transform: translate3d(0, -27px, 0);
+          }
+        }
+        .oneclick-clean-orbit-track {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          overflow: hidden;
+        }
+        .oneclick-clean-slogan {
+          position: absolute;
+          top: 50%;
+          margin-top: -9px;
+          white-space: nowrap;
+          font-size: 0.82rem;
+          font-weight: 500;
+          color: #111827;
+          letter-spacing: 0.2px;
+          will-change: left, transform;
+          animation: sloganCleanOrbit 16s linear infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .oneclick-clean-slogan {
+            animation: none;
+            left: 24px;
+            transform: translate3d(0, -27px, 0);
+          }
+        }
+      `}</style>
+
+      <header className="sticky top-0 z-40 h-[82px] overflow-hidden border-b border-[#D6CFC7] bg-[#F5F2EB]/95 text-[#1B302C] shadow-sm backdrop-blur-md">
+        <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <div
+            className="relative z-[15] flex h-full items-center"
+          >
             <button
               type="button"
               onClick={() => goTo({ name: 'home' })}
               aria-label="OneClickObra - Início"
-              className="focus:outline-none"
+              className="shrink-0 focus:outline-none"
             >
               <Logo size="sm" variant="light" showSlogan={false} />
             </button>
-
           </div>
 
-          <div className="hidden min-w-0 flex-1 items-center justify-center px-6 lg:flex">
-            <span className="inline-block truncate text-sm font-semibold text-[#5C4033]">
+          <div className="oneclick-clean-orbit-track hidden md:block" aria-label="Slogan OneClickObra">
+            <span className="oneclick-clean-slogan">
               Quem entende de obra, encontra na OneClickObra.
             </span>
           </div>
 
-          {/* Ações Desktop */}
-          <div className="hidden shrink-0 items-center gap-2.5 lg:flex">
+          <div
+            className="relative z-[15] hidden h-full shrink-0 items-center gap-2.5 lg:flex"
+          >
             {user ? (
               <>
                 <button
@@ -146,92 +124,45 @@ export default function Header() {
                 <button
                   type="button"
                   onClick={() => openAuth('signin', 'professional')}
-                  className={`whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold transition ${
-                    showFullCtas
-                      ? 'text-[#1B302C] hover:text-[#9E472A]'
-                      : 'border border-[#1B302C] bg-transparent px-5 text-[#1B302C] hover:bg-[#1B302C] hover:text-[#F5F2EB]'
-                  }`}
+                  className="whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold text-[#1B302C] transition hover:text-[#9E472A]"
                 >
                   Entrar
                 </button>
-
-                {showFullCtas && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => openAuth('signup', 'professional')}
-                      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#9E472A] px-4 py-2 text-sm font-semibold text-[#F5F2EB] shadow-sm transition hover:bg-[#7D351E]"
-                    >
-                      <Users size={15} /> Sou Profissional
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => openAuth('signup', 'client')}
-                      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#1B302C] px-4 py-2 text-sm font-semibold text-[#F5F2EB] shadow-sm transition hover:bg-[#27433E]"
-                    >
-                      <Briefcase size={15} /> Contratar
-                    </button>
-                  </>
-                )}
+                <button
+                  type="button"
+                  onClick={() => openAuth('signup', 'professional')}
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#9E472A] px-4 py-2 text-sm font-semibold text-[#F5F2EB] shadow-sm transition hover:bg-[#7D351E]"
+                >
+                  <Users size={15} /> Sou Profissional
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openAuth('signup', 'client')}
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#1B302C] px-4 py-2 text-sm font-semibold text-[#F5F2EB] shadow-sm transition hover:bg-[#27433E]"
+                >
+                  <Briefcase size={15} /> Contratar
+                </button>
               </>
             )}
           </div>
 
-          {/* Botão Mobile */}
-          <div className="flex items-center gap-2 lg:hidden">
-            <button
-              type="button"
-              className="rounded-lg border border-[#D6CFC7] bg-white p-2 text-[#1B302C] transition hover:border-[#9E472A] hover:text-[#9E472A]"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
-              aria-expanded={mobileOpen}
-            >
-              {mobileOpen ? <X size={22} /> : <Menu size={22} />}
-            </button>
-          </div>
+          <button
+            type="button"
+            className="relative z-[15] rounded-lg border border-[#D6CFC7] bg-white p-2 text-[#1B302C] transition hover:border-[#9E472A] hover:text-[#9E472A] lg:hidden"
+            onClick={() => setMobileOpen((open) => !open)}
+            aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
         </div>
 
-
-        {/* Drawer Mobile */}
         {mobileOpen && (
           <div className="border-t border-[#D6CFC7] bg-white px-4 py-4 shadow-lg lg:hidden">
-
-            <nav aria-label="Navegação móvel" className="flex flex-col gap-2">
-              {links.map(renderNavLink)}
-            </nav>
-
-            {/* Atalhos discretos para os demais grupos no mobile */}
-            <div className="mt-4 flex flex-wrap gap-2 border-t border-[#D6CFC7]/70 pt-3">
-              {group !== 1 && (
-                <button
-                  type="button"
-                  onClick={() => goTo({ name: 'services' })}
-                  className="rounded-full bg-[#F5F2EB] px-3 py-1 text-xs font-semibold text-[#5C4033]"
-                >
-                  Nossos Serviços
-                </button>
-              )}
-              {group !== 2 && (
-                <button
-                  type="button"
-                  onClick={() => goTo({ name: 'professionals' })}
-                  className="rounded-full bg-[#F5F2EB] px-3 py-1 text-xs font-semibold text-[#5C4033]"
-                >
-                  Profissionais &amp; Ferramentas
-                </button>
-              )}
-              {group !== 3 && (
-                <button
-                  type="button"
-                  onClick={() => goTo({ name: 'contracts' })}
-                  className="rounded-full bg-[#F5F2EB] px-3 py-1 text-xs font-semibold text-[#5C4033]"
-                >
-                  Contratos &amp; Aprender
-                </button>
-              )}
+            <div className="mb-3 overflow-hidden rounded-full bg-[#F5F2EB] px-3 py-2 text-center text-xs font-semibold text-[#5C4033]">
+              Quem entende de obra, encontra na OneClickObra.
             </div>
-
-            <div className="mt-4 flex flex-col gap-2 border-t border-[#D6CFC7]/70 pt-4">
+            <div className="flex flex-col gap-2">
               {user ? (
                 <>
                   <button
@@ -261,24 +192,20 @@ export default function Header() {
                   >
                     Entrar
                   </button>
-                  {showFullCtas && (
-                    <>
-                      <button
-                        type="button"
-                        onClick={() => openAuth('signup', 'professional')}
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#9E472A] px-4 py-3 text-sm font-semibold text-[#F5F2EB]"
-                      >
-                        <Users size={17} /> Sou Profissional
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => openAuth('signup', 'client')}
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1B302C] px-4 py-3 text-sm font-semibold text-[#F5F2EB]"
-                      >
-                        <Briefcase size={17} /> Contratar
-                      </button>
-                    </>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => openAuth('signup', 'professional')}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#9E472A] px-4 py-3 text-sm font-semibold text-[#F5F2EB]"
+                  >
+                    <Users size={17} /> Sou Profissional
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openAuth('signup', 'client')}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1B302C] px-4 py-3 text-sm font-semibold text-[#F5F2EB]"
+                  >
+                    <Briefcase size={17} /> Contratar
+                  </button>
                 </>
               )}
             </div>
