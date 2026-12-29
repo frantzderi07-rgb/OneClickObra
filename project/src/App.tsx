@@ -18,6 +18,9 @@ const PostJobPage = lazy(() => import('./pages/PostJobPage'));
 const DashboardPage = lazy(() => import('./pages/DashboardPage'));
 const LearnPage = lazy(() => import('./pages/LearnPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
+const ServicesPage = lazy(() => import('./pages/ServicesPage'));
+const RegisterPage = lazy(() => import('./pages/RegisterPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
 const PartnersPage = lazy(() => import('./pages/PartnersPage'));
 const ToolsPage = lazy(() => import('./pages/ToolsPage'));
 const ContractGeneratorPage = lazy(() => import('./pages/ContractGeneratorPage'));
@@ -78,6 +81,18 @@ const PAGE_META: Record<string, { title: string; description: string }> = {
   about: {
     title: 'Sobre a OneClickObra | Missão, Visão e LGPD',
     description: 'Conheça a história da OneClickObra, nossos valores, gestão e compromisso com a transparência na construção civil.',
+  },
+  services: {
+    title: 'Nossos Serviços | OneClickObra',
+    description: 'Conheça todas as soluções da OneClickObra: profissionais, vagas, ferramentas, contratos e capacitação.',
+  },
+  register: {
+    title: 'Cadastro Gratuito | OneClickObra',
+    description: 'Crie sua conta como profissional, cliente ou empresa e conecte-se à construção civil.',
+  },
+  contact: {
+    title: 'Fale Conosco e Cobertura | OneClickObra',
+    description: 'Entre em contato com a OneClickObra e consulte o mapa dinâmico de cobertura a partir de Andradina - SP.',
   },
   partners: {
     title: 'Parceiros e Empresas | OneClickObra',
@@ -183,6 +198,12 @@ function AppContent() {
         return <CommunityPage professionals={professionals} jobs={jobs} />;
       case 'about':
         return <AboutPage />;
+      case 'services':
+        return <ServicesPage />;
+      case 'register':
+        return <RegisterPage />;
+      case 'contact':
+        return <ContactPage professionals={professionals} />;
       case 'partners':
         return <PartnersPage />;
       case 'privacy':
@@ -197,10 +218,10 @@ function AppContent() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F5F0] text-slate-900">
+    <div className="min-h-screen flex flex-col bg-[#F5F2EB] text-[#1E1E1E]">
       <AnalyticsManager />
       <Header />
-      {!['home', 'professionals', 'jobs', 'tools', 'learn', 'community', 'about', 'partners', 'not-found'].includes(page.name) && <Breadcrumbs />}
+      {!['home', 'professionals', 'jobs', 'tools', 'learn', 'community', 'about', 'services', 'register', 'contact', 'partners', 'not-found'].includes(page.name) && <Breadcrumbs />}
       <main className="flex-1">
         <Suspense fallback={<PageFallback />}>
           {renderPage()}
@@ -228,6 +249,9 @@ function Breadcrumbs() {
     contracts: 'Gerador de Contratos',
     community: 'Comunidade',
     about: 'Sobre Nós',
+    services: 'Nossos Serviços',
+    register: 'Cadastro',
+    contact: 'Fale Conosco',
     partners: 'Lojas Parceiras',
     privacy: 'Política de Privacidade',
     terms: 'Termos de Uso',

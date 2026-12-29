@@ -12,6 +12,9 @@ export type Page =
   | { name: 'contracts' }
   | { name: 'community' }
   | { name: 'about' }
+  | { name: 'services' }
+  | { name: 'register' }
+  | { name: 'contact' }
   | { name: 'partners' }
   | { name: 'dashboard' }
   | { name: 'reset-password' }
@@ -37,6 +40,9 @@ function pageFromPath(pathname: string): Page {
   if (path === '/contratos') return { name: 'contracts' };
   if (path === '/comunidade') return { name: 'community' };
   if (path === '/sobre') return { name: 'about' };
+  if (path === '/servicos') return { name: 'services' };
+  if (path === '/cadastro') return { name: 'register' };
+  if (path === '/fale-conosco') return { name: 'contact' };
   if (path === '/parceiros') return { name: 'partners' };
   if (path === '/painel') return { name: 'dashboard' };
   if (path === '/redefinir-senha') return { name: 'reset-password' };
@@ -58,6 +64,9 @@ function pathFromPage(page: Page): string {
     case 'contracts': return '/contratos';
     case 'community': return '/comunidade';
     case 'about': return '/sobre';
+    case 'services': return '/servicos';
+    case 'register': return '/cadastro';
+    case 'contact': return '/fale-conosco';
     case 'partners': return '/parceiros';
     case 'dashboard': return '/painel';
     case 'reset-password': return '/redefinir-senha';

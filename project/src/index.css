@@ -4,17 +4,28 @@
 
 @layer base {
   :root {
-    --oco-cream: #FAF7F2;
-    --oco-cream-soft: #FFFDF9;
-    --oco-cream-warm: #F3EDE2;
-    --oco-navy: #0F172A;
-    --oco-charcoal: #18181B;
-    --oco-orange: #EA580C;
+    --oco-bg: #F5F2EB;
+    --oco-surface: #FFFFFF;
+    --oco-border: #D6CFC7;
+    --oco-primary: #9E472A;
+    --oco-primary-hover: #7D351E;
+    --oco-secondary: #1B302C;
+    --oco-wood: #5C4033;
+    --oco-bronze: #B88A44;
+    --oco-ink: #1E1E1E;
+
+    /* Aliases de compatibilidade */
+    --oco-cream: #F5F2EB;
+    --oco-cream-soft: #FFFFFF;
+    --oco-cream-warm: #EDE7DC;
+    --oco-navy: #1B302C;
+    --oco-charcoal: #1E1E1E;
+    --oco-orange: #9E472A;
   }
 
   body {
-    background-color: #FAF7F2;
-    color: #0F172A;
+    background-color: #F5F2EB;
+    color: #1E1E1E;
   }
 }
 
@@ -36,10 +47,93 @@
   }
 }
 
+@keyframes ocoLineDraw {
+  from {
+    stroke-dashoffset: 1000;
+    opacity: 0.2;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes ocoCursorClickPulse {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  35% {
+    transform: translate(-1.2px, 1.4px) scale(0.92);
+  }
+  60% {
+    transform: translate(0.4px, -0.4px) scale(1.05);
+  }
+}
+
+@keyframes ocoStructureReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ocoSloganReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .oco-ambient-motion {
   animation: ocoBlueprintDrift 14s ease-in-out infinite;
 }
 
 .oco-ambient-scan {
   animation: ocoScanLine 6s linear infinite;
+}
+
+.oco-logo-structure {
+  animation: ocoStructureReveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.oco-logo-cursor {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ocoCursorClickPulse 2.8s ease-in-out infinite;
+}
+
+.group:hover .oco-logo-cursor,
+.oco-logo-wrapper:hover .oco-logo-cursor {
+  animation: ocoCursorClickPulse 0.9s ease-in-out infinite;
+}
+
+.oco-slogan-reveal {
+  animation: ocoSloganReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+}
+
+.oco-bp-draw {
+  stroke-dasharray: 1000;
+  animation: ocoLineDraw 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oco-ambient-motion,
+  .oco-ambient-scan,
+  .oco-logo-structure,
+  .oco-logo-cursor,
+  .oco-slogan-reveal,
+  .oco-bp-draw {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

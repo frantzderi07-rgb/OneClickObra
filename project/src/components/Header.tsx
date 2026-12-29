@@ -1,23 +1,52 @@
 import { useState } from 'react';
-import { Briefcase, LayoutDashboard, LogOut, Menu, Users, X } from 'lucide-react';
+import { ArrowLeft, Briefcase, LayoutDashboard, LogOut, Menu, Users, X } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { useNav, type Page } from '@/lib/nav';
 import type { UserType } from '@/lib/types';
-import TopBrandBanner from './TopBrandBanner';
+import Logo from './Logo';
 import AuthModal from './AuthModal';
 
-const SLOGAN = 'Quem entende de obra, encontra na OneClickObra';
+interface NavItem {
+  label: string;
+  page: Page;
+}
 
-const links: { label: string; page: Page }[] = [
-  { label: 'Início', page: { name: 'home' } },
+const GROUP_1_LINKS: NavItem[] = [
+  { label: 'Home', page: { name: 'home' } },
+  { label: 'Sobre Nós', page: { name: 'about' } },
+  { label: 'Nossos Serviços', page: { name: 'services' } },
+  { label: 'Cadastro', page: { name: 'register' } },
+];
+
+const GROUP_2_LINKS: NavItem[] = [
   { label: 'Profissionais', page: { name: 'professionals' } },
-  { label: 'Vagas', page: { name: 'jobs' } },
   { label: 'Ferramentas', page: { name: 'tools' } },
+  { label: 'Vagas', page: { name: 'jobs' } },
+  { label: 'Parceiros', page: { name: 'partners' } },
+];
+
+const GROUP_3_LINKS: NavItem[] = [
   { label: 'Aprender', page: { name: 'learn' } },
   { label: 'Comunidade', page: { name: 'community' } },
-  { label: 'Parceiros', page: { name: 'partners' } },
-  { label: 'Sobre', page: { name: 'about' } },
+  { label: 'Contratos', page: { name: 'contracts' } },
+  { label: 'Fale Conosco', page: { name: 'contact' } },
 ];
+
+type NavGroup = 1 | 2 | 3;
+
+function getNavGroup(pageName: Page['name']): NavGroup {
+  if (
+    ['professionals', 'professional-detail', 'tools', 'jobs', 'job-detail', 'post-job', 'partners'].includes(
+      pageName,
+    )
+  ) {
+    return 2;
+  }
+  if (['learn', 'community', 'contracts', 'contact'].includes(pageName)) {
+    return 3;
+  }
+  return 1;
+}
 
 export default function Header() {
   const { user, signOut } = useAuth();
@@ -26,6 +55,11 @@ export default function Header() {
   const [authOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState<'signin' | 'signup'>('signup');
   const [authUserType, setAuthUserType] = useState<UserType>('professional');
+
+  const group = getNavGroup(page.name);
+  const links = group === 2 ? GROUP_2_LINKS : group === 3 ? GROUP_3_LINKS : GROUP_1_LINKS;
+  const showBackHome = group === 2 || group === 3;
+  const showFullCtas = group === 1 || group === 2;
 
   const openAuth = (mode: 'signin' | 'signup', type: UserType) => {
     setAuthMode(mode);
@@ -44,7 +78,7 @@ export default function Header() {
     setMobileOpen(false);
   };
 
-  const navLink = ({ label, page: target }: (typeof links)[number]) => {
+  const renderNavLink = ({ label, page: target }: NavItem) => {
     const active = isActive(target);
     return (
       <button
@@ -52,13 +86,13 @@ export default function Header() {
         type="button"
         onClick={() => goTo(target)}
         aria-current={active ? 'page' : undefined}
-        className={`group relative whitespace-nowrap py-2 text-sm font-medium transition-colors duration-200 ${
-          active ? 'text-[#F97316]' : 'text-zinc-200 hover:text-white'
+        className={`group relative whitespace-nowrap py-2 text-sm font-semibold transition-colors duration-200 ${
+          active ? 'text-[#9E472A]' : 'text-[#1B302C] hover:text-[#9E472A]'
         }`}
       >
         {label}
         <span
-          className={`absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded-full bg-[#F97316] transition-transform duration-300 ease-out ${
+          className={`absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded-full bg-[#9E472A] transition-transform duration-300 ease-out ${
             active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
           }`}
         />
@@ -68,94 +102,209 @@ export default function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40">
-        <style>{`
-          @keyframes ocoSloganAboveLoop {
-            0% {
-              opacity: 1;
-              transform: translateX(-100%);
-            }
-            49.9% {
-              opacity: 1;
-              transform: translateX(100vw);
-            }
-            50%, 100% {
-              opacity: 0;
-              transform: translateX(-100%);
-            }
-          }
-
-          @keyframes ocoSloganBelowLoop {
-            0%, 49.9% {
-              opacity: 0;
-              transform: translateX(-100%);
-            }
-            50% {
-              opacity: 1;
-              transform: translateX(-100%);
-            }
-            100% {
-              opacity: 1;
-              transform: translateX(100vw);
-            }
-          }
-
-          .oco-slogan-above {
-            animation: ocoSloganAboveLoop 24s linear infinite;
-          }
-
-          .oco-slogan-below {
-            animation: ocoSloganBelowLoop 24s linear infinite;
-          }
-        `}</style>
-
-        {/* 1. Bannière supérieure Midnight Navy tout en haut */}
-        <TopBrandBanner onNavigateHome={() => goTo({ name: 'home' })} />
-
-        {/* Bande d'animation du slogan AU-DESSUS du menu noir */}
-        <div
-          aria-hidden="true"
-          className="relative h-5 w-full overflow-hidden border-b border-zinc-800/80 bg-zinc-950 text-[11px] font-medium tracking-wide text-zinc-300"
-        >
-          <span className="oco-slogan-above absolute left-0 top-0.5 whitespace-nowrap">
-            {SLOGAN}
-          </span>
-        </div>
-
-        {/* 2. Barre de navigation Dark Charcoal (sans logo ni nom en double) */}
-        <div className="border-b border-zinc-800 bg-zinc-900/95 text-white shadow-md backdrop-blur-md">
-          <div className="mx-auto flex min-h-14 max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
-            <nav
-              aria-label="Navegação principal"
-              className="hidden flex-1 items-center justify-center gap-5 xl:flex 2xl:gap-7"
+      <header className="sticky top-0 z-40 border-b border-[#D6CFC7] bg-[#F5F2EB]/95 text-[#1B302C] shadow-sm backdrop-blur-md">
+        <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8">
+          {/* Logo original adaptado ao fundo claro + retorno discreto nos Grupos 2 e 3 */}
+          <div className="flex shrink-0 items-center gap-3">
+            <button
+              type="button"
+              onClick={() => goTo({ name: 'home' })}
+              aria-label="OneClickObra - Início"
+              className="focus:outline-none"
             >
-              {links.map(navLink)}
-              {!user && (
+              <Logo size="sm" variant="light" showSlogan={false} />
+            </button>
+
+            {showBackHome && (
+              <button
+                type="button"
+                onClick={() => goTo({ name: 'home' })}
+                className="hidden items-center gap-1 rounded-full border border-[#D6CFC7] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#5C4033] transition hover:border-[#9E472A] hover:text-[#9E472A] sm:inline-flex"
+              >
+                <ArrowLeft size={12} />
+                <span>Home</span>
+              </button>
+            )}
+          </div>
+
+          {/* Navegação Contextual Desktop */}
+          <nav
+            aria-label={`Navegação principal — Grupo ${group}`}
+            className="hidden items-center gap-6 lg:flex xl:gap-8"
+          >
+            {links.map(renderNavLink)}
+          </nav>
+
+          {/* Ações Desktop */}
+          <div className="hidden shrink-0 items-center gap-2.5 lg:flex">
+            {user ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => goTo({ name: 'dashboard' })}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#D6CFC7] bg-white px-4 py-2 text-sm font-semibold text-[#1B302C] transition hover:border-[#1B302C]"
+                >
+                  <LayoutDashboard size={16} /> Painel
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void signOut()}
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-[#5C4033] transition hover:text-[#9E472A]"
+                >
+                  <LogOut size={16} /> Sair
+                </button>
+              </>
+            ) : (
+              <>
                 <button
                   type="button"
                   onClick={() => openAuth('signin', 'professional')}
-                  className="group relative whitespace-nowrap py-2 text-sm font-medium text-zinc-200 transition-colors hover:text-white"
+                  className={`whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold transition ${
+                    showFullCtas
+                      ? 'text-[#1B302C] hover:text-[#9E472A]'
+                      : 'border border-[#1B302C] bg-transparent px-5 text-[#1B302C] hover:bg-[#1B302C] hover:text-[#F5F2EB]'
+                  }`}
                 >
                   Entrar
-                  <span className="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-[#F97316] transition-transform duration-300 ease-out group-hover:scale-x-100" />
                 </button>
-              )}
+
+                {showFullCtas && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => openAuth('signup', 'professional')}
+                      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#9E472A] px-4 py-2 text-sm font-semibold text-[#F5F2EB] shadow-sm transition hover:bg-[#7D351E]"
+                    >
+                      <Users size={15} /> Sou Profissional
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => openAuth('signup', 'client')}
+                      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#1B302C] px-4 py-2 text-sm font-semibold text-[#F5F2EB] shadow-sm transition hover:bg-[#27433E]"
+                    >
+                      <Briefcase size={15} /> Contratar
+                    </button>
+                  </>
+                )}
+              </>
+            )}
+          </div>
+
+          {/* Botão Mobile */}
+          <div className="flex items-center gap-2 lg:hidden">
+            <button
+              type="button"
+              className="rounded-lg border border-[#D6CFC7] bg-white p-2 text-[#1B302C] transition hover:border-[#9E472A] hover:text-[#9E472A]"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
+              aria-expanded={mobileOpen}
+            >
+              {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
+        </div>
+
+        {/* Faixa discreta de acesso rápido aos 3 grupos contextuais (Desktop) */}
+        <div className="hidden border-t border-[#D6CFC7]/70 bg-white/80 lg:block">
+          <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 text-[11px] font-medium text-[#5C4033] sm:px-6 lg:px-8">
+            <span className="inline-flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#B88A44]" aria-hidden="true" />
+              Quem entende de obra, encontra na OneClickObra.
+            </span>
+            <div className="flex items-center gap-4">
+              <button
+                type="button"
+                onClick={() => goTo({ name: 'home' })}
+                className={`transition hover:text-[#9E472A] ${group === 1 ? 'font-bold text-[#9E472A]' : ''}`}
+              >
+                Institucional
+              </button>
+              <span className="text-[#D6CFC7]" aria-hidden="true">•</span>
+              <button
+                type="button"
+                onClick={() => goTo({ name: 'professionals' })}
+                className={`transition hover:text-[#9E472A] ${group === 2 ? 'font-bold text-[#9E472A]' : ''}`}
+              >
+                Plataforma &amp; Obras
+              </button>
+              <span className="text-[#D6CFC7]" aria-hidden="true">•</span>
+              <button
+                type="button"
+                onClick={() => goTo({ name: 'learn' })}
+                className={`transition hover:text-[#9E472A] ${group === 3 ? 'font-bold text-[#9E472A]' : ''}`}
+              >
+                Conteúdo &amp; Contratos
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Drawer Mobile */}
+        {mobileOpen && (
+          <div className="border-t border-[#D6CFC7] bg-white px-4 py-4 shadow-lg lg:hidden">
+            {showBackHome && (
+              <button
+                type="button"
+                onClick={() => goTo({ name: 'home' })}
+                className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-[#D6CFC7] bg-[#F5F2EB] px-3 py-1.5 text-xs font-semibold text-[#5C4033]"
+              >
+                <ArrowLeft size={13} />
+                Voltar para Home
+              </button>
+            )}
+
+            <nav aria-label="Navegação móvel" className="flex flex-col gap-2">
+              {links.map(renderNavLink)}
             </nav>
 
-            <div className="hidden shrink-0 items-center gap-2.5 xl:flex">
+            {/* Atalhos discretos para os demais grupos no mobile */}
+            <div className="mt-4 flex flex-wrap gap-2 border-t border-[#D6CFC7]/70 pt-3">
+              {group !== 1 && (
+                <button
+                  type="button"
+                  onClick={() => goTo({ name: 'services' })}
+                  className="rounded-full bg-[#F5F2EB] px-3 py-1 text-xs font-semibold text-[#5C4033]"
+                >
+                  Nossos Serviços
+                </button>
+              )}
+              {group !== 2 && (
+                <button
+                  type="button"
+                  onClick={() => goTo({ name: 'professionals' })}
+                  className="rounded-full bg-[#F5F2EB] px-3 py-1 text-xs font-semibold text-[#5C4033]"
+                >
+                  Profissionais &amp; Ferramentas
+                </button>
+              )}
+              {group !== 3 && (
+                <button
+                  type="button"
+                  onClick={() => goTo({ name: 'contracts' })}
+                  className="rounded-full bg-[#F5F2EB] px-3 py-1 text-xs font-semibold text-[#5C4033]"
+                >
+                  Contratos &amp; Aprender
+                </button>
+              )}
+            </div>
+
+            <div className="mt-4 flex flex-col gap-2 border-t border-[#D6CFC7]/70 pt-4">
               {user ? (
                 <>
                   <button
                     type="button"
                     onClick={() => goTo({ name: 'dashboard' })}
-                    className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-zinc-200 transition hover:bg-zinc-800 hover:text-white"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#1B302C] px-4 py-2.5 text-sm font-semibold text-[#1B302C]"
                   >
                     <LayoutDashboard size={17} /> Painel
                   </button>
                   <button
                     type="button"
-                    onClick={() => void signOut()}
-                    className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-zinc-200 transition hover:bg-zinc-800 hover:text-white"
+                    onClick={() => {
+                      void signOut();
+                      setMobileOpen(false);
+                    }}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#D6CFC7] px-4 py-2.5 text-sm font-semibold text-[#5C4033]"
                   >
                     <LogOut size={17} /> Sair
                   </button>
@@ -164,104 +313,34 @@ export default function Header() {
                 <>
                   <button
                     type="button"
-                    onClick={() => openAuth('signup', 'professional')}
-                    className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EA580C] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#C2410C]"
+                    onClick={() => openAuth('signin', 'professional')}
+                    className="inline-flex w-full items-center justify-center rounded-full border border-[#1B302C] px-4 py-2.5 text-sm font-semibold text-[#1B302C]"
                   >
-                    <Users size={16} /> Sou Profissional
+                    Entrar
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => openAuth('signup', 'client')}
-                    className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-zinc-700 bg-zinc-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-zinc-700"
-                  >
-                    <Briefcase size={16} /> Contratar
-                  </button>
+                  {showFullCtas && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => openAuth('signup', 'professional')}
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#9E472A] px-4 py-3 text-sm font-semibold text-[#F5F2EB]"
+                      >
+                        <Users size={17} /> Sou Profissional
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => openAuth('signup', 'client')}
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1B302C] px-4 py-3 text-sm font-semibold text-[#F5F2EB]"
+                      >
+                        <Briefcase size={17} /> Contratar
+                      </button>
+                    </>
+                  )}
                 </>
               )}
             </div>
-
-            <div className="flex w-full items-center justify-between xl:hidden">
-              <span className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
-                Menu
-              </span>
-              <button
-                type="button"
-                className="rounded-lg p-2 text-zinc-200 transition hover:bg-zinc-800 hover:text-white"
-                onClick={() => setMobileOpen(!mobileOpen)}
-                aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
-                aria-expanded={mobileOpen}
-              >
-                {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-              </button>
-            </div>
           </div>
-
-          {mobileOpen && (
-            <div className="border-t border-zinc-800 bg-zinc-900 px-4 py-4 xl:hidden">
-              <nav aria-label="Navegação móvel" className="flex flex-col gap-3">
-                {links.map(navLink)}
-              </nav>
-              <div className="mt-4 flex flex-col gap-2 border-t border-zinc-800 pt-4">
-                {user ? (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => goTo({ name: 'dashboard' })}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-zinc-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-800"
-                    >
-                      <LayoutDashboard size={17} /> Painel
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        void signOut();
-                        setMobileOpen(false);
-                      }}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-zinc-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-800"
-                    >
-                      <LogOut size={17} /> Sair
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => openAuth('signin', 'professional')}
-                      className="inline-flex w-full items-center justify-center rounded-full border border-zinc-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-800"
-                    >
-                      Entrar
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => openAuth('signup', 'professional')}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#EA580C] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#C2410C]"
-                    >
-                      <Users size={17} /> Sou Profissional
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => openAuth('signup', 'client')}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-zinc-700 bg-zinc-800 px-4 py-3 text-sm font-semibold text-white transition hover:bg-zinc-700"
-                    >
-                      <Briefcase size={17} /> Contratar
-                    </button>
-                  </>
-                )}
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* Bande d'animation du slogan EN DESSOUS du menu noir */}
-        <div
-          role="marquee"
-          aria-label={SLOGAN}
-          className="relative h-5 w-full overflow-hidden border-b border-slate-800 bg-zinc-950 text-[11px] font-medium tracking-wide text-zinc-300"
-        >
-          <span className="oco-slogan-below absolute left-0 top-0.5 whitespace-nowrap">
-            {SLOGAN}
-          </span>
-        </div>
+        )}
       </header>
 
       <AuthModal

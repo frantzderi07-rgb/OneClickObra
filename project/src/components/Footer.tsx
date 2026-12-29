@@ -46,24 +46,24 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-t border-slate-800 bg-slate-900 text-slate-300">
+    <footer className="border-t border-[#5C4033] bg-[#1B302C] text-[#F5F2EB]">
       {/* Seção Newsletter */}
-      <div className="border-b border-slate-800">
+      <div className="border-b border-[#5C4033]">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-10 sm:px-6 lg:flex-row lg:items-center lg:px-8">
           <div>
-            <h3 className="flex items-center gap-2 text-xl font-bold text-white">
-              <Mail className="h-5 w-5 text-[#EA580C]" />
+            <h3 className="flex items-center gap-2 text-xl font-bold text-[#F5F2EB]">
+              <Mail className="h-5 w-5 text-[#B88A44]" />
               Receba novas oportunidades por e-mail
             </h3>
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-1 text-sm text-[#F5F2EB]/75">
               Vagas na construção civil, novos profissionais e novidades do OneClickObra direto na sua caixa de entrada.
             </p>
           </div>
 
           <div className="w-full lg:w-auto lg:min-w-[420px]">
             {inscrito ? (
-              <div className="flex items-center gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/15 px-4 py-3 text-sm text-emerald-300">
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-400" />
+              <div className="flex items-center gap-2.5 rounded-xl border border-[#B88A44]/60 bg-[#243E39] px-4 py-3 text-sm text-[#F5F2EB]">
+                <CheckCircle2 className="h-5 w-5 shrink-0 text-[#B88A44]" />
                 <span>
                   Inscrição confirmada! Você receberá nossas novidades em breve.
                 </span>
@@ -82,18 +82,18 @@ export default function Footer() {
                     if (erroNewsletter) setErroNewsletter('');
                   }}
                   placeholder="Digite seu melhor e-mail"
-                  className="flex-1 rounded-xl border border-slate-700 bg-slate-800/90 px-4 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none"
+                  className="flex-1 rounded-xl border border-[#5C4033] bg-[#142522] px-4 py-2.5 text-sm text-[#F5F2EB] placeholder:text-[#F5F2EB]/55 focus:border-[#B88A44] focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="shrink-0 cursor-pointer rounded-xl bg-[#EA580C] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#C2410C]"
+                  className="shrink-0 cursor-pointer rounded-xl bg-[#9E472A] px-5 py-2.5 text-sm font-semibold text-[#F5F2EB] transition hover:bg-[#7D351E]"
                 >
                   Quero receber
                 </button>
               </form>
             )}
             {erroNewsletter && (
-              <p className="mt-1.5 text-xs text-rose-400">{erroNewsletter}</p>
+              <p className="mt-1.5 text-xs text-[#F3B5A0]">{erroNewsletter}</p>
             )}
           </div>
         </div>
@@ -111,23 +111,23 @@ export default function Footer() {
             >
               <Logo size="md" variant="dark" showSlogan={false} />
             </button>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#F5F2EB]/80">
               Quem entende de obra, encontra na OneClickObra. Conectando clientes,
               profissionais e oportunidades na construção civil com transparência e agilidade.
             </p>
           </div>
 
           <div className="md:col-span-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-white">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#B88A44]">
               Plataforma
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 space-y-2.5 text-sm text-[#F5F2EB]/90">
               {platformLinks.map(({ label, page }) => (
                 <li key={label}>
                   <button
                     type="button"
                     onClick={() => handleNav(page)}
-                    className="transition hover:text-[#F97316]"
+                    className="transition hover:text-[#B88A44]"
                   >
                     {label}
                   </button>
@@ -137,16 +137,16 @@ export default function Footer() {
           </div>
 
           <div className="md:col-span-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-white">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#B88A44]">
               Conteúdo & Institucional
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 space-y-2.5 text-sm text-[#F5F2EB]/90">
               {resourceLinks.map(({ label, page }) => (
                 <li key={label}>
                   <button
                     type="button"
                     onClick={() => handleNav(page)}
-                    className="transition hover:text-[#F97316]"
+                    className="transition hover:text-[#B88A44]"
                   >
                     {label}
                   </button>
@@ -156,7 +156,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-800 pt-6 text-center text-xs text-slate-400 sm:flex-row sm:text-left">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-[#5C4033] pt-6 text-center text-xs text-[#F5F2EB]/75 sm:flex-row sm:text-left">
           <p>
             © 2026 OneClickObra — Todos os direitos reservados. Proibida a reprodução sem
             autorização.
@@ -165,14 +165,14 @@ export default function Footer() {
             <button
               type="button"
               onClick={() => handleNav({ name: 'privacy' })}
-              className="text-slate-300 underline-offset-4 transition hover:text-[#F97316] hover:underline"
+              className="text-[#F5F2EB] underline-offset-4 transition hover:text-[#B88A44] hover:underline"
             >
               Política de Privacidade (LGPD)
             </button>
             <button
               type="button"
               onClick={() => handleNav({ name: 'terms' })}
-              className="text-slate-300 underline-offset-4 transition hover:text-[#F97316] hover:underline"
+              className="text-[#F5F2EB] underline-offset-4 transition hover:text-[#B88A44] hover:underline"
             >
               Termos de Uso
             </button>

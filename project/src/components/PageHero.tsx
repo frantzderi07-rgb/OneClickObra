@@ -14,7 +14,7 @@ export interface PageHeroProps {
   children?: React.ReactNode;
   pageLabel?: string;
   eyebrow?: string;
-  icon?: any;
+  icon?: React.ElementType;
   description?: string;
   actions?: React.ReactNode;
   visual?: React.ReactNode;
@@ -75,6 +75,11 @@ export default function PageHero({
   backLabel = 'Voltar ao Início',
   onBack,
   children,
+  eyebrow,
+  description,
+  actions,
+  visual: customVisual,
+  floatingBadges,
 }: PageHeroProps) {
   const { page, navigate } = useNav();
   const key = (section ?? page.name).toLowerCase();
@@ -84,7 +89,9 @@ export default function PageHero({
 
   const resolvedSrc = imageUrl ?? visual.src;
   const resolvedAlt = imageAlt ?? visual.alt;
-  const resolvedTag = badge ?? visual.tag;
+  const resolvedBadge = badge ?? eyebrow;
+  const resolvedSubtitle = subtitle ?? description;
+  const resolvedTag = resolvedBadge ?? visual.tag;
 
   const handleBack = () => {
     if (onBack) {
@@ -95,13 +102,13 @@ export default function PageHero({
   };
 
   return (
-    <section className="relative overflow-hidden border-b border-slate-800 bg-slate-900 text-white">
+    <section className="relative overflow-hidden border-b border-[#D6CFC7] bg-[#F5F2EB] text-[#1E1E1E]">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-10 lg:px-8">
         <div className="mb-6">
           <button
             type="button"
             onClick={handleBack}
-            className="inline-flex items-center gap-2 rounded-full border border-slate-700/90 bg-slate-800/80 px-4 py-2 text-xs font-semibold text-slate-100 transition hover:border-[#EA580C] hover:bg-slate-800 hover:text-[#FB923C] sm:text-sm"
+            className="inline-flex items-center gap-2 rounded-full border border-[#D6CFC7] bg-white px-4 py-2 text-xs font-semibold text-[#1B302C] transition hover:border-[#9E472A] hover:text-[#9E472A] sm:text-sm"
           >
             <ArrowLeft size={16} />
             <span>{backLabel}</span>
@@ -109,48 +116,54 @@ export default function PageHero({
         </div>
 
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Colonne de gauche */}
+          {/* Coluna de texto */}
           <div className="lg:col-span-7">
-            {badge && (
-              <span className="inline-flex items-center rounded-full border border-orange-500/30 bg-[#EA580C]/15 px-3.5 py-1 text-xs font-semibold text-[#FB923C]">
-                {badge}
+            {resolvedBadge && (
+              <span className="inline-flex items-center rounded-full border border-[#B88A44]/40 bg-white px-3.5 py-1 text-xs font-semibold text-[#9E472A] shadow-sm">
+                {resolvedBadge}
               </span>
             )}
 
             {title && (
-              <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
+              <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-[#1B302C] sm:text-3xl lg:text-4xl">
                 {title}
               </h1>
             )}
 
-            {subtitle && (
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-                {subtitle}
+            {resolvedSubtitle && (
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#5C4033] sm:text-base">
+                {resolvedSubtitle}
               </p>
             )}
 
+            {actions && <div className="mt-5">{actions}</div>}
             {children && <div className="mt-5">{children}</div>}
           </div>
 
-          {/* Colonne de droite */}
+          {/* Coluna visual */}
           <div className="relative lg:col-span-5">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-2 rounded-3xl bg-[#EA580C]/15 blur-xl"
+              className="pointer-events-none absolute -inset-2 rounded-3xl bg-[#B88A44]/15 blur-xl"
             />
-            <div className="relative overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-800 shadow-xl">
-              <img
-                src={resolvedSrc}
-                alt={resolvedAlt}
-                width={1200}
-                height={720}
-                decoding="async"
-                className="h-48 w-full object-cover sm:h-56 lg:h-60"
-              />
-              <span className="absolute bottom-3 left-3 rounded-full border border-white/15 bg-slate-900/80 px-3 py-1 text-[11px] font-semibold tracking-wide text-slate-200 backdrop-blur-sm">
+            <div className="relative overflow-hidden rounded-2xl border border-[#D6CFC7] bg-white shadow-xl">
+              {customVisual ? (
+                customVisual
+              ) : (
+                <img
+                  src={resolvedSrc}
+                  alt={resolvedAlt}
+                  width={1200}
+                  height={720}
+                  decoding="async"
+                  className="h-48 w-full object-cover sm:h-56 lg:h-60"
+                />
+              )}
+              <span className="absolute bottom-3 left-3 rounded-full border border-[#D6CFC7]/70 bg-[#1B302C]/85 px-3 py-1 text-[11px] font-semibold tracking-wide text-[#F5F2EB] backdrop-blur-sm">
                 {resolvedTag}
               </span>
             </div>
+            {floatingBadges}
           </div>
         </div>
       </div>
