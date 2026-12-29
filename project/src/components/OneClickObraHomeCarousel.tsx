@@ -64,6 +64,7 @@ const SLIDES: SlideItem[] = [
       { label: 'Aprender', route: '/aprender' },
       { label: 'Comunidade', route: '/comunidade', variant: 'primary' },
       { label: 'Contratos', route: '/contratos', variant: 'dark' },
+      { label: 'Contratar', route: '/contratar', variant: 'primary' },
     ],
   },
 ];
@@ -101,6 +102,7 @@ export default function OneClickObraHomeCarousel({
 
   const handleRouteClick = (e: React.MouseEvent<HTMLAnchorElement>, route: string) => {
     e.preventDefault();
+    e.stopPropagation();
     if (route === '/' || route === '/sobre-nos' || route === '/servicos') {
       if (route === '/') navigate({ name: 'home' });
       else if (route === '/sobre-nos') navigate({ name: 'about' });
@@ -122,6 +124,12 @@ export default function OneClickObraHomeCarousel({
     } else {
       navigate({ name: 'home' });
     }
+  };
+
+  const handleActiveCardClick = (slide: SlideItem) => {
+    if (slide.id === 0) navigate({ name: 'about' });
+    else if (slide.id === 1) navigate({ name: 'services' });
+    else navigate({ name: 'jobs' });
   };
 
   const getCardStyle = (index: number): React.CSSProperties => {
@@ -193,11 +201,21 @@ export default function OneClickObraHomeCarousel({
                 return (
                   <div
                     key={slide.id}
-                    onClick={() => !isActive && selectIndex(index)}
+                    onClick={() => isActive ? handleActiveCardClick(slide) : selectIndex(index)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        if (isActive) handleActiveCardClick(slide);
+                        else selectIndex(index);
+                      }
+                    }}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={isActive ? `${slide.title}: abrir seção` : `Selecionar ${slide.title}`}
                     style={{
                       ...styles.card,
                       ...getCardStyle(index),
-                      cursor: isActive ? 'default' : 'pointer',
+                      cursor: 'pointer',
                     }}
                   >
                     <div style={styles.imageBanner}>

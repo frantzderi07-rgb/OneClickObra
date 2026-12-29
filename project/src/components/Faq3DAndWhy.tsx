@@ -79,13 +79,22 @@ export default function Faq3DAndWhy() {
           <h2 className="mt-2 text-2xl font-extrabold">Por que OneClickObra?</h2>
           <div className="mt-6 space-y-5">
             {[
-              [Zap, 'Rápido', 'Encontre profissionais disponíveis na sua cidade em poucos cliques.'],
-              [ShieldCheck, 'Seguro', 'Perfis organizados por especialidade e experiência.'],
-              [FileCheck2, 'Sem burocracia', 'Contato direto no WhatsApp sem intermediários.'],
-            ].map(([Icon, title, description]) => {
+              [Zap, 'Rápido', 'Encontre profissionais disponíveis na sua cidade em poucos cliques.', 'professionals'],
+              [ShieldCheck, 'Seguro', 'Perfis organizados por especialidade e experiência.', 'professionals'],
+              [FileCheck2, 'Sem burocracia', 'Contato direto no WhatsApp sem intermediários.', 'contact'],
+            ].map(([Icon, title, description, target]) => {
               const BenefitIcon = Icon as typeof Zap;
               return (
-                <div key={title as string} className="flex gap-3">
+                <button
+                  type="button"
+                  key={title as string}
+                  onClick={() => navigate(
+                    target === 'professionals'
+                      ? { name: 'professionals' }
+                      : { name: 'contact' },
+                  )}
+                  className="flex w-full gap-3 text-left"
+                >
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F5F2EB]/10 text-[#B88A44]">
                     <BenefitIcon size={20} />
                   </div>
@@ -93,7 +102,7 @@ export default function Faq3DAndWhy() {
                     <h3 className="font-bold">{title as string}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-[#F5F2EB]/75">{description as string}</p>
                   </div>
-                </div>
+                </button>
               );
             })}
           </div>

@@ -28,56 +28,6 @@ export default function Header() {
 
   return (
     <>
-      <style>{`
-        @keyframes sloganCleanOrbit {
-          0% {
-            left: 24px;
-            transform: translate3d(0, -27px, 0);
-          }
-          45% {
-            left: calc(100% - 365px);
-            transform: translate3d(0, -27px, 0);
-          }
-          50% {
-            left: calc(100% - 365px);
-            transform: translate3d(0, 27px, 0);
-          }
-          95% {
-            left: 24px;
-            transform: translate3d(0, 27px, 0);
-          }
-          100% {
-            left: 24px;
-            transform: translate3d(0, -27px, 0);
-          }
-        }
-        .oneclick-clean-orbit-track {
-          position: absolute;
-          inset: 0;
-          pointer-events: none;
-          overflow: hidden;
-        }
-        .oneclick-clean-slogan {
-          position: absolute;
-          top: 50%;
-          margin-top: -9px;
-          white-space: nowrap;
-          font-size: 0.82rem;
-          font-weight: 500;
-          color: #111827;
-          letter-spacing: 0.2px;
-          will-change: left, transform;
-          animation: sloganCleanOrbit 16s linear infinite;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .oneclick-clean-slogan {
-            animation: none;
-            left: 24px;
-            transform: translate3d(0, -27px, 0);
-          }
-        }
-      `}</style>
-
       <header className="sticky top-0 z-40 h-[82px] overflow-hidden border-b border-[#D6CFC7] bg-[#F5F2EB]/95 text-[#1B302C] shadow-sm backdrop-blur-md">
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <div
