@@ -5,19 +5,21 @@
 @layer base {
   :root {
     --oco-bg: #F5F2EB;
-    --oco-surface: #FFFFFF;
-    --oco-border: #D6CFC7;
+    --oco-surface: #FAF6F0;
+    --oco-surface-alt: #F3ECE1;
+    --oco-border: #D8CEBE;
     --oco-primary: #9E472A;
     --oco-primary-hover: #7D351E;
     --oco-secondary: #1B302C;
-    --oco-wood: #5C4033;
+    --oco-wood: #5C3824;
+    --oco-oak: #C8A878;
     --oco-bronze: #B88A44;
     --oco-ink: #1E1E1E;
 
-    /* Aliases de compatibilidade */
+    /* Aliases de compatibilidade amadeirados */
     --oco-cream: #F5F2EB;
-    --oco-cream-soft: #FFFFFF;
-    --oco-cream-warm: #EDE7DC;
+    --oco-cream-soft: #FAF6F0;
+    --oco-cream-warm: #F3ECE1;
     --oco-navy: #1B302C;
     --oco-charcoal: #1E1E1E;
     --oco-orange: #9E472A;
