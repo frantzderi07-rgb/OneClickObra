@@ -76,7 +76,31 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-[#F5F2EB] text-[#1E1E1E]">
-      <OneClickObraHomeCarousel />
+      <OneClickObraHomeCarousel
+        onNavigate={(route) => {
+          if (route === 'entrar') {
+            setAuthOpen(true);
+          } else if (route === 'sobre-nos') {
+            navigate({ name: 'about' });
+          } else if (route === 'servicos') {
+            navigate({ name: 'services' });
+          } else if (route === 'contratos') {
+            navigate({ name: 'contracts' });
+          } else if (route === 'contratar') {
+            navigate({ name: 'jobs' });
+          } else if (route === 'cadastro') {
+            navigate({ name: 'register' });
+          } else if (route === 'sou-profissional') {
+            navigate({ name: 'professionals' });
+          } else if (route === 'aprender') {
+            navigate({ name: 'learn' });
+          } else if (route === 'comunidade') {
+            navigate({ name: 'community' });
+          } else {
+            navigate({ name: 'home' });
+          }
+        }}
+      />
 
       {/* SECTION 1: PLANTA BAIXA VIVA (HERO + SCROLL-DRIVEN BLUEPRINT) */}
       <LiveBlueprintCanvas onOpenSignup={handleOpenSignup} />
