@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { AuthProvider } from './lib/auth';
+import { useAuth } from './lib/auth';
 import { NavProvider, useNav } from './lib/nav';
 import * as queries from './lib/queries';
 import type { Job, ProfessionalWithStats } from './lib/types';
@@ -122,6 +123,7 @@ const PAGE_META: Record<string, { title: string; description: string }> = {
 
 function AppContent() {
   const { page } = useNav();
+  const { user, profile, loading: authLoading } = useAuth();
   const [professionals, setProfessionals] = useState<ProfessionalWithStats[]>([]);
   const [jobs, setJobs] = useState<Job[]>([]);
 
@@ -165,6 +167,37 @@ function AppContent() {
   }, []);
 
   const renderPage = () => {
+    if (page.name === 'dashboard' || page.name === 'post-job') {
+      if (authLoading) return <PageFallback />;
+      if (!user || !profile) {
+        return (
+          <div className="mx-auto max-w-lg px-4 py-16 text-center">
+            <div className="rounded-2xl border border-stone-200 bg-white p-8">
+              <h1 className="text-2xl font-bold text-navy-900">Acesso restrito</h1>
+              <p className="mt-3 text-slate-600">Entre com sua conta antes de acessar esta página.</p>
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent('OneClickObra:open-auth'))}
+                className="btn-primary mt-6"
+              >
+                Entrar
+              </button>
+            </div>
+          </div>
+        );
+      }
+      if (page.name === 'post-job' && profile.user_type !== 'company' && profile.user_type !== 'professional') {
+        return (
+          <div className="mx-auto max-w-lg px-4 py-16 text-center">
+            <div className="rounded-2xl border border-stone-200 bg-white p-8">
+              <h1 className="text-2xl font-bold text-navy-900">Perfil não permitido</h1>
+              <p className="mt-3 text-slate-600">Somente profissionais e empresas podem publicar vagas.</p>
+            </div>
+          </div>
+        );
+      }
+    }
+
     switch (page.name) {
       case 'home':
         return <HomePage />;

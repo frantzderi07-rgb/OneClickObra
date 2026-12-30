@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Briefcase, LayoutDashboard, LogOut, Menu, Users, X } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { useNav, type Page } from '@/lib/nav';
@@ -20,6 +20,12 @@ export default function Header() {
     setAuthOpen(true);
     setMobileOpen(false);
   };
+
+  useEffect(() => {
+    const handleOpenAuth = () => openAuth('signin', 'professional');
+    window.addEventListener('OneClickObra:open-auth', handleOpenAuth);
+    return () => window.removeEventListener('OneClickObra:open-auth', handleOpenAuth);
+  }, []);
 
   const goTo = (target: Page) => {
     navigate(target);

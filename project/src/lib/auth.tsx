@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import type { Session, User } from '@supabase/supabase-js';
 import { supabase, isSupabaseConfigured } from './supabase';
-import { clearActiveLocalUser, createLocalAccount, getActiveLocalUser, getLocalProfile, getProfileExtras, signInLocal, updateLocalEmail } from './localStore';
+import { clearActiveLocalUser, getActiveLocalUser, getLocalProfile, getProfileExtras, updateLocalEmail } from './localStore';
 import type { Profile, UserType } from './types';
 import type { LocalUser } from './localStore';
 
@@ -84,11 +84,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (isSupabaseConfigured && getActiveLocalUser()) {
       clearActiveLocalUser();
     }
-    const activeLocalUser = !isSupabaseConfigured ? getActiveLocalUser() : null;
-    if (activeLocalUser) {
-      setUser(activeLocalUser);
-      void fetchProfile(activeLocalUser.id).finally(() => setLoading(false));
-    } else if (!isSupabaseConfigured) {
+    if (!isSupabaseConfigured) {
       setLoading(false);
     }
 
@@ -113,17 +109,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       subscription = data.subscription;
     }
 
-    const syncLocalProfile = () => {
-      if (isSupabaseConfigured) return;
-      const localUser = getActiveLocalUser();
-      if (localUser) void fetchProfile(localUser.id);
-    };
-    window.addEventListener('OneClickObra:data-changed', syncLocalProfile);
-    window.addEventListener('storage', syncLocalProfile);
     return () => {
       subscription?.unsubscribe();
-      window.removeEventListener('OneClickObra:data-changed', syncLocalProfile);
-      window.removeEventListener('storage', syncLocalProfile);
     };
   }, []);
 
@@ -144,11 +131,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       is_available: details.is_available ?? true,
       company_cnpj: userType === 'company' ? details.cnpj ?? null : null,
     };
-    const localProfileData = {
-      ...profileData,
-      company_cnpj: userType === 'company' ? details.cnpj ?? null : null,
-    };
-
     if (isSupabaseConfigured) {
       try {
         const { data, error } = await supabase.auth.signUp({
@@ -202,20 +184,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     }
 
-    try {
-      const result = await createLocalAccount(email, password, {
-        ...localProfileData,
-        user_type: userType,
-        city: profileData.city,
-        state: profileData.state,
-      });
-      setUser(result.user);
-      setSession(null);
-      setProfile(result.profile);
-      return { error: null, userId: result.user.id };
-    } catch (error) {
-      return { error: error instanceof Error ? error.message : 'Não foi possível criar a conta.' };
-    }
+    return { error: 'O cadastro não está disponível porque a configuração segura do Supabase não foi encontrada.' };
   };
 
   const signIn: AuthContextValue['signIn'] = async (email, password) => {
@@ -230,16 +199,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     }
 
-    try {
-      const localUser = await signInLocal(email, password);
-      if (!localUser) return { error: 'E-mail ou senha inválidos.' };
-      setUser(localUser);
-      setSession(null);
-      await fetchProfile(localUser.id);
-      return { error: null, userId: localUser.id };
-    } catch (error) {
-      return { error: error instanceof Error ? error.message : 'Não foi possível entrar.' };
-    }
+    return { error: 'O acesso não está disponível porque a configuração segura do Supabase não foi encontrada.' };
   };
 
   const sendPasswordReset: AuthContextValue['sendPasswordReset'] = async (email) => {
