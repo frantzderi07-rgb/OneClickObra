@@ -5,6 +5,7 @@ import { NavProvider, useNav } from './lib/nav';
 import * as queries from './lib/queries';
 import type { Job, ProfessionalWithStats } from './lib/types';
 import Header from './components/Header';
+import CategoryMiniBanner3D from './components/CategoryMiniBanner3D';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
 import WhatsAppAssistantButton from './components/WhatsAppAssistantButton';
@@ -122,7 +123,7 @@ const PAGE_META: Record<string, { title: string; description: string }> = {
 };
 
 function AppContent() {
-  const { page } = useNav();
+  const { page, navigate } = useNav();
   const { user, profile, loading: authLoading } = useAuth();
   const [professionals, setProfessionals] = useState<ProfessionalWithStats[]>([]);
   const [jobs, setJobs] = useState<Job[]>([]);
@@ -254,6 +255,36 @@ function AppContent() {
     <div className="min-h-screen flex flex-col bg-[#F5F2EB] text-[#1E1E1E]">
       <AnalyticsManager />
       <Header />
+      <CategoryMiniBanner3D
+        currentRoute={page.name}
+        onNavigate={(route) => {
+          switch (route) {
+            case 'home':
+              navigate({ name: 'home' });
+              break;
+            case 'sobre-nos':
+              navigate({ name: 'about' });
+              break;
+            case 'servicos':
+              navigate({ name: 'services' });
+              break;
+            case 'cadastro':
+              navigate({ name: 'register' });
+              break;
+            case 'entrar':
+              window.dispatchEvent(new CustomEvent('OneClickObra:open-auth'));
+              break;
+            case 'sou-profissional':
+              navigate({ name: 'professionals' });
+              break;
+            case 'contratar':
+              navigate({ name: 'jobs' });
+              break;
+            default:
+              navigate({ name: 'home' });
+          }
+        }}
+      />
       {!['home', 'professionals', 'jobs', 'tools', 'learn', 'community', 'about', 'services', 'register', 'contact', 'partners', 'not-found'].includes(page.name) && <Breadcrumbs />}
       <main className="flex-1">
         <Suspense fallback={<PageFallback />}>
