@@ -293,7 +293,7 @@ export default function AuthModal({
         ? 'Recuperar senha'
         : 'Entrar na OneClickObra';
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/60 p-4 backdrop-blur-sm animate-fade-in" onClick={onClose}>
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-navy-950/60 p-4 backdrop-blur-sm animate-fade-in" onClick={onClose}>
       <div className="relative max-h-[95vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-2xl animate-slide-up" onClick={(e) => e.stopPropagation()}>
         <button onClick={onClose} className="absolute right-4 top-4 z-10 text-gray-400 transition-colors hover:text-navy-700" aria-label="Fechar">
           <X size={22} />

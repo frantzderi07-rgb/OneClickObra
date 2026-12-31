@@ -233,55 +233,6 @@ export default function CategoryMiniBanner3D({
         .oco-edge-prev { left: 24px; background-color: rgba(30, 41, 35, 0.92); }
         .oco-edge-next { right: 24px; background-color: rgba(163, 77, 40, 0.95); }
 
-        .oco-sticky-subnav {
-          position: sticky;
-          top: 68px;
-          z-index: 85;
-          width: 100%;
-          background-color: #161d19;
-          border-top: 1px solid rgba(255, 255, 255, 0.12);
-          border-bottom: 1px solid rgba(0, 0, 0, 0.25);
-          box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
-          font-family: system-ui, -apple-system, sans-serif;
-        }
-        .oco-sticky-subnav-inner {
-          max-width: 1200px;
-          margin: 0 auto;
-          padding: 12px 24px;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 12px;
-          overflow-x: auto;
-          white-space: nowrap;
-          scrollbar-width: none;
-        }
-        .oco-sticky-subnav-inner::-webkit-scrollbar { display: none; }
-        .oco-subnav-tabs {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-        }
-        .oco-subnav-pill {
-          border: 1px solid rgba(255, 255, 255, 0.24);
-          background-color: rgba(255, 255, 255, 0.1);
-          color: #fff;
-          font-size: 0.84rem;
-          font-weight: 600;
-          padding: 7px 16px;
-          border-radius: 999px;
-          cursor: pointer;
-          flex-shrink: 0;
-          transition: all 0.2s ease;
-        }
-        .oco-subnav-pill:hover { background-color: rgba(255, 255, 255, 0.22); }
-        .oco-subnav-pill.active {
-          background-color: #fff;
-          color: #161d19;
-          border-color: #fff;
-          font-weight: 700;
-        }
-
         @media (max-width: 768px) {
           .oco-full-hero { height: 360px; }
           .oco-full-hero-inner { padding: 0 56px; }
@@ -290,9 +241,6 @@ export default function CategoryMiniBanner3D({
           .oco-edge-arrow { width: 38px; height: 38px; font-size: 1.1rem; }
           .oco-edge-prev { left: 12px; }
           .oco-edge-next { right: 12px; }
-          .oco-sticky-subnav { top: 68px; }
-          .oco-sticky-subnav-inner { padding: 10px 12px; }
-          .oco-subnav-pill { font-size: 0.78rem; padding: 7px 12px; }
         }
       `}</style>
 
@@ -335,32 +283,6 @@ export default function CategoryMiniBanner3D({
         </button>
       </div>
 
-      <nav className="oco-sticky-subnav" aria-label="Categorias e páginas">
-        <div className="oco-sticky-subnav-inner">
-          <div className="oco-subnav-tabs">
-            {activeCategory.tabs.map((tab) => {
-              const isActive =
-                (tab.route === 'sobre-nos' && currentRoute === 'about') ||
-                (tab.route === 'servicos' && currentRoute === 'services') ||
-                (tab.route === 'cadastro' && currentRoute === 'register') ||
-                (tab.route === 'sou-profissional' && currentRoute === 'professionals') ||
-                (tab.route === 'contratar' && currentRoute === 'jobs') ||
-                tab.route === currentRoute;
-
-              return (
-                <button
-                  key={tab.route}
-                  type="button"
-                  onClick={() => onNavigate(tab.route)}
-                  className={`oco-subnav-pill ${isActive ? 'active' : ''}`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </nav>
     </>
   );
 }

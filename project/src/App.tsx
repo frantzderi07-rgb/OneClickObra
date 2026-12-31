@@ -4,7 +4,7 @@ import { useAuth } from './lib/auth';
 import { NavProvider, useNav } from './lib/nav';
 import * as queries from './lib/queries';
 import type { Job, ProfessionalWithStats } from './lib/types';
-import Header from './components/Header';
+import Navbar from './components/Navbar';
 import CategoryMiniBanner3D from './components/CategoryMiniBanner3D';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
@@ -254,7 +254,36 @@ function AppContent() {
   return (
     <div className="min-h-screen flex flex-col bg-[#F5F2EB] text-[#1E1E1E]">
       <AnalyticsManager />
-      <Header />
+      <Navbar
+        currentRoute={page.name}
+        onNavigate={(route) => {
+          switch (route) {
+            case 'home':
+              navigate({ name: 'home' });
+              break;
+            case 'sobre-nos':
+              navigate({ name: 'about' });
+              break;
+            case 'servicos':
+              navigate({ name: 'services' });
+              break;
+            case 'cadastro':
+              navigate({ name: 'register' });
+              break;
+            case 'entrar':
+              window.dispatchEvent(new CustomEvent('OneClickObra:open-auth'));
+              break;
+            case 'sou-profissional':
+              navigate({ name: 'professionals' });
+              break;
+            case 'contratar':
+              navigate({ name: 'jobs' });
+              break;
+            default:
+              navigate({ name: 'home' });
+          }
+        }}
+      />
       <CategoryMiniBanner3D
         currentRoute={page.name}
         onNavigate={(route) => {
