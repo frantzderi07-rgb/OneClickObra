@@ -8,7 +8,6 @@ import Navbar from './components/Navbar';
 import CategoryMiniBanner3D from './components/CategoryMiniBanner3D';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
-import WhatsAppAssistantButton from './components/WhatsAppAssistantButton';
 import CookieConsentBanner from './components/CookieConsentBanner';
 import AnalyticsManager from './components/AnalyticsManager';
 
@@ -322,7 +321,6 @@ function AppContent() {
       </main>
       <Footer />
       <CookieConsentBanner />
-      <WhatsAppAssistantButton />
     </div>
   );
 }

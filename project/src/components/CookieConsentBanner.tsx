@@ -33,7 +33,7 @@ export default function CookieConsentBanner() {
   return (
     <aside
       aria-label="Aviso de cookies e privacidade"
-      className="fixed bottom-4 left-4 right-4 z-30 mx-auto max-w-3xl rounded-2xl border border-stone-200 bg-[#FFFDF9]/95 p-4 text-slate-900 shadow-2xl backdrop-blur-md sm:bottom-5 sm:left-6 sm:right-auto sm:p-5"
+      className="fixed bottom-4 left-0 right-0 z-[95] mx-auto w-[calc(100%-2rem)] max-w-[1100px] rounded-2xl border border-stone-200 bg-[#FFFDF9]/95 p-4 text-slate-900 shadow-2xl backdrop-blur-md sm:bottom-5 sm:p-5"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">

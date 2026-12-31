@@ -150,6 +150,7 @@ export default function CategoryMiniBanner3D({
           display: flex;
           align-items: center;
           font-family: system-ui, -apple-system, sans-serif;
+          cursor: pointer;
         }
         @keyframes ocoHeroZoom {
           0% { transform: scale(1); }
@@ -247,6 +248,7 @@ export default function CategoryMiniBanner3D({
       <div
         className="oco-full-hero"
         style={{ backgroundColor: '#0f1713' }}
+        onClick={() => onNavigate(activeCategory.defaultRoute)}
       >
         {!imgError && (
           <img
@@ -268,7 +270,10 @@ export default function CategoryMiniBanner3D({
         <button
           type="button"
           className="oco-edge-arrow oco-edge-prev"
-          onClick={handlePrevSlide}
+          onClick={(event) => {
+            event.stopPropagation();
+            handlePrevSlide();
+          }}
           aria-label="Slide anterior"
         >
           &lt;
@@ -276,7 +281,10 @@ export default function CategoryMiniBanner3D({
         <button
           type="button"
           className="oco-edge-arrow oco-edge-next"
-          onClick={handleNextSlide}
+          onClick={(event) => {
+            event.stopPropagation();
+            handleNextSlide();
+          }}
           aria-label="Próximo slide"
         >
           &gt;
