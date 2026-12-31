@@ -138,6 +138,28 @@ export default function CategoryMiniBanner3D({
     onNavigate(CATEGORIES[nextIndex].defaultRoute);
   };
 
+  const handleBannerClick = () => {
+    if (activeCategory.id === 0) {
+      onNavigate(
+        currentRoute === 'sobre-nos' || currentRoute === 'about'
+          ? 'servicos'
+          : 'sobre-nos'
+      );
+    } else if (activeCategory.id === 1) {
+      onNavigate(
+        currentRoute === 'cadastro' || currentRoute === 'register'
+          ? 'sou-profissional'
+          : 'cadastro'
+      );
+    } else {
+      onNavigate(
+        currentRoute === 'contratar' || currentRoute === 'jobs'
+          ? 'servicos'
+          : 'contratar'
+      );
+    }
+  };
+
   return (
     <>
       <style>{`
@@ -170,6 +192,7 @@ export default function CategoryMiniBanner3D({
           position: absolute;
           inset: 0;
           z-index: 2;
+          pointer-events: none;
           background: linear-gradient(
             90deg,
             rgba(15, 23, 19, 0.92) 0%,
@@ -184,6 +207,7 @@ export default function CategoryMiniBanner3D({
           max-width: 1200px;
           margin: 0 auto;
           padding: 0 84px;
+          pointer-events: none;
         }
         .oco-full-badge {
           display: inline-block;
@@ -211,6 +235,19 @@ export default function CategoryMiniBanner3D({
           max-width: 640px;
           text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
         }
+        .oco-full-click-badge {
+          display: inline-flex;
+          align-items: center;
+          margin-top: 14px;
+          padding: 7px 12px;
+          border: 1px solid rgba(255, 255, 255, 0.28);
+          border-radius: 999px;
+          background: rgba(255, 255, 255, 0.14);
+          color: #fff;
+          font-size: 0.78rem;
+          font-weight: 700;
+          text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+        }
         .oco-edge-arrow {
           position: absolute;
           top: 50%;
@@ -223,6 +260,7 @@ export default function CategoryMiniBanner3D({
           font-size: 1.3rem;
           font-weight: bold;
           cursor: pointer;
+          pointer-events: auto;
           z-index: 10;
           display: flex;
           align-items: center;
@@ -248,7 +286,7 @@ export default function CategoryMiniBanner3D({
       <div
         className="oco-full-hero"
         style={{ backgroundColor: '#0f1713' }}
-        onClick={() => onNavigate(activeCategory.defaultRoute)}
+        onClick={handleBannerClick}
       >
         {!imgError && (
           <img
@@ -265,6 +303,7 @@ export default function CategoryMiniBanner3D({
           <span className="oco-full-badge">{activeCategory.number}</span>
           <h1 className="oco-full-title">{activeCategory.title}</h1>
           <p className="oco-full-desc">{activeCategory.desc}</p>
+          <span className="oco-full-click-badge">Clique na imagem para explorar →</span>
         </div>
 
         <button
