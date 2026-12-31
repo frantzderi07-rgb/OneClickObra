@@ -11,7 +11,6 @@ interface CategoryBannerItem {
   title: string;
   desc: string;
   images: string[];
-  bgFallback: string;
   defaultRoute: string;
   tabs: SubTab[];
 }
@@ -27,10 +26,9 @@ const CATEGORIES: CategoryBannerItem[] = [
       'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1400&q=85',
       'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1400&q=85',
     ],
-    bgFallback: 'linear-gradient(135deg, #1e2923 0%, #374151 100%)',
     defaultRoute: 'sobre-nos',
     tabs: [
-      { label: 'Home', route: 'home' },
+      { label: '🏠 Home', route: 'home' },
       { label: 'Sobre Nós', route: 'sobre-nos' },
       { label: 'Nossos Serviços', route: 'servicos' },
     ],
@@ -45,10 +43,9 @@ const CATEGORIES: CategoryBannerItem[] = [
       'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=85',
       'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1400&q=85',
     ],
-    bgFallback: 'linear-gradient(135deg, #a34d28 0%, #1e2923 100%)',
     defaultRoute: 'cadastro',
     tabs: [
-      { label: 'Home', route: 'home' },
+      { label: '🏠 Home', route: 'home' },
       { label: 'Cadastro', route: 'cadastro' },
       { label: 'Entrar', route: 'entrar' },
       { label: 'Sou Profissional', route: 'sou-profissional' },
@@ -65,10 +62,9 @@ const CATEGORIES: CategoryBannerItem[] = [
       'https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=1400&q=85',
       'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1400&q=85',
     ],
-    bgFallback: 'linear-gradient(135deg, #292524 0%, #78350f 100%)',
     defaultRoute: 'contratar',
     tabs: [
-      { label: 'Home', route: 'home' },
+      { label: '🏠 Home', route: 'home' },
       { label: 'Nossos Serviços', route: 'servicos' },
       { label: 'Cadastro', route: 'cadastro' },
       { label: 'Contratar', route: 'contratar' },
@@ -81,50 +77,34 @@ interface CategoryMiniBanner3DProps {
   onNavigate: (route: string) => void;
 }
 
+function getInitialIndex(currentRoute: string): number {
+  if (currentRoute.includes('cadastro') || currentRoute.includes('register')) return 1;
+  if (currentRoute.includes('entrar')) return 1;
+  if (currentRoute.includes('profissional') || currentRoute.includes('professionals')) return 1;
+  if (currentRoute.includes('contratar') || currentRoute.includes('jobs')) return 2;
+  if (currentRoute.includes('contrato') || currentRoute.includes('contract')) return 2;
+  if (currentRoute.includes('sobre') || currentRoute.includes('about')) return 0;
+  if (currentRoute.includes('servico') || currentRoute.includes('service')) return 0;
+  return 0;
+}
+
 export default function CategoryMiniBanner3D({
   currentRoute,
   onNavigate,
 }: CategoryMiniBanner3DProps) {
-  const getInitialIndex = () => {
-    if (
-      currentRoute.includes('cadastro') ||
-      currentRoute.includes('register') ||
-      currentRoute.includes('entrar') ||
-      currentRoute.includes('profissional') ||
-      currentRoute.includes('professionals')
-    ) {
-      return 1;
-    }
-    if (
-      currentRoute.includes('contratar') ||
-      currentRoute.includes('jobs') ||
-      currentRoute.includes('contrato') ||
-      currentRoute.includes('contract')
-    ) {
-      return 2;
-    }
-    if (
-      currentRoute.includes('sobre') ||
-      currentRoute.includes('about') ||
-      currentRoute.includes('servico') ||
-      currentRoute.includes('service')
-    ) {
-      return 0;
-    }
-    return 0;
-  };
-
-  const [activeIndex, setActiveIndex] = useState(getInitialIndex);
+  const [activeIndex, setActiveIndex] = useState(() => getInitialIndex(currentRoute));
   const [bgPhotoIdx, setBgPhotoIdx] = useState(0);
   const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
-    setActiveIndex(getInitialIndex());
+    setActiveIndex(getInitialIndex(currentRoute));
     setBgPhotoIdx(0);
     setImgError(false);
   }, [currentRoute]);
 
   useEffect(() => {
+    if (!currentRoute || currentRoute === 'home' || currentRoute === '/') return;
+
     const timer = window.setInterval(() => {
       setBgPhotoIdx((previous) =>
         (previous + 1) % CATEGORIES[activeIndex].images.length
@@ -133,7 +113,7 @@ export default function CategoryMiniBanner3D({
     }, 5000);
 
     return () => window.clearInterval(timer);
-  }, [activeIndex]);
+  }, [activeIndex, currentRoute]);
 
   if (!currentRoute || currentRoute === 'home' || currentRoute === '/') {
     return null;
@@ -159,216 +139,228 @@ export default function CategoryMiniBanner3D({
   };
 
   return (
-    <section className="oco-sticky-banner-wrap">
+    <>
       <style>{`
-        .oco-sticky-banner-wrap {
-          position: sticky;
-          top: 76px;
-          z-index: 80;
-          width: 100%;
-          max-width: 1200px;
-          margin: 12px auto 22px;
-          padding: 0 16px;
-          font-family: system-ui, -apple-system, sans-serif;
-        }
-        .oco-mini-hero {
+        .oco-full-hero {
           position: relative;
           width: 100%;
-          min-height: 235px;
-          border-radius: 20px;
+          height: 500px;
+          background-color: #0f1713;
           overflow: hidden;
           display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-          box-shadow: 0 16px 36px rgba(15, 23, 19, 0.28);
-          border: 1px solid rgba(255, 255, 255, 0.18);
+          align-items: center;
+          font-family: system-ui, -apple-system, sans-serif;
         }
-        @keyframes ocoImageFade {
-          0% {
-            opacity: 0;
-            transform: scale(1);
-          }
-          100% {
-            opacity: 1;
-            transform: scale(1.07);
-          }
+        @keyframes ocoHeroZoom {
+          0% { transform: scale(1); }
+          100% { transform: scale(1.06); }
         }
-        .oco-mini-bg {
+        .oco-full-hero-img {
           position: absolute;
           inset: 0;
           width: 100%;
           height: 100%;
           object-fit: cover;
           z-index: 1;
-          animation: ocoImageFade 5s ease-out forwards;
+          transition: opacity 0.9s ease-in-out;
+          animation: ocoHeroZoom 5s ease-out infinite alternate;
         }
-        .oco-mini-overlay {
+        .oco-full-hero-mask {
           position: absolute;
           inset: 0;
           z-index: 2;
-          background: linear-gradient(90deg, rgba(15,23,19,.90) 0%, rgba(15,23,19,.68) 55%, rgba(15,23,19,.55) 100%);
+          background: linear-gradient(
+            90deg,
+            rgba(15, 23, 19, 0.92) 0%,
+            rgba(15, 23, 19, 0.65) 55%,
+            rgba(15, 23, 19, 0.48) 100%
+          );
         }
-        .oco-mini-top {
+        .oco-full-hero-inner {
           position: relative;
           z-index: 3;
-          flex: 1;
-          display: flex;
-          align-items: center;
-          padding: 20px 68px 14px;
+          width: 100%;
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 84px;
         }
-        .oco-mini-info { flex: 1; }
-        .oco-mini-badge {
+        .oco-full-badge {
           display: inline-block;
-          background: #a34d28;
+          background-color: #a34d28;
           color: #fff;
-          font-size: .72rem;
+          font-size: 0.8rem;
           font-weight: 700;
-          padding: 3px 10px;
+          padding: 5px 14px;
           border-radius: 999px;
-          margin-bottom: 6px;
+          margin-bottom: 14px;
         }
-        .oco-mini-title {
+        .oco-full-title {
           color: #fff;
-          font-size: 1.7rem;
+          font-size: 2.6rem;
           font-weight: 800;
-          margin: 0 0 6px;
-          text-shadow: 0 2px 8px rgba(0,0,0,.45);
+          margin: 0 0 12px;
+          line-height: 1.15;
+          text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
         }
-        .oco-mini-desc {
+        .oco-full-desc {
           color: #f3f4f6;
-          font-size: .92rem;
+          font-size: 1.08rem;
+          line-height: 1.5;
           margin: 0;
-          max-width: 680px;
-          text-shadow: 0 1px 6px rgba(0,0,0,.5);
+          max-width: 640px;
+          text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
         }
-        .oco-side-arrow {
+        .oco-edge-arrow {
           position: absolute;
-          top: 42%;
+          top: 50%;
           transform: translateY(-50%);
-          width: 40px;
-          height: 40px;
+          width: 48px;
+          height: 48px;
           border-radius: 50%;
-          border: 1px solid rgba(255,255,255,.35);
+          border: 1px solid rgba(255, 255, 255, 0.35);
           color: #fff;
-          font-size: 1.15rem;
+          font-size: 1.3rem;
           font-weight: bold;
           cursor: pointer;
           z-index: 10;
           display: flex;
           align-items: center;
           justify-content: center;
-          box-shadow: 0 4px 14px rgba(0,0,0,.35);
-          transition: transform .2s ease;
+          box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+          transition: transform 0.2s ease;
         }
-        .oco-side-arrow:hover { transform: translateY(-50%) scale(1.08); }
-        .oco-arrow-prev { left: 16px; background: rgba(30,41,35,.9); }
-        .oco-arrow-next { right: 16px; background: rgba(163,77,40,.94); }
-        .oco-mini-tabs-bar {
-          position: relative;
-          z-index: 3;
+        .oco-edge-arrow:hover { transform: translateY(-50%) scale(1.08); }
+        .oco-edge-prev { left: 24px; background-color: rgba(30, 41, 35, 0.92); }
+        .oco-edge-next { right: 24px; background-color: rgba(163, 77, 40, 0.95); }
+
+        .oco-sticky-subnav {
+          position: sticky;
+          top: 68px;
+          z-index: 85;
+          width: 100%;
+          background-color: #161d19;
+          border-top: 1px solid rgba(255, 255, 255, 0.12);
+          border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+          box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+          font-family: system-ui, -apple-system, sans-serif;
+        }
+        .oco-sticky-subnav-inner {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 12px 24px;
           display: flex;
           align-items: center;
-          gap: 8px;
-          padding: 10px 24px 14px;
-          background: rgba(0,0,0,.38);
-          backdrop-filter: blur(8px);
-          border-top: 1px solid rgba(255,255,255,.16);
+          justify-content: space-between;
+          gap: 12px;
           overflow-x: auto;
           white-space: nowrap;
           scrollbar-width: none;
         }
-        .oco-mini-tabs-bar::-webkit-scrollbar { display: none; }
-        .oco-mini-tab {
-          border: 1px solid rgba(255,255,255,.25);
-          background: rgba(255,255,255,.14);
+        .oco-sticky-subnav-inner::-webkit-scrollbar { display: none; }
+        .oco-subnav-tabs {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+        .oco-subnav-pill {
+          border: 1px solid rgba(255, 255, 255, 0.24);
+          background-color: rgba(255, 255, 255, 0.1);
           color: #fff;
-          font-size: .78rem;
+          font-size: 0.84rem;
           font-weight: 600;
-          padding: 6px 14px;
+          padding: 7px 16px;
           border-radius: 999px;
           cursor: pointer;
           flex-shrink: 0;
-          transition: all .2s ease;
+          transition: all 0.2s ease;
         }
-        .oco-mini-tab:hover { background: rgba(255,255,255,.28); }
-        .oco-mini-tab.active {
-          background: #fff;
-          color: #1e2923;
+        .oco-subnav-pill:hover { background-color: rgba(255, 255, 255, 0.22); }
+        .oco-subnav-pill.active {
+          background-color: #fff;
+          color: #161d19;
           border-color: #fff;
           font-weight: 700;
         }
-        @media (max-width: 640px) {
-          .oco-sticky-banner-wrap { top: 68px; padding: 0 10px; }
-          .oco-mini-hero { min-height: 205px; }
-          .oco-mini-top { padding: 16px 52px 10px; }
-          .oco-mini-title { font-size: 1.32rem; }
-          .oco-mini-desc { font-size: .78rem; }
-          .oco-side-arrow { width: 34px; height: 34px; font-size: 1rem; }
-          .oco-arrow-prev { left: 10px; }
-          .oco-arrow-next { right: 10px; }
-          .oco-mini-tabs-bar { padding: 8px 16px 12px; }
+
+        @media (max-width: 768px) {
+          .oco-full-hero { height: 360px; }
+          .oco-full-hero-inner { padding: 0 56px; }
+          .oco-full-title { font-size: 1.75rem; }
+          .oco-full-desc { font-size: 0.9rem; }
+          .oco-edge-arrow { width: 38px; height: 38px; font-size: 1.1rem; }
+          .oco-edge-prev { left: 12px; }
+          .oco-edge-next { right: 12px; }
+          .oco-sticky-subnav { top: 68px; }
+          .oco-sticky-subnav-inner { padding: 10px 12px; }
+          .oco-subnav-pill { font-size: 0.78rem; padding: 7px 12px; }
         }
       `}</style>
 
-      <div className="oco-mini-hero" style={{ background: activeCategory.bgFallback }}>
+      <div
+        className="oco-full-hero"
+        style={{ backgroundColor: '#0f1713' }}
+      >
         {!imgError && (
           <img
             key={`${activeCategory.id}-${bgPhotoIdx}`}
             src={activeCategory.images[bgPhotoIdx]}
             alt={activeCategory.title}
-            className="oco-mini-bg"
+            className="oco-full-hero-img"
             onError={() => setImgError(true)}
           />
         )}
-        <div className="oco-mini-overlay" />
+        <div className="oco-full-hero-mask" />
 
-        <div className="oco-mini-top">
-          <div className="oco-mini-info">
-            <span className="oco-mini-badge">{activeCategory.number}</span>
-            <h1 className="oco-mini-title">{activeCategory.title}</h1>
-            <p className="oco-mini-desc">{activeCategory.desc}</p>
-          </div>
+        <div className="oco-full-hero-inner">
+          <span className="oco-full-badge">{activeCategory.number}</span>
+          <h1 className="oco-full-title">{activeCategory.title}</h1>
+          <p className="oco-full-desc">{activeCategory.desc}</p>
         </div>
 
         <button
           type="button"
+          className="oco-edge-arrow oco-edge-prev"
           onClick={handlePrevSlide}
-          className="oco-side-arrow oco-arrow-prev"
           aria-label="Slide anterior"
         >
           &lt;
         </button>
         <button
           type="button"
+          className="oco-edge-arrow oco-edge-next"
           onClick={handleNextSlide}
-          className="oco-side-arrow oco-arrow-next"
           aria-label="Próximo slide"
         >
           &gt;
         </button>
-
-        <div className="oco-mini-tabs-bar">
-          {activeCategory.tabs.map((tab) => {
-            const isActive =
-              (tab.route === 'sobre-nos' && currentRoute === 'about') ||
-              (tab.route === 'servicos' && currentRoute === 'services') ||
-              (tab.route === 'cadastro' && currentRoute === 'register') ||
-              (tab.route === 'sou-profissional' && currentRoute === 'professionals') ||
-              (tab.route === 'contratar' && currentRoute === 'jobs') ||
-              tab.route === currentRoute;
-            return (
-              <button
-                key={tab.route}
-                type="button"
-                onClick={() => onNavigate(tab.route)}
-                className={`oco-mini-tab ${isActive ? 'active' : ''}`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
       </div>
-    </section>
+
+      <nav className="oco-sticky-subnav" aria-label="Categorias e páginas">
+        <div className="oco-sticky-subnav-inner">
+          <div className="oco-subnav-tabs">
+            {activeCategory.tabs.map((tab) => {
+              const isActive =
+                (tab.route === 'sobre-nos' && currentRoute === 'about') ||
+                (tab.route === 'servicos' && currentRoute === 'services') ||
+                (tab.route === 'cadastro' && currentRoute === 'register') ||
+                (tab.route === 'sou-profissional' && currentRoute === 'professionals') ||
+                (tab.route === 'contratar' && currentRoute === 'jobs') ||
+                tab.route === currentRoute;
+
+              return (
+                <button
+                  key={tab.route}
+                  type="button"
+                  onClick={() => onNavigate(tab.route)}
+                  className={`oco-subnav-pill ${isActive ? 'active' : ''}`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </nav>
+    </>
   );
 }
