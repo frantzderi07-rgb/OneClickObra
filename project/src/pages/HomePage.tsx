@@ -5,6 +5,7 @@ import LiveBlueprintCanvas from '../components/LiveBlueprintCanvas';
 import ObraXRayComparator from '../components/ObraXRayComparator';
 import Faq3DAndWhy from '../components/Faq3DAndWhy';
 import AuthModal from '../components/AuthModal';
+import HowItWorksInteractive from '../components/HowItWorksInteractive';
 import {
   ArrowRight,
   Briefcase,
@@ -104,6 +105,21 @@ export default function HomePage() {
 
       {/* SECTION 1: PLANTA BAIXA VIVA (HERO + SCROLL-DRIVEN BLUEPRINT) */}
       <LiveBlueprintCanvas onOpenSignup={handleOpenSignup} />
+
+      <HowItWorksInteractive
+        onNavigate={(route) => {
+          if (route === 'sou-profissional') {
+            setAuthUserType('professional');
+            setAuthOpen(true);
+          } else if (route === 'contratar') {
+            navigate({ name: 'jobs' });
+          } else if (route === 'cadastro') {
+            navigate({ name: 'register' });
+          } else {
+            navigate({ name: 'home' });
+          }
+        }}
+      />
 
       {/* SECTION 2: UMA PLATAFORMA PARA CONSTRUIR JUNTO */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-16 lg:px-8">

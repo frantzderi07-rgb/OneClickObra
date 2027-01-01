@@ -103,6 +103,11 @@ export default function OneClickObraHomeCarousel({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleCardClick = (slide: SlideItem) => {
+    console.log('Carousel clicked:', slide.title);
+    goTo(slide.mainRoute);
+  };
+
   const handleSlideLeft = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
     setActiveIndex((previous) => {
@@ -222,7 +227,7 @@ export default function OneClickObraHomeCarousel({
             {SLIDES.map((slide, index) => (
               <div
                 key={slide.id}
-                onClick={() => goTo(slide.mainRoute)}
+                onClick={() => handleCardClick(slide)}
                 className={getCardClass(index)}
                 role="button"
                 tabIndex={0}
@@ -230,7 +235,7 @@ export default function OneClickObraHomeCarousel({
                 onKeyDown={(event) => {
                   if (event.key === 'Enter' || event.key === ' ') {
                     event.preventDefault();
-                    goTo(slide.mainRoute);
+                    handleCardClick(slide);
                   }
                 }}
               >
