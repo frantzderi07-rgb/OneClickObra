@@ -126,6 +126,7 @@ function AppContent() {
   const { user, profile, loading: authLoading } = useAuth();
   const [professionals, setProfessionals] = useState<ProfessionalWithStats[]>([]);
   const [jobs, setJobs] = useState<Job[]>([]);
+  const [activeSlideIndex, setActiveSlideIndex] = useState<0 | 1 | 2>(1);
 
   useEffect(() => {
     const meta = PAGE_META[page.name] ?? PAGE_META.home;
@@ -200,7 +201,12 @@ function AppContent() {
 
     switch (page.name) {
       case 'home':
-        return <HomePage />;
+        return (
+          <HomePage
+            activeSlideIndex={activeSlideIndex}
+            onActiveSlideIndexChange={setActiveSlideIndex}
+          />
+        );
       case 'professionals':
         return <ProfessionalsPage
           initialSpecialty={'specialty' in page ? page.specialty ?? 'all' : 'all'}
@@ -246,7 +252,12 @@ function AppContent() {
       case 'not-found':
         return <NotFoundPage />;
       default:
-        return <HomePage />;
+        return (
+          <HomePage
+            activeSlideIndex={activeSlideIndex}
+            onActiveSlideIndexChange={setActiveSlideIndex}
+          />
+        );
     }
   };
 
@@ -255,6 +266,7 @@ function AppContent() {
       <AnalyticsManager />
       <Navbar
         currentRoute={page.name}
+        activeSlideIndex={activeSlideIndex}
         onNavigate={(route) => {
           switch (route) {
             case 'home':
@@ -276,6 +288,28 @@ function AppContent() {
               navigate({ name: 'professionals' });
               break;
             case 'contratar':
+              navigate({ name: 'jobs' });
+              break;
+            case 'professionals':
+            case 'profissionais':
+              navigate({ name: 'professionals' });
+              break;
+            case 'vagas':
+            case 'jobs':
+              navigate({ name: 'jobs' });
+              break;
+            case 'tools':
+            case 'ferramentas':
+              navigate({ name: 'tools' });
+              break;
+            case 'contracts':
+            case 'contratos':
+              navigate({ name: 'contracts' });
+              break;
+            case 'guias':
+              navigate({ name: 'learn' });
+              break;
+            case 'orcamentos':
               navigate({ name: 'jobs' });
               break;
             default:

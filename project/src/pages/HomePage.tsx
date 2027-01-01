@@ -65,7 +65,15 @@ const pillars: PillarCard[] = [
   },
 ];
 
-export default function HomePage() {
+interface HomePageProps {
+  activeSlideIndex?: 0 | 1 | 2;
+  onActiveSlideIndexChange?: (index: 0 | 1 | 2) => void;
+}
+
+export default function HomePage({
+  activeSlideIndex,
+  onActiveSlideIndexChange,
+}: HomePageProps) {
   const { navigate } = useNav();
   const [authOpen, setAuthOpen] = useState(false);
   const [authUserType, setAuthUserType] = useState<UserType>('professional');
@@ -78,6 +86,8 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-[#F5F2EB] text-[#1E1E1E]">
       <OneClickObraHomeCarousel
+        activeSlideIndex={activeSlideIndex}
+        onSelectSlideIndex={onActiveSlideIndexChange}
         onNavigate={(route) => {
           if (route === 'entrar') {
             setAuthOpen(true);

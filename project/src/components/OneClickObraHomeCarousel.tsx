@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNav } from '@/lib/nav';
 import AuthModal from './AuthModal';
 
@@ -21,7 +21,8 @@ interface SlideItem {
 
 interface HeroCarousel3DProps {
   onNavigate?: (route: string) => void;
-  onSelectSlideIndex?: (index: number) => void;
+  onSelectSlideIndex?: (index: 0 | 1 | 2) => void;
+  activeSlideIndex?: 0 | 1 | 2;
 }
 
 const SLIDES: SlideItem[] = [
@@ -73,12 +74,19 @@ const SLIDES: SlideItem[] = [
 export default function OneClickObraHomeCarousel({
   onNavigate,
   onSelectSlideIndex,
+  activeSlideIndex,
 }: HeroCarousel3DProps) {
   const { navigate } = useNav();
   const [activeIndex, setActiveIndex] = useState(1);
   const [searchQuery, setSearchQuery] = useState('');
   const [imgErrors, setImgErrors] = useState<Record<number, boolean>>({});
   const [authOpen, setAuthOpen] = useState(false);
+
+  useEffect(() => {
+    if (activeSlideIndex !== undefined) {
+      setActiveIndex(activeSlideIndex);
+    }
+  }, [activeSlideIndex]);
 
   const goTo = (route: string) => {
     if (onNavigate) {
@@ -105,6 +113,8 @@ export default function OneClickObraHomeCarousel({
 
   const handleCardClick = (slide: SlideItem) => {
     console.log('Carousel clicked:', slide.title);
+    setActiveIndex(slide.id);
+    onSelectSlideIndex?.(slide.id as 0 | 1 | 2);
     goTo(slide.mainRoute);
   };
 
@@ -112,7 +122,7 @@ export default function OneClickObraHomeCarousel({
     event.stopPropagation();
     setActiveIndex((previous) => {
       const next = previous < SLIDES.length - 1 ? previous + 1 : 0;
-      onSelectSlideIndex?.(next);
+      onSelectSlideIndex?.(next as 0 | 1 | 2);
       return next;
     });
   };
@@ -121,7 +131,7 @@ export default function OneClickObraHomeCarousel({
     event.stopPropagation();
     setActiveIndex((previous) => {
       const next = previous > 0 ? previous - 1 : SLIDES.length - 1;
-      onSelectSlideIndex?.(next);
+      onSelectSlideIndex?.(next as 0 | 1 | 2);
       return next;
     });
   };
@@ -205,8 +215,8 @@ export default function OneClickObraHomeCarousel({
             .oco-arrow-left { left:6px; background:#1e2923; }
             .oco-arrow-right { right:6px; background:#a34d28; }
             .oco-hero-arrow { position:absolute; top:50%; transform:translateY(-50%); width:42px; height:42px; border-radius:50%; border:1px solid rgba(255,255,255,.25); color:#fff; font-size:1.15rem; font-weight:bold; cursor:pointer; z-index:60; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 16px rgba(0,0,0,.3); }
-            .oco-hero-arrow-left { left:8px; background:rgba(30,41,35,.9); }
-            .oco-hero-arrow-right { right:8px; background:rgba(163,77,40,.92); }
+            .oco-hero-arrow-left { left:4px; background:rgba(30,41,35,.9); }
+            .oco-hero-arrow-right { right:4px; background:rgba(163,77,40,.92); }
             @media(max-width:640px) {
               .oco-stage { max-width:78vw; height:310px; }
               .oco-hero-left { transform:translate3d(-50%,0,0) rotateY(20deg) scale(1); opacity:.4; }

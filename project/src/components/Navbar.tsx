@@ -5,17 +5,33 @@ import type { UserType } from '@/lib/types';
 
 interface NavbarProps {
   currentRoute: string;
+  activeSlideIndex?: 0 | 1 | 2;
   onNavigate: (route: string) => void;
 }
 
-const CENTER_LINKS = [
-  { label: 'Home', route: 'home' },
-  { label: 'Sobre Nós', route: 'sobre-nos' },
-  { label: 'Nossos Serviços', route: 'servicos' },
-  { label: 'Cadastro', route: 'cadastro' },
-];
+const SLIDE_MENUS: Record<0 | 1 | 2, { label: string; route: string }[]> = {
+  0: [
+    { label: 'Home', route: 'home' },
+    { label: 'Sobre Nós', route: 'sobre-nos' },
+    { label: 'Nossos Serviços', route: 'servicos' },
+    { label: 'Cadastro', route: 'cadastro' },
+  ],
+  1: [
+    { label: 'Início', route: 'home' },
+    { label: 'Profissionais', route: 'professionals' },
+    { label: 'Vagas', route: 'vagas' },
+    { label: 'Ferramentas', route: 'ferramentas' },
+    { label: 'Contratos', route: 'contratos' },
+  ],
+  2: [
+    { label: 'Contratos', route: 'contratos' },
+    { label: 'Guias & Dicas', route: 'guias' },
+    { label: 'Lojas Parceiras', route: 'cadastro' },
+    { label: 'Orçamentos', route: 'orcamentos' },
+  ],
+};
 
-export default function Navbar({ currentRoute, onNavigate }: NavbarProps) {
+export default function Navbar({ currentRoute, activeSlideIndex = 1, onNavigate }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState<'signin' | 'signup'>('signup');
@@ -71,6 +87,7 @@ export default function Navbar({ currentRoute, onNavigate }: NavbarProps) {
         .oco-top-slogan-strip {
           width: 100%;
           height: 26px;
+          padding-left: 16px;
           background-color: #faf8f5;
           border-bottom: 1px solid rgba(30, 41, 35, 0.06);
           overflow: hidden;
@@ -212,7 +229,7 @@ export default function Navbar({ currentRoute, onNavigate }: NavbarProps) {
         </button>
 
         <nav className="oco-center-tabs" aria-label="Menu principal">
-          {CENTER_LINKS.map((item) => (
+          {SLIDE_MENUS[activeSlideIndex].map((item) => (
             <button
               key={item.route}
               type="button"
@@ -248,7 +265,7 @@ export default function Navbar({ currentRoute, onNavigate }: NavbarProps) {
       </div>
 
       <div className={`oco-mobile-drawer ${mobileMenuOpen ? 'open' : ''}`}>
-        {CENTER_LINKS.map((item) => (
+        {SLIDE_MENUS[activeSlideIndex].map((item) => (
           <button
             key={item.route}
             type="button"
