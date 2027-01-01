@@ -75,32 +75,27 @@ const CATEGORIES: CategoryBannerItem[] = [
 interface CategoryMiniBanner3DProps {
   currentRoute: string;
   onNavigate: (route: string) => void;
-}
-
-function getInitialIndex(currentRoute: string): number {
-  if (currentRoute.includes('cadastro') || currentRoute.includes('register')) return 1;
-  if (currentRoute.includes('entrar')) return 1;
-  if (currentRoute.includes('profissional') || currentRoute.includes('professionals')) return 1;
-  if (currentRoute.includes('contratar') || currentRoute.includes('jobs')) return 2;
-  if (currentRoute.includes('contrato') || currentRoute.includes('contract')) return 2;
-  if (currentRoute.includes('sobre') || currentRoute.includes('about')) return 0;
-  if (currentRoute.includes('servico') || currentRoute.includes('service')) return 0;
-  return 0;
+  activeSlideIndex?: number;
+  onSlideChange?: (index: number) => void;
 }
 
 export default function CategoryMiniBanner3D({
   currentRoute,
   onNavigate,
+  activeSlideIndex = 0,
+  onSlideChange,
 }: CategoryMiniBanner3DProps) {
-  const [activeIndex, setActiveIndex] = useState(() => getInitialIndex(currentRoute));
+  const normalizedIndex = activeSlideIndex === 0 || activeSlideIndex === 1 || activeSlideIndex === 2
+    ? activeSlideIndex
+    : 0;
+  const activeIndex = normalizedIndex;
   const [bgPhotoIdx, setBgPhotoIdx] = useState(0);
   const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
-    setActiveIndex(getInitialIndex(currentRoute));
     setBgPhotoIdx(0);
     setImgError(false);
-  }, [currentRoute]);
+  }, [currentRoute, activeIndex]);
 
   useEffect(() => {
     if (!currentRoute || currentRoute === 'home' || currentRoute === '/') return;
@@ -124,7 +119,7 @@ export default function CategoryMiniBanner3D({
   const handlePrevSlide = () => {
     const previousIndex =
       (activeIndex - 1 + CATEGORIES.length) % CATEGORIES.length;
-    setActiveIndex(previousIndex);
+    onSlideChange?.(previousIndex);
     setBgPhotoIdx(0);
     setImgError(false);
     onNavigate(CATEGORIES[previousIndex].defaultRoute);
@@ -132,7 +127,7 @@ export default function CategoryMiniBanner3D({
 
   const handleNextSlide = () => {
     const nextIndex = (activeIndex + 1) % CATEGORIES.length;
-    setActiveIndex(nextIndex);
+    onSlideChange?.(nextIndex);
     setBgPhotoIdx(0);
     setImgError(false);
     onNavigate(CATEGORIES[nextIndex].defaultRoute);
@@ -140,7 +135,10 @@ export default function CategoryMiniBanner3D({
 
   const handleBannerClick = () => {
     console.log('Banner clicked:', activeCategory.title);
-    onNavigate(activeCategory.defaultRoute);
+    onSlideChange?.(activeIndex);
+    if (activeIndex === 0) onNavigate('sobre-nos');
+    else if (activeIndex === 1) onNavigate('sou-profissional');
+    else onNavigate('contratar');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 

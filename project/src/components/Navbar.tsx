@@ -5,7 +5,8 @@ import type { UserType } from '@/lib/types';
 
 interface NavbarProps {
   currentRoute: string;
-  activeSlideIndex?: 0 | 1 | 2;
+  activeSlideIndex?: number;
+  onSlideChange?: (index: number) => void;
   onNavigate: (route: string) => void;
 }
 
@@ -36,6 +37,9 @@ export default function Navbar({ currentRoute, activeSlideIndex = 1, onNavigate 
   const [authOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState<'signin' | 'signup'>('signup');
   const [authUserType, setAuthUserType] = useState<UserType>('professional');
+  const normalizedSlideIndex = (activeSlideIndex === 0 || activeSlideIndex === 1 || activeSlideIndex === 2)
+    ? activeSlideIndex
+    : 1;
 
   useEffect(() => {
     const handleOpenAuth = () => {
@@ -229,7 +233,7 @@ export default function Navbar({ currentRoute, activeSlideIndex = 1, onNavigate 
         </button>
 
         <nav className="oco-center-tabs" aria-label="Menu principal">
-          {SLIDE_MENUS[activeSlideIndex].map((item) => (
+          {SLIDE_MENUS[normalizedSlideIndex].map((item) => (
             <button
               key={item.route}
               type="button"
@@ -265,7 +269,7 @@ export default function Navbar({ currentRoute, activeSlideIndex = 1, onNavigate 
       </div>
 
       <div className={`oco-mobile-drawer ${mobileMenuOpen ? 'open' : ''}`}>
-        {SLIDE_MENUS[activeSlideIndex].map((item) => (
+        {SLIDE_MENUS[normalizedSlideIndex].map((item) => (
           <button
             key={item.route}
             type="button"

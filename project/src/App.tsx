@@ -126,7 +126,7 @@ function AppContent() {
   const { user, profile, loading: authLoading } = useAuth();
   const [professionals, setProfessionals] = useState<ProfessionalWithStats[]>([]);
   const [jobs, setJobs] = useState<Job[]>([]);
-  const [activeSlideIndex, setActiveSlideIndex] = useState<0 | 1 | 2>(1);
+  const [activeSlideIndex, setActiveSlideIndex] = useState<number>(0);
 
   useEffect(() => {
     const meta = PAGE_META[page.name] ?? PAGE_META.home;
@@ -267,6 +267,7 @@ function AppContent() {
       <Navbar
         currentRoute={page.name}
         activeSlideIndex={activeSlideIndex}
+        onSlideChange={setActiveSlideIndex}
         onNavigate={(route) => {
           switch (route) {
             case 'home':
@@ -319,6 +320,8 @@ function AppContent() {
       />
       <CategoryMiniBanner3D
         currentRoute={page.name}
+        activeSlideIndex={activeSlideIndex}
+        onSlideChange={setActiveSlideIndex}
         onNavigate={(route) => {
           switch (route) {
             case 'home':

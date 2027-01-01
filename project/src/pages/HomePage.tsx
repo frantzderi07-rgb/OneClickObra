@@ -66,8 +66,8 @@ const pillars: PillarCard[] = [
 ];
 
 interface HomePageProps {
-  activeSlideIndex?: 0 | 1 | 2;
-  onActiveSlideIndexChange?: (index: 0 | 1 | 2) => void;
+  activeSlideIndex?: number;
+  onActiveSlideIndexChange?: (index: number) => void;
 }
 
 export default function HomePage({
@@ -87,7 +87,7 @@ export default function HomePage({
     <div className="min-h-screen bg-[#F5F2EB] text-[#1E1E1E]">
       <OneClickObraHomeCarousel
         activeSlideIndex={activeSlideIndex}
-        onSelectSlideIndex={onActiveSlideIndexChange}
+        onSlideChange={onActiveSlideIndexChange}
         onNavigate={(route) => {
           if (route === 'entrar') {
             setAuthOpen(true);

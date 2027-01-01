@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useNav } from '@/lib/nav';
 import AuthModal from './AuthModal';
 
@@ -21,8 +21,8 @@ interface SlideItem {
 
 interface HeroCarousel3DProps {
   onNavigate?: (route: string) => void;
-  onSelectSlideIndex?: (index: 0 | 1 | 2) => void;
-  activeSlideIndex?: 0 | 1 | 2;
+  onSlideChange?: (index: number) => void;
+  activeSlideIndex?: number;
 }
 
 const SLIDES: SlideItem[] = [
@@ -73,20 +73,14 @@ const SLIDES: SlideItem[] = [
 
 export default function OneClickObraHomeCarousel({
   onNavigate,
-  onSelectSlideIndex,
+  onSlideChange,
   activeSlideIndex,
 }: HeroCarousel3DProps) {
   const { navigate } = useNav();
-  const [activeIndex, setActiveIndex] = useState(1);
+  const activeIndex = activeSlideIndex ?? 1;
   const [searchQuery, setSearchQuery] = useState('');
   const [imgErrors, setImgErrors] = useState<Record<number, boolean>>({});
   const [authOpen, setAuthOpen] = useState(false);
-
-  useEffect(() => {
-    if (activeSlideIndex !== undefined) {
-      setActiveIndex(activeSlideIndex);
-    }
-  }, [activeSlideIndex]);
 
   const goTo = (route: string) => {
     if (onNavigate) {
@@ -113,27 +107,20 @@ export default function OneClickObraHomeCarousel({
 
   const handleCardClick = (slide: SlideItem) => {
     console.log('Carousel clicked:', slide.title);
-    setActiveIndex(slide.id);
-    onSelectSlideIndex?.(slide.id as 0 | 1 | 2);
+    onSlideChange?.(slide.id);
     goTo(slide.mainRoute);
   };
 
   const handleSlideLeft = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
-    setActiveIndex((previous) => {
-      const next = previous < SLIDES.length - 1 ? previous + 1 : 0;
-      onSelectSlideIndex?.(next as 0 | 1 | 2);
-      return next;
-    });
+    const next = activeIndex < SLIDES.length - 1 ? activeIndex + 1 : 0;
+    onSlideChange?.(next);
   };
 
   const handleSlideRight = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
-    setActiveIndex((previous) => {
-      const next = previous > 0 ? previous - 1 : SLIDES.length - 1;
-      onSelectSlideIndex?.(next as 0 | 1 | 2);
-      return next;
-    });
+    const next = activeIndex > 0 ? activeIndex - 1 : SLIDES.length - 1;
+    onSlideChange?.(next);
   };
 
   const getCardClass = (index: number) => {
