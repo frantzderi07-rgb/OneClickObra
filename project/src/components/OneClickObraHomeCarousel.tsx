@@ -54,6 +54,7 @@ const SLIDES: SlideItem[] = [
       { label: 'Mapa & Vagas', route: 'vagas' },
       { label: 'Materiais', route: 'materiais', variant: 'primary' },
       { label: 'Comunidade', route: 'comunidade', variant: 'light' },
+      { label: '📍 Regiões & Cidades', route: 'vagas' },
     ],
   },
   {
@@ -69,6 +70,7 @@ const SLIDES: SlideItem[] = [
       { label: 'Calculadora de Obra', route: 'calculadora' },
       { label: 'Guias & Dicas', route: 'guias' },
       { label: 'Orçamentos', route: 'orcamentos', variant: 'light' },
+      { label: '📚 Aprender', route: 'aprender' },
     ],
   },
 ];

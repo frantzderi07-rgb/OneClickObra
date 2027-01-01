@@ -210,7 +210,7 @@ export default function ProfessionalsPage({ initialSpecialty = 'all', initialCit
             <label className="block text-xs font-semibold text-slate-600">
               Estado
               <select value={state} onChange={(event) => { setState(event.target.value); setCity(''); }} className="input-field mt-1 w-full text-sm">
-                <option value="">Todos os estados</option>
+                <option value="">🇧🇷 Todo o Brasil (Todas as cidades)</option>
                 {BRAZIL_STATES.map(([uf, name]) => <option key={uf} value={uf}>{name} ({uf})</option>)}
               </select>
             </label>

@@ -50,6 +50,7 @@ const CATEGORIES: CategoryBannerItem[] = [
       { label: 'Mapa & Vagas', route: 'vagas' },
       { label: 'Materiais', route: 'materiais' },
       { label: 'Comunidade', route: 'comunidade' },
+      { label: '📍 Regiões & Cidades', route: 'vagas' },
     ],
   },
   {
@@ -68,6 +69,7 @@ const CATEGORIES: CategoryBannerItem[] = [
       { label: 'Calculadora de Obra', route: 'calculadora' },
       { label: 'Guias & Dicas', route: 'guias' },
       { label: 'Orçamentos', route: 'orcamentos' },
+      { label: '📚 Aprender', route: 'aprender' },
     ],
   },
 ];

@@ -1054,7 +1054,7 @@ export default function ToolsPage() {
                   Gerador de Contratos Blindados da Construção Civil
                 </h4>
                 <p className="mt-0.5 text-xs text-slate-600 sm:text-sm">
-                  Modelos prontos para PF ↔ Profissional, B2B/NRs e Subempreitada com Não-Aliciamento. Prévia grátis e PDF oficial por R$ 7,89.
+                  Modelos prontos para PF ↔ Profissional, B2B/NRs e Subempreitada com Não-Aliciamento. Prévia grátis e PDF oficial por R$ 12,90.
                 </p>
               </div>
             </div>

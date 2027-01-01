@@ -29,6 +29,7 @@ const SLIDE_MENUS: Record<0 | 1 | 2, { label: string; route: string }[]> = {
     { label: 'Calculadora de Obra', route: 'calculadora' },
     { label: 'Guias & Dicas', route: 'guias' },
     { label: 'Orçamentos', route: 'orcamentos' },
+    { label: '📚 Aprender', route: 'aprender' },
   ],
 };
 

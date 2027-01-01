@@ -316,6 +316,7 @@ function AppContent() {
               navigate({ name: 'contracts' });
               break;
             case 'guias':
+            case 'aprender':
               navigate({ name: 'learn' });
               break;
             case 'orcamentos':
@@ -357,6 +358,27 @@ function AppContent() {
               break;
             case 'contratar':
               navigate({ name: 'jobs' });
+              break;
+            case 'vagas':
+              navigate({ name: 'jobs' });
+              break;
+            case 'materiais':
+            case 'calculadora':
+            case 'tools':
+              navigate({ name: 'tools' });
+              break;
+            case 'comunidade':
+              navigate({ name: 'community' });
+              break;
+            case 'contratos':
+              navigate({ name: 'contracts' });
+              break;
+            case 'guias':
+            case 'aprender':
+              navigate({ name: 'learn' });
+              break;
+            case 'orcamentos':
+              navigate({ name: 'budgets' });
               break;
             default:
               navigate({ name: 'home' });

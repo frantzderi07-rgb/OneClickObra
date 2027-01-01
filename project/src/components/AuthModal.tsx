@@ -415,7 +415,7 @@ export default function AuthModal({
                           <div>
                             <label className="mb-1.5 block text-sm font-medium text-navy-700">Estado (UF)</label>
                             <select required value={state} onChange={(e) => setState(e.target.value)} className="input-field">
-                              <option value="">Selecione o estado</option>{BRAZIL_STATES.map(([uf, name]) => <option key={uf} value={uf}>{name} ({uf})</option>)}
+                              <option value="">🇧🇷 Todo o Brasil (Todas as cidades)</option>{BRAZIL_STATES.map(([uf, name]) => <option key={uf} value={uf}>{name} ({uf})</option>)}
                             </select>
                           </div>
                         </div>

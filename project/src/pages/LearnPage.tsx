@@ -24,6 +24,7 @@ import {
   STRIPE_CHECKOUT_URL,
 } from '@/config/monetizationLinks';
 import PageHero from '@/components/PageHero';
+import AprenderSection from '@/components/AprenderSection';
 import { isValidCpf } from '@/lib/security';
 import { useAuth } from '@/lib/auth';
 
@@ -438,6 +439,8 @@ export default function LearnPage() {
         title="Conhecimento prático para elevar o padrão da sua obra"
         subtitle="Estude resumos técnicos objetivos, valide seus conhecimentos com nossa avaliação rápida e emita seu selo digital OneClickObra."
       />
+
+      <AprenderSection />
 
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         {/* Section Cursos e capacitações */}

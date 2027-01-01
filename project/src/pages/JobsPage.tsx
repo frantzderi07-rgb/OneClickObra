@@ -137,8 +137,18 @@ export default function JobsPage({ initialSpecialty = 'all', initialCity = 'all'
             <div>
               <p className="text-xs font-extrabold uppercase tracking-widest text-orange-700">Mapa &amp; vagas</p>
               <h2 id="mapa-vagas-title" className="mt-1 text-xl font-extrabold text-navy-900">Profissionais, obras e lojas perto da região</h2>
+              <p className="mt-2 max-w-2xl text-sm text-slate-600">
+                Atendimento em todo o Brasil • Destaque inicial na região de Andradina-SP, Três Lagoas-MS e Ilha Solteira-SP.
+              </p>
             </div>
             <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setCity('Andradina')}
+                className="rounded-full bg-orange-500 px-3 py-2 text-xs font-bold text-white"
+              >
+                ⭐ Destaque Regional: Andradina - SP, Três Lagoas - MS e Ilha Solteira - SP
+              </button>
               <button
                 type="button"
                 onClick={() => {
@@ -215,7 +225,7 @@ export default function JobsPage({ initialSpecialty = 'all', initialCity = 'all'
             <label className="text-xs font-semibold text-slate-600">
               Estado
               <select value={state} onChange={(event) => { setState(event.target.value); setCity(''); }} className="input-field mt-1 w-full text-sm">
-                <option value="">Todos os estados</option>
+                <option value="">🇧🇷 Todo o Brasil (Todas as cidades)</option>
                 {BRAZIL_STATES.map(([uf, name]) => <option key={uf} value={uf}>{name} ({uf})</option>)}
               </select>
             </label>

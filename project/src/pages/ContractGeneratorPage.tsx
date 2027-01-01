@@ -18,8 +18,9 @@ import {
 } from 'lucide-react';
 import { isValidCnpj, isValidCpf } from '@/lib/security';
 
-// Substitua pelo Payment Link real de R$ 7,89 criado no Stripe
-export const CONTRACT_CHECKOUT_URL = 'https://stripe.com';
+// Payment Link da emissão do Contrato Blindado
+export const CONTRACT_CHECKOUT_URL =
+  import.meta.env.VITE_KIWIFY_CONTRATO_URL?.trim() || 'https://kiwify.app';
 
 type ContractType = 'PF_PROF' | 'PJ_PROF' | 'PROF_PROF';
 
@@ -130,7 +131,10 @@ function validateDocWarning(value: string): string {
 function isPlaceholderCheckoutUrl(url: string): boolean {
   try {
     const parsed = new URL(url);
-    return parsed.hostname === 'stripe.com' && (parsed.pathname === '/' || !parsed.pathname);
+    return (
+      (parsed.hostname === 'stripe.com' || parsed.hostname === 'kiwify.app') &&
+      (parsed.pathname === '/' || !parsed.pathname)
+    );
   } catch {
     return true;
   }
@@ -248,7 +252,7 @@ export default function ContractGeneratorPage() {
           <p className="mt-2 text-slate-300 max-w-3xl text-sm md:text-base">
             Preencha os dados da obra gratuitamente, visualize a minuta completa com cláusulas de
             segurança (Código Civil, CDC, NRs e Não-Aliciamento) e emita o PDF oficial pronto para
-            assinatura por apenas <strong className="text-[#FF6B00]">R$ 7,89</strong>.
+            assinatura por apenas <strong className="text-[#FF6B00]">R$ 12,90</strong>.
           </p>
         </div>
       </div>
@@ -600,7 +604,7 @@ export default function ContractGeneratorPage() {
                 ) : (
                   <>
                     <Lock className="w-4 h-4" />
-                    Desbloquear e Baixar PDF — R$ 7,89
+                    Desbloquear e Baixar PDF — R$ 12,90
                   </>
                 )}
               </button>
@@ -630,7 +634,7 @@ export default function ContractGeneratorPage() {
               className="inline-flex items-center gap-1.5 rounded-lg bg-[#0B1E3B] px-3.5 py-2 text-xs font-bold text-white transition hover:bg-[#132c57]"
             >
               {isUnlocked ? <Download className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5" />}
-              {isUnlocked ? 'Imprimir PDF' : 'Liberar PDF (R$ 7,89)'}
+              {isUnlocked ? 'Imprimir PDF' : 'Liberar PDF (R$ 12,90)'}
             </button>
           </div>
 
@@ -824,12 +828,17 @@ export default function ContractGeneratorPage() {
                       emitir a respectiva Nota Fiscal de Serviços para liberação dos pagamentos e
                       garantir o cumprimento integral das Normas Regulamentadoras aplicáveis à
                       atividade (especialmente NR-18, NR-10 e NR-35), fornecendo EPIs e treinamento
-                      à sua equipe.
+                      à sua equipe. É vedado ao contratado aliciar funcionários ou representantes
+                      da contratante, direta ou indiretamente, durante a vigência e por 12 meses
+                      após a conclusão, salvo autorização escrita.
                     </p>
                   )}
                   {selectedType === 'PROF_PROF' && (
                     <p>
                       A presente parceria técnica não configura sociedade nem vínculo trabalhista.
+                      Os pagamentos serão proporcionais às medições concluídas e entregues por m²,
+                      conforme planilha aprovada pelas partes. Permanecerá retido 5% (cinco por cento)
+                      do valor líquido de cada medição como garantia técnica até o aceite final.
                       <strong> Cláusula de Não-Aliciamento e Confidencialidade:</strong> o(a)
                       PROFISSIONAL SUBCONTRATADO(A) compromete-se a não negociar, aliciar, abordar
                       comercialmente ou executar serviços diretamente para o cliente final titular
@@ -968,7 +977,7 @@ export default function ContractGeneratorPage() {
                       className="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#FF6B00] px-5 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#e55f00]"
                     >
                       <Sparkles className="w-4 h-4" />
-                      Liberar PDF Oficial — R$ 7,89
+                      Liberar PDF Oficial — R$ 12,90
                     </button>
                   </div>
                 </div>
@@ -984,7 +993,7 @@ export default function ContractGeneratorPage() {
         </div>
       </div>
 
-      {/* Modal de Checkout (R$ 7,89) */}
+      {/* Modal de Checkout (R$ 12,90) */}
       {showCheckoutModal && (
         <div
           role="dialog"
@@ -1032,7 +1041,7 @@ export default function ContractGeneratorPage() {
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                <span>Pagamento único de <strong>R$ 7,89</strong> (sem assinatura mensal)</span>
+                <span>Pagamento único de <strong>R$ 12,90</strong> (sem assinatura mensal)</span>
               </li>
             </ul>
 
@@ -1043,7 +1052,7 @@ export default function ContractGeneratorPage() {
                   <strong>Aviso de configuração:</strong> substitua{' '}
                   <code className="font-mono font-bold">CONTRACT_CHECKOUT_URL</code> em{' '}
                   <code className="font-mono">ContractGeneratorPage.tsx</code> pelo seu Payment
-                  Link real de R$ 7,89 no Stripe antes de divulgar ao público.
+                  Link real de R$ 12,90 da Kiwify antes de divulgar ao público.
                 </span>
               </div>
             )}
@@ -1056,7 +1065,7 @@ export default function ContractGeneratorPage() {
                 className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF6B00] px-5 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#e55f00]"
               >
                 <CreditCard className="w-4 h-4" />
-                Ir para Pagamento Seguro — R$ 7,89
+                Ir para Pagamento Seguro — R$ 12,90
                 <ExternalLink className="w-4 h-4" />
               </a>
               <button
