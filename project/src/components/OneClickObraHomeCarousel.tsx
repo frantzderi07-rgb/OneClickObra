@@ -189,8 +189,8 @@ export default function OneClickObraHomeCarousel({
               cursor: pointer;
             }
             .oco-hero-center { transform: translate3d(0,0,0) rotateY(0deg) scale(1); opacity:1; z-index:20; }
-            .oco-hero-left { transform: translate3d(-66%,0,-180px) rotateY(22deg) scale(.85); opacity:.55; z-index:5; }
-            .oco-hero-right { transform: translate3d(66%,0,-180px) rotateY(-22deg) scale(.85); opacity:.55; z-index:5; }
+            .oco-hero-left { transform: translate3d(-66%,0,0) rotateY(22deg) scale(1); opacity:.55; z-index:5; }
+            .oco-hero-right { transform: translate3d(66%,0,0) rotateY(-22deg) scale(1); opacity:.55; z-index:5; }
             .oco-bg-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1; }
             .oco-bg-overlay { position:absolute; inset:0; z-index:2; background:linear-gradient(to top,rgba(15,23,19,.95) 18%,rgba(15,23,19,.62) 58%,rgba(15,23,19,.28) 100%); }
             .oco-foreground { position:relative; z-index:3; height:100%; padding:22px 24px; display:flex; flex-direction:column; justify-content:flex-end; }
@@ -209,8 +209,8 @@ export default function OneClickObraHomeCarousel({
             .oco-hero-arrow-right { right:8px; background:rgba(163,77,40,.92); }
             @media(max-width:640px) {
               .oco-stage { max-width:78vw; height:310px; }
-              .oco-hero-left { transform:translate3d(-50%,0,-160px) rotateY(20deg) scale(.84); opacity:.4; }
-              .oco-hero-right { transform:translate3d(50%,0,-160px) rotateY(-20deg) scale(.84); opacity:.4; }
+              .oco-hero-left { transform:translate3d(-50%,0,0) rotateY(20deg) scale(1); opacity:.4; }
+              .oco-hero-right { transform:translate3d(50%,0,0) rotateY(-20deg) scale(1); opacity:.4; }
               .oco-foreground { padding:16px; }
               .oco-hero-title { font-size:1.4rem; }
               .oco-hero-desc { font-size:.82rem; margin-bottom:12px; }
