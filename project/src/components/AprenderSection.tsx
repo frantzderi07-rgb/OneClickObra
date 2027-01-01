@@ -1,6 +1,8 @@
 import { ExternalLink, FileText, LayoutGrid, ShieldCheck } from 'lucide-react';
 
-const contratoUrl = import.meta.env.VITE_KIWIFY_CONTRATO_URL?.trim();
+const contratoUrl =
+  import.meta.env.VITE_KIWIFY_CONTRATO_PF_URL?.trim() ||
+  import.meta.env.VITE_KIWIFY_CONTRATO_URL?.trim();
 const guiaUrl = import.meta.env.VITE_KIWIFY_GUIA_URL?.trim();
 const planilhaUrl = import.meta.env.VITE_KIWIFY_PLANILHA_URL?.trim();
 const proUrl = import.meta.env.VITE_KIWIFY_PRO_URL?.trim();

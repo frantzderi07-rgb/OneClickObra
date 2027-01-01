@@ -19,8 +19,11 @@ import {
 import { isValidCnpj, isValidCpf } from '@/lib/security';
 
 // Payment Link da emissão do Contrato Blindado
-export const CONTRACT_CHECKOUT_URL =
-  import.meta.env.VITE_KIWIFY_CONTRATO_URL?.trim() || 'https://kiwify.app';
+const CONTRACT_CHECKOUT_URLS: Record<ContractType, string> = {
+  PF_PROF: import.meta.env.VITE_KIWIFY_CONTRATO_PF_URL?.trim() || 'https://kiwify.com.br',
+  PJ_PROF: import.meta.env.VITE_KIWIFY_CONTRATO_B2B_URL?.trim() || 'https://kiwify.com.br',
+  PROF_PROF: import.meta.env.VITE_KIWIFY_CONTRATO_SUB_URL?.trim() || 'https://kiwify.com.br',
+};
 
 type ContractType = 'PF_PROF' | 'PJ_PROF' | 'PROF_PROF';
 
@@ -132,7 +135,7 @@ function isPlaceholderCheckoutUrl(url: string): boolean {
   try {
     const parsed = new URL(url);
     return (
-      (parsed.hostname === 'stripe.com' || parsed.hostname === 'kiwify.app') &&
+      (parsed.hostname === 'stripe.com' || parsed.hostname === 'kiwify.app' || parsed.hostname === 'kiwify.com.br') &&
       (parsed.pathname === '/' || !parsed.pathname)
     );
   } catch {
@@ -190,7 +193,8 @@ export default function ContractGeneratorPage() {
   const model = CONTRACT_MODELS[selectedType];
   const contratanteDocWarning = validateDocWarning(form.contratanteDoc);
   const contratadoDocWarning = validateDocWarning(form.contratadoDoc);
-  const isCheckoutPlaceholder = isPlaceholderCheckoutUrl(CONTRACT_CHECKOUT_URL);
+  const contractCheckoutUrl = CONTRACT_CHECKOUT_URLS[selectedType];
+  const isCheckoutPlaceholder = isPlaceholderCheckoutUrl(contractCheckoutUrl);
 
   const valOrBlank = (val: string, placeholder = '____________________________________') =>
     val.trim() ? val.trim() : placeholder;
@@ -1050,16 +1054,22 @@ export default function ContractGeneratorPage() {
                 <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" />
                 <span>
                   <strong>Aviso de configuração:</strong> substitua{' '}
-                  <code className="font-mono font-bold">CONTRACT_CHECKOUT_URL</code> em{' '}
-                  <code className="font-mono">ContractGeneratorPage.tsx</code> pelo seu Payment
-                  Link real de R$ 12,90 da Kiwify antes de divulgar ao público.
+                  a variável
+                  <code className="font-mono font-bold">
+                    {selectedType === 'PF_PROF'
+                      ? ' VITE_KIWIFY_CONTRATO_PF_URL '
+                      : selectedType === 'PJ_PROF'
+                        ? ' VITE_KIWIFY_CONTRATO_B2B_URL '
+                        : ' VITE_KIWIFY_CONTRATO_SUB_URL '}
+                  </code>
+                  pelo seu Payment Link real de R$ 12,90 da Kiwify antes de divulgar ao público.
                 </span>
               </div>
             )}
 
             <div className="mt-5 flex flex-col gap-2.5">
               <a
-                href={CONTRACT_CHECKOUT_URL}
+                href={contractCheckoutUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF6B00] px-5 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#e55f00]"
