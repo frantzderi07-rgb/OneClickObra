@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, Play, X } from 'lucide-react';
+import { useNav } from '@/lib/nav';
 
 const videos = [
   {
@@ -198,17 +199,42 @@ export function PracticalVideoCard() {
 
 function VideoModal({ video, onClose }: { video: (typeof videos)[number]; onClose: () => void }) {
   const [step, setStep] = useState(0);
+  const { navigate } = useNav();
   const steps = [
-    { title: 'Encontre profissionais', description: 'Busque por cidade, estado e especialidade para descobrir talentos perto da sua obra.' },
-    { title: 'Compare perfis e trabalhos', description: 'Confira experiência, disponibilidade, avaliações e portfólio antes de conversar.' },
-    { title: 'Conecte-se e construa', description: 'Solicite um orçamento ou publique uma oportunidade diretamente na plataforma.' },
+    {
+      title: 'Encontre profissionais',
+      description: 'Publique sua necessidade e encontre profissionais verificados perto da sua obra.',
+      eyebrow: 'PASSO 1 DE 3',
+    },
+    {
+      title: 'Compare perfis e trabalhos',
+      description: 'Confira experiência, avaliações, disponibilidade e portfólio antes de escolher.',
+      eyebrow: 'PASSO 2 DE 3',
+    },
+    {
+      title: 'Conecte-se e construa',
+      description: 'Solicite um orçamento, combine os detalhes e acompanhe a entrega da sua obra.',
+      eyebrow: 'PASSO 3 DE 3',
+    },
   ];
 
   useEffect(() => {
     if (!video.storyboard) return;
-    const timer = window.setInterval(() => setStep((current) => (current + 1) % steps.length), 4500);
-    return () => window.clearInterval(timer);
-  }, [video.storyboard, steps.length]);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [video.storyboard, onClose]);
+
+  const handleNext = () => {
+    if (step < steps.length - 1) {
+      setStep((current) => current + 1);
+      return;
+    }
+    onClose();
+    navigate({ name: 'jobs' });
+  };
 
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-navy-950/80 p-4 backdrop-blur-sm" onClick={onClose}>
@@ -217,7 +243,7 @@ function VideoModal({ video, onClose }: { video: (typeof videos)[number]; onClos
           <h2 className="font-display font-bold">{video.title}</h2>
           <button type="button" onClick={onClose} aria-label="Fechar vídeo" className="rounded-lg p-2 text-white/70 hover:bg-white/10 hover:text-white"><X size={21} /></button>
         </div>
-        <div className="aspect-video bg-black">
+        <div className={video.storyboard ? 'bg-black' : 'aspect-video bg-black'}>
           {video.videoId ? (
             <iframe
               src={`https://www.youtube-nocookie.com/embed/${video.videoId}`}
@@ -229,16 +255,147 @@ function VideoModal({ video, onClose }: { video: (typeof videos)[number]; onClos
               className="h-full w-full border-0"
             />
           ) : (
-            <div className="relative flex h-full flex-col justify-end overflow-hidden bg-cover bg-center p-6 text-white sm:p-10" style={{ backgroundImage: `linear-gradient(90deg, rgba(9,19,38,.96), rgba(9,19,38,.56)), url(${video.thumbnail})` }}>
-              <span className="absolute right-6 top-6 rounded-full bg-orange-500 px-3 py-1 text-xs font-bold">APRESENTAÇÃO DEMONSTRATIVA</span>
-              <span className="mb-3 text-sm font-bold uppercase tracking-wider text-orange-300">Passo {step + 1} de {steps.length}</span>
-              <h3 className="max-w-2xl font-display text-2xl font-extrabold sm:text-4xl">{steps[step].title}</h3>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/75 sm:text-base">{steps[step].description}</p>
-              <div className="mt-6 flex items-center justify-between gap-4">
-                <div className="flex gap-2" aria-label="Etapas da apresentação">
-                  {steps.map((item, index) => <button key={item.title} type="button" aria-label={`Etapa ${index + 1}`} onClick={() => setStep(index)} className={`h-2.5 rounded-full transition-all ${step === index ? 'w-8 bg-orange-400' : 'w-2.5 bg-white/40'}`} />)}
+            <div
+              className="relative flex h-full min-h-[420px] flex-col overflow-hidden bg-cover bg-center text-white sm:min-h-[520px]"
+              style={{
+                backgroundImage:
+                  'linear-gradient(135deg, rgba(9,19,38,.96), rgba(9,19,38,.82) 58%, rgba(163,77,40,.38)), url(https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=85)',
+              }}
+            >
+              <span className="absolute right-3 top-3 z-10 rounded-full bg-orange-500 px-3 py-1 text-[10px] font-bold sm:right-6 sm:top-6 sm:text-xs">
+                APRESENTAÇÃO DEMONSTRATIVA
+              </span>
+
+              <div className="relative z-[2] grid flex-1 gap-5 p-5 pt-14 sm:gap-8 sm:p-10 sm:pt-12 lg:grid-cols-[1fr_420px] lg:items-center">
+                <div>
+                  <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-orange-300">
+                    {steps[step].eyebrow}
+                  </span>
+                  <h3 className="mt-3 max-w-xl font-display text-2xl font-extrabold sm:text-4xl">
+                    {steps[step].title}
+                  </h3>
+                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/75 sm:text-base">
+                    {steps[step].description}
+                  </p>
+
+                  {step === 0 && (
+                    <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
+                      {[
+                        ['4', 'profissionais em 10 min'],
+                        ['12 min', 'primeiro contato'],
+                        ['100%', 'processo gratuito'],
+                      ].map(([value, label]) => (
+                        <div key={label} className="rounded-xl border border-white/15 bg-white/10 p-3 backdrop-blur-sm sm:p-4">
+                          <strong className="block text-lg text-orange-300 sm:text-2xl">{value}</strong>
+                          <span className="mt-1 block text-[10px] leading-tight text-white/75 sm:text-xs">{label}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {step === 1 && (
+                    <div className="mt-6 grid gap-2">
+                      {[
+                        ['Carlos Mendes', 'Pedreiro estrutural', '4.9 ★'],
+                        ['Rafael Oliveira', 'Eletricista', '4.8 ★'],
+                        ['Marcos Santos', 'Pintor e acabamentos', '5.0 ★'],
+                      ].map(([name, role, rating]) => (
+                        <div key={name} className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/10 p-3 backdrop-blur-sm">
+                          <div>
+                            <strong className="block text-sm">{name}</strong>
+                            <span className="text-xs text-white/65">{role}</span>
+                          </div>
+                          <span className="rounded-full bg-green-100 px-2.5 py-1 text-xs font-extrabold text-green-800">{rating}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {step === 2 && (
+                    <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
+                      {[
+                        ['3', 'opções comparadas'],
+                        ['R$ 230', 'economia possível'],
+                        ['24h', 'entrega disponível'],
+                      ].map(([value, label]) => (
+                        <div key={label} className="rounded-xl border border-orange-300/25 bg-white/10 p-3 backdrop-blur-sm sm:p-4">
+                          <strong className="block text-lg text-orange-300 sm:text-2xl">{value}</strong>
+                          <span className="mt-1 block text-[10px] leading-tight text-white/75 sm:text-xs">{label}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
-                <button type="button" onClick={() => setStep((current) => (current + 1) % steps.length)} className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-sm font-bold text-navy-900">Próxima etapa <ArrowRight size={16} /></button>
+
+                <div className="rounded-2xl border border-white/15 bg-white p-4 text-navy-900 shadow-2xl sm:p-5">
+                  {step === 0 && (
+                    <>
+                      <span className="text-xs font-extrabold uppercase tracking-wider text-orange-600">Pedido publicado</span>
+                      <h4 className="mt-2 font-display text-lg font-bold">Reforma estrutural • 45 m²</h4>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-600">Levantar 6 colunas, vigas e bater laje residencial.</p>
+                      <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
+                        <span className="rounded-lg bg-[#FAF7F2] p-3"><strong>Local</strong><br />Andradina - SP</span>
+                        <span className="rounded-lg bg-[#FAF7F2] p-3"><strong>Orçamento</strong><br />R$ 4.500–6.000</span>
+                      </div>
+                    </>
+                  )}
+                  {step === 1 && (
+                    <>
+                      <span className="text-xs font-extrabold uppercase tracking-wider text-orange-600">Comparação de perfis</span>
+                      <h4 className="mt-2 font-display text-lg font-bold">Escolha pelo perfil certo</h4>
+                      <div className="mt-4 space-y-2">
+                        {['Experiência comprovada', 'Avaliações verificadas', 'Resposta rápida'].map((label) => (
+                          <div key={label} className="flex items-center justify-between rounded-lg bg-[#FAF7F2] px-3 py-2.5 text-sm">
+                            <span>{label}</span>
+                            <span className="font-extrabold text-green-700">✓</span>
+                          </div>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                  {step === 2 && (
+                    <>
+                      <span className="text-xs font-extrabold uppercase tracking-wider text-orange-600">Contrato e contratação</span>
+                      <h4 className="mt-2 font-display text-lg font-bold">Pronto para começar</h4>
+                      <p className="mt-3 rounded-xl border border-dashed border-orange-500/50 bg-[#FAF7F2] p-3 text-sm leading-relaxed text-slate-700">
+                        Compare propostas, confirme o orçamento e avance para a página de contratação.
+                      </p>
+                    </>
+                  )}
+                </div>
+              </div>
+
+              <div className="relative z-[3] flex flex-col gap-3 border-t border-white/10 bg-navy-950/35 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-10">
+                <div className="flex items-center gap-2" aria-label="Etapas da apresentação">
+                  {steps.map((item, index) => (
+                    <button
+                      key={item.title}
+                      type="button"
+                      aria-label={`Etapa ${index + 1}`}
+                      onClick={() => setStep(index)}
+                      className={`h-2.5 rounded-full transition-all ${step === index ? 'w-8 bg-orange-400' : 'w-2.5 bg-white/40'}`}
+                    />
+                  ))}
+                </div>
+                <div className="flex items-center gap-2">
+                  {step > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setStep((current) => current - 1)}
+                      className="rounded-xl border border-white/20 px-4 py-2.5 text-sm font-bold text-white"
+                    >
+                      Anterior
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-4 py-2.5 text-sm font-extrabold text-white"
+                  >
+                    {step === steps.length - 1 ? 'Testar agora na prática →' : 'Próxima etapa'}
+                    {step < steps.length - 1 && <ArrowRight size={16} />}
+                  </button>
+                </div>
               </div>
             </div>
           )}
