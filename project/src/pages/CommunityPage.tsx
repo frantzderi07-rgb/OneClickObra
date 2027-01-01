@@ -1,4 +1,5 @@
-import { ArrowRight, ClipboardCheck, Handshake, HardHat, MessageCircle, ShieldCheck, Star, Users } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight, ClipboardCheck, Handshake, HardHat, MessageCircle, ShieldCheck, Star, Users, X } from 'lucide-react';
 import type { Job, ProfessionalWithStats, Review } from '@/lib/types';
 import CommunityBenefitsSection from '@/components/CommunityBenefitsSection';
 import CommunityFeed from '@/components/CommunityFeed';
@@ -18,6 +19,7 @@ const bestPractices = [
 
 export default function CommunityPage({ professionals = [], jobs = [] }: CommunityPageProps) {
   const { navigate } = useNav();
+  const [selectedPractice, setSelectedPractice] = useState<(typeof bestPractices)[number] | null>(null);
   const reviews = professionals
     .flatMap((professional) => (professional.reviews ?? [])
       .filter((review) => review.comment?.trim())
@@ -62,9 +64,9 @@ export default function CommunityPage({ professionals = [], jobs = [] }: Communi
       </section>
 
       <section className="mx-auto grid max-w-7xl gap-3 px-4 py-7 sm:grid-cols-3 sm:px-6 lg:px-8" aria-label="Indicadores da comunidade">
-        <CommunityMetric label="Profissionais disponíveis" value={availableCount} icon={Users} />
-        <CommunityMetric label="Avaliações compartilhadas" value={reviewCount} icon={Star} />
-        <CommunityMetric label="Oportunidades abertas" value={jobs.length} icon={ClipboardCheck} />
+        <CommunityMetric label="Profissionais disponíveis" value={availableCount} zeroLabel="Seja o 1º" icon={Users} />
+        <CommunityMetric label="Avaliações compartilhadas" value={reviewCount} zeroLabel="Sem avaliações ainda" icon={Star} />
+        <CommunityMetric label="Oportunidades abertas" value={jobs.length} zeroLabel="Publique grátis" icon={ClipboardCheck} />
       </section>
 
       <div className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-6 lg:px-8">
@@ -105,11 +107,18 @@ export default function CommunityPage({ professionals = [], jobs = [] }: Communi
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             {bestPractices.map(({ title, detail, icon: Icon }, index) => (
-              <article key={title} className="rounded-2xl border border-orange-100 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg motion-safe:animate-slide-up" style={{ animationDelay: `${index * 100}ms` }}>
+              <button
+                key={title}
+                type="button"
+                onClick={() => setSelectedPractice({ title, detail, icon: Icon })}
+                className="rounded-2xl border border-orange-100 bg-white p-5 text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:border-orange-300 hover:shadow-lg motion-safe:animate-slide-up"
+                style={{ animationDelay: `${index * 100}ms` }}
+              >
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-orange-600"><Icon size={22} /></span>
                 <h3 className="mt-4 font-display font-bold text-navy-900">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{detail}</p>
-              </article>
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-orange-700">Ver orientações <ArrowRight size={14} /></span>
+              </button>
             ))}
           </div>
         </section>
@@ -122,6 +131,31 @@ export default function CommunityPage({ professionals = [], jobs = [] }: Communi
           <CommunityFeed />
         </section>
       </div>
+      {selectedPractice && (
+        <div
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-navy-950/70 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedPractice.title}
+          onClick={() => setSelectedPractice(null)}
+        >
+          <div className="w-full max-w-lg rounded-3xl border border-orange-100 bg-white p-6 shadow-2xl" onClick={(event) => event.stopPropagation()}>
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-orange-700">Boas práticas</p>
+                <h2 className="mt-2 text-xl font-extrabold text-navy-900">{selectedPractice.title}</h2>
+              </div>
+              <button type="button" onClick={() => setSelectedPractice(null)} aria-label="Fechar" className="rounded-full border border-stone-200 p-2 text-slate-500 hover:border-orange-300 hover:text-orange-700">
+                <X size={18} />
+              </button>
+            </div>
+            <p className="mt-4 text-sm leading-relaxed text-slate-600">{selectedPractice.detail}</p>
+            <button type="button" onClick={() => { setSelectedPractice(null); navigate({ name: 'community' }); document.getElementById('community-feed-title')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#A34D28] px-5 py-3 text-sm font-bold text-white">
+              Compartilhar na comunidade <ArrowRight size={16} />
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -135,11 +169,16 @@ function CommunityTrust({ label, icon: Icon }: { label: string; icon: typeof Shi
   );
 }
 
-function CommunityMetric({ label, value, icon: Icon }: { label: string; value: number; icon: typeof Users }) {
+function CommunityMetric({ label, value, zeroLabel, icon: Icon }: { label: string; value: number; zeroLabel: string; icon: typeof Users }) {
   return (
     <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
       <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-orange-600"><Icon size={20} /></span>
-      <div><p className="text-xl font-extrabold text-navy-900">{value}</p><p className="text-xs text-slate-500">{label}</p></div>
+      <div>
+        {value > 0
+          ? <p className="text-xl font-extrabold text-navy-900">{value}</p>
+          : <span className="inline-flex rounded-full bg-orange-100 px-3 py-1 text-xs font-extrabold text-orange-700">{zeroLabel}</span>}
+        <p className="mt-1 text-xs text-slate-500">{label}</p>
+      </div>
     </div>
   );
 }

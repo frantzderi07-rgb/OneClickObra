@@ -4,6 +4,7 @@ import { useAuth } from '@/lib/auth';
 import { getActiveLocalUser } from '@/lib/localStore';
 import AuthModal from '@/components/AuthModal';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
+import { useNav } from '@/lib/nav';
 
 const sampleCoupons = [
   { id: 'cimento-argamassa', discount: '10% OFF', title: 'Cimento e argamassa', partner: 'Lojas de materiais parceiros', detail: 'Desconto sujeito à disponibilidade e às condições da loja.' },
@@ -21,6 +22,7 @@ interface Coupon {
 
 export default function CommunityBenefitsSection() {
   const { user } = useAuth();
+  const { navigate } = useNav();
   const [authOpen, setAuthOpen] = useState(false);
   const [couponCodes, setCouponCodes] = useState<Record<string, string>>({});
   const [availableCoupons, setAvailableCoupons] = useState<Coupon[]>(sampleCoupons);
@@ -38,7 +40,7 @@ export default function CommunityBenefitsSection() {
         if (error) {
           console.error('Não foi possível carregar os cupons ativos:', error);
           setAvailableCoupons([]);
-          setMessage('Não foi possível carregar os cupons ativos. Tente novamente mais tarde.');
+          setMessage('');
           return;
         }
         setAvailableCoupons((data ?? []).map((coupon) => ({
@@ -147,7 +149,20 @@ export default function CommunityBenefitsSection() {
                 </article>
               );
             })}
-            {!availableCoupons.length && !message && <p className="rounded-2xl border border-dashed border-orange-200 bg-white p-6 text-sm text-slate-600 md:col-span-3">Novos benefícios serão publicados aqui em breve.</p>}
+            {!availableCoupons.length && (
+              <div className="rounded-2xl border border-dashed border-orange-200 bg-white p-6 md:col-span-3">
+                <p className="max-w-3xl text-sm leading-relaxed text-slate-600">
+                  Novos benefícios e cupons com lojas parceiras estão sendo preparados para a sua região. Cadastre-se para aproveitar!
+                </p>
+                <button
+                  type="button"
+                  onClick={() => navigate({ name: 'register' })}
+                  className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#A34D28] px-5 py-2.5 text-sm font-bold text-white"
+                >
+                  Ir para Cadastro <CheckCircle2 size={16} />
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </section>
