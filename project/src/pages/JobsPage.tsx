@@ -131,6 +131,70 @@ export default function JobsPage({ initialSpecialty = 'all', initialCity = 'all'
         )}
       />
 
+      <section className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8" aria-labelledby="mapa-vagas-title">
+        <div className="overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm">
+          <div className="flex flex-col gap-4 border-b border-stone-200 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-widest text-orange-700">Mapa &amp; vagas</p>
+              <h2 id="mapa-vagas-title" className="mt-1 text-xl font-extrabold text-navy-900">Profissionais, obras e lojas perto da região</h2>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  navigator.geolocation?.getCurrentPosition(
+                    () => setCity('Minha localização'),
+                    () => setCity('Andradina')
+                  );
+                }}
+                className="rounded-full bg-navy-900 px-3 py-2 text-xs font-bold text-white"
+              >
+                Usar minha localização
+              </button>
+              {[
+                ['Profissionais', 'Profissionais'],
+                ['Vagas/Obras', 'Vagas/Obras'],
+                ['Lojas Parceiras', 'Lojas Parceiras'],
+              ].map(([label, filter]) => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => setSpecialty(filter === 'Profissionais' ? 'all' : specialty)}
+                  className="rounded-full border border-orange-200 bg-orange-50 px-3 py-2 text-xs font-bold text-orange-800"
+                >
+                  {filter}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="grid lg:grid-cols-[1fr_280px]">
+            <iframe
+              title="Mapa da região de Andradina, Três Lagoas e Ilha Solteira"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=-51.82,-21.10,-51.05,-20.20&layer=mapnik"
+              className="h-[340px] w-full border-0 sm:h-[420px]"
+              loading="lazy"
+            />
+            <aside className="grid gap-3 p-5 sm:grid-cols-3 lg:grid-cols-1">
+              {[
+                ['Andradina - SP', 'Profissionais e obras'],
+                ['Três Lagoas - MS', 'Vagas e materiais'],
+                ['Ilha Solteira - SP', 'Lojas parceiras'],
+              ].map(([city, detail]) => (
+                <button
+                  key={city}
+                  type="button"
+                  onClick={() => setCity(city.split(' - ')[0])}
+                  className="rounded-2xl border border-stone-200 bg-[#FAF8F5] p-4 text-left"
+                >
+                  <strong className="block text-sm text-navy-900">{city}</strong>
+                  <span className="mt-1 block text-xs text-slate-600">{detail}</span>
+                </button>
+              ))}
+            </aside>
+          </div>
+        </div>
+      </section>
+
       <main className="mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-12 lg:px-8">
         <section ref={filtersRef} aria-label="Filtros de oportunidades" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-4 shadow-md shadow-slate-900/5 sm:p-6">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">

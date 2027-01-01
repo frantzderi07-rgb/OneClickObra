@@ -107,6 +107,12 @@ export default function HomePage({
             navigate({ name: 'learn' });
           } else if (route === 'comunidade') {
             navigate({ name: 'community' });
+          } else if (route === 'materiais' || route === 'calculadora') {
+            navigate({ name: 'tools' });
+          } else if (route === 'orcamentos') {
+            navigate({ name: 'budgets' });
+          } else if (route === 'guias') {
+            navigate({ name: 'learn' });
           } else {
             navigate({ name: 'home' });
           }

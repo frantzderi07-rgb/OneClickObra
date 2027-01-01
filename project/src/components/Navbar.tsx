@@ -20,14 +20,14 @@ const SLIDE_MENUS: Record<0 | 1 | 2, { label: string; route: string }[]> = {
   1: [
     { label: 'Início', route: 'home' },
     { label: 'Profissionais', route: 'professionals' },
-    { label: 'Vagas', route: 'vagas' },
-    { label: 'Ferramentas', route: 'ferramentas' },
-    { label: 'Contratos', route: 'contratos' },
+    { label: 'Mapa & Vagas', route: 'vagas' },
+    { label: 'Materiais', route: 'materiais' },
+    { label: 'Comunidade', route: 'comunidade' },
   ],
   2: [
     { label: 'Contratos', route: 'contratos' },
+    { label: 'Calculadora de Obra', route: 'calculadora' },
     { label: 'Guias & Dicas', route: 'guias' },
-    { label: 'Lojas Parceiras', route: 'cadastro' },
     { label: 'Orçamentos', route: 'orcamentos' },
   ],
 };

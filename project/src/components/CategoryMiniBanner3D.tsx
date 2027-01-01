@@ -28,7 +28,7 @@ const CATEGORIES: CategoryBannerItem[] = [
     ],
     defaultRoute: 'sobre-nos',
     tabs: [
-      { label: '🏠 Home', route: 'home' },
+      { label: 'Home', route: 'home' },
       { label: 'Sobre Nós', route: 'sobre-nos' },
       { label: 'Nossos Serviços', route: 'servicos' },
     ],
@@ -45,11 +45,11 @@ const CATEGORIES: CategoryBannerItem[] = [
     ],
     defaultRoute: 'cadastro',
     tabs: [
-      { label: '🏠 Home', route: 'home' },
-      { label: 'Cadastro', route: 'cadastro' },
-      { label: 'Entrar', route: 'entrar' },
-      { label: 'Sou Profissional', route: 'sou-profissional' },
-      { label: 'Contratar', route: 'contratar' },
+      { label: 'Início', route: 'home' },
+      { label: 'Profissionais', route: 'sou-profissional' },
+      { label: 'Mapa & Vagas', route: 'vagas' },
+      { label: 'Materiais', route: 'materiais' },
+      { label: 'Comunidade', route: 'comunidade' },
     ],
   },
   {
@@ -64,10 +64,10 @@ const CATEGORIES: CategoryBannerItem[] = [
     ],
     defaultRoute: 'contratar',
     tabs: [
-      { label: '🏠 Home', route: 'home' },
-      { label: 'Nossos Serviços', route: 'servicos' },
-      { label: 'Cadastro', route: 'cadastro' },
-      { label: 'Contratar', route: 'contratar' },
+      { label: 'Contratos', route: 'contratos' },
+      { label: 'Calculadora de Obra', route: 'calculadora' },
+      { label: 'Guias & Dicas', route: 'guias' },
+      { label: 'Orçamentos', route: 'orcamentos' },
     ],
   },
 ];
@@ -230,6 +230,23 @@ export default function CategoryMiniBanner3D({
           font-weight: 700;
           text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
         }
+        .oco-full-tabs {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+          margin-top: 14px;
+        }
+        .oco-full-tab {
+          border: 1px solid rgba(255, 255, 255, 0.24);
+          border-radius: 999px;
+          background: rgba(255, 255, 255, 0.12);
+          color: #fff;
+          padding: 7px 12px;
+          font-size: 0.76rem;
+          font-weight: 700;
+          cursor: pointer;
+          pointer-events: auto;
+        }
         .oco-edge-arrow {
           position: absolute;
           top: 50%;
@@ -286,6 +303,21 @@ export default function CategoryMiniBanner3D({
           <h1 className="oco-full-title">{activeCategory.title}</h1>
           <p className="oco-full-desc">{activeCategory.desc}</p>
           <span className="oco-full-click-badge">Clique na imagem para explorar →</span>
+          <div className="oco-full-tabs">
+            {activeCategory.tabs.map((tab) => (
+              <button
+                key={tab.label}
+                type="button"
+                className="oco-full-tab"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onNavigate(tab.route);
+                }}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         <button

@@ -26,6 +26,7 @@ const PartnersPage = lazy(() => import('./pages/PartnersPage'));
 const ToolsPage = lazy(() => import('./pages/ToolsPage'));
 const ContractGeneratorPage = lazy(() => import('./pages/ContractGeneratorPage'));
 const CommunityPage = lazy(() => import('./pages/CommunityPage'));
+const BudgetsPage = lazy(() => import('./pages/BudgetsPage'));
 const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage'));
 const LegalPage = lazy(() => import('./pages/LegalPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
@@ -78,6 +79,10 @@ const PAGE_META: Record<string, { title: string; description: string }> = {
   community: {
     title: 'Comunidade e Clube de Descontos | OneClickObra',
     description: 'Compartilhe obras reais, troque experiências técnicas e resgate cupons exclusivos com parceiros.',
+  },
+  budgets: {
+    title: 'Orçamentos da Obra | OneClickObra',
+    description: 'Peça orçamentos, compare propostas e avance para contratos da construção civil.',
   },
   about: {
     title: 'Sobre a OneClickObra | Missão, Visão e LGPD',
@@ -235,6 +240,8 @@ function AppContent() {
         return <ContractGeneratorPage />;
       case 'community':
         return <CommunityPage professionals={professionals} jobs={jobs} />;
+      case 'budgets':
+        return <BudgetsPage />;
       case 'about':
         return <AboutPage />;
       case 'services':
@@ -291,27 +298,33 @@ function AppContent() {
             case 'contratar':
               navigate({ name: 'jobs' });
               break;
-            case 'professionals':
-            case 'profissionais':
-              navigate({ name: 'professionals' });
-              break;
             case 'vagas':
             case 'jobs':
               navigate({ name: 'jobs' });
               break;
+            case 'materiais':
+            case 'calculadora':
             case 'tools':
             case 'ferramentas':
               navigate({ name: 'tools' });
               break;
-            case 'contracts':
+            case 'comunidade':
+              navigate({ name: 'community' });
+              break;
             case 'contratos':
+            case 'contracts':
               navigate({ name: 'contracts' });
               break;
             case 'guias':
               navigate({ name: 'learn' });
               break;
             case 'orcamentos':
-              navigate({ name: 'jobs' });
+            case 'budgets':
+              navigate({ name: 'budgets' });
+              break;
+            case 'professionals':
+            case 'profissionais':
+              navigate({ name: 'professionals' });
               break;
             default:
               navigate({ name: 'home' });
@@ -350,7 +363,7 @@ function AppContent() {
           }
         }}
       />
-      {!['home', 'professionals', 'jobs', 'tools', 'learn', 'community', 'about', 'services', 'register', 'contact', 'partners', 'not-found'].includes(page.name) && <Breadcrumbs />}
+      {!['home', 'professionals', 'jobs', 'tools', 'learn', 'community', 'budgets', 'about', 'services', 'register', 'contact', 'partners', 'not-found'].includes(page.name) && <Breadcrumbs />}
       <main className="flex-1">
         <Suspense fallback={<PageFallback />}>
           {renderPage()}
@@ -376,6 +389,7 @@ function Breadcrumbs() {
     tools: 'Ferramentas da Obra',
     contracts: 'Gerador de Contratos',
     community: 'Comunidade',
+    budgets: 'Orçamentos',
     about: 'Sobre Nós',
     services: 'Nossos Serviços',
     register: 'Cadastro',

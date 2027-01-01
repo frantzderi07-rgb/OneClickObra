@@ -49,10 +49,11 @@ const SLIDES: SlideItem[] = [
     bgFallback: 'linear-gradient(135deg, #a34d28 0%, #1e2923 100%)',
     mainRoute: 'cadastro',
     subLinks: [
-      { label: 'Cadastro', route: 'cadastro' },
-      { label: 'Entrar', route: 'entrar' },
-      { label: 'Sou Profissional', route: 'sou-profissional', variant: 'primary' },
-      { label: 'Contratar', route: 'contratar', variant: 'light' },
+      { label: 'Início', route: 'home' },
+      { label: 'Profissionais', route: 'sou-profissional' },
+      { label: 'Mapa & Vagas', route: 'vagas' },
+      { label: 'Materiais', route: 'materiais', variant: 'primary' },
+      { label: 'Comunidade', route: 'comunidade', variant: 'light' },
     ],
   },
   {
@@ -64,9 +65,10 @@ const SLIDES: SlideItem[] = [
     bgFallback: 'linear-gradient(135deg, #292524 0%, #78350f 100%)',
     mainRoute: 'contratar',
     subLinks: [
-      { label: 'Nossos Serviços', route: 'servicos' },
-      { label: 'Cadastro', route: 'cadastro' },
-      { label: 'Contratar', route: 'contratar', variant: 'light' },
+      { label: 'Contratos', route: 'contratos' },
+      { label: 'Calculadora de Obra', route: 'calculadora' },
+      { label: 'Guias & Dicas', route: 'guias' },
+      { label: 'Orçamentos', route: 'orcamentos', variant: 'light' },
     ],
   },
 ];
@@ -93,12 +95,16 @@ export default function OneClickObraHomeCarousel({
         case 'sobre-nos': navigate({ name: 'about' }); break;
         case 'servicos': navigate({ name: 'services' }); break;
         case 'cadastro': navigate({ name: 'register' }); break;
+        case 'materiais':
+        case 'calculadora': navigate({ name: 'tools' }); break;
+        case 'comunidade': navigate({ name: 'community' }); break;
+        case 'orcamentos': navigate({ name: 'budgets' }); break;
+        case 'guias': navigate({ name: 'learn' }); break;
         case 'sou-profissional': navigate({ name: 'professionals' }); break;
         case 'contratar':
         case 'vagas': navigate({ name: 'jobs' }); break;
         case 'contratos': navigate({ name: 'contracts' }); break;
         case 'aprender': navigate({ name: 'learn' }); break;
-        case 'comunidade': navigate({ name: 'community' }); break;
         default: navigate({ name: 'home' });
       }
     }
