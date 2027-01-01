@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNav } from '@/lib/nav';
 import AuthModal from './AuthModal';
+import NavItemIcon from './NavItemIcon';
 
 interface SubLink {
   label: string;
@@ -38,6 +39,7 @@ const SLIDES: SlideItem[] = [
       { label: 'Home', route: 'home' },
       { label: 'Sobre Nós', route: 'sobre-nos' },
       { label: 'Nossos Serviços', route: 'servicos' },
+      { label: 'Cadastro', route: 'cadastro' },
     ],
   },
   {
@@ -54,7 +56,7 @@ const SLIDES: SlideItem[] = [
       { label: 'Mapa & Vagas', route: 'vagas' },
       { label: 'Materiais', route: 'materiais', variant: 'primary' },
       { label: 'Comunidade', route: 'comunidade', variant: 'light' },
-      { label: '📍 Regiões & Cidades', route: 'vagas' },
+      { label: 'Regiões & Cidades', route: 'vagas' },
     ],
   },
   {
@@ -70,7 +72,7 @@ const SLIDES: SlideItem[] = [
       { label: 'Calculadora de Obra', route: 'calculadora' },
       { label: 'Guias & Dicas', route: 'guias' },
       { label: 'Orçamentos', route: 'orcamentos', variant: 'light' },
-      { label: '📚 Aprender', route: 'aprender' },
+      { label: 'Aprender', route: 'aprender' },
     ],
   },
 ];
@@ -203,7 +205,7 @@ export default function OneClickObraHomeCarousel({
             .oco-hero-title { color:#fff; font-size:1.85rem; font-weight:800; margin:0 0 8px; line-height:1.15; text-shadow:0 2px 10px rgba(0,0,0,.45); }
             .oco-hero-desc { color:#f3f4f6; font-size:.94rem; line-height:1.45; margin:0 0 18px; max-width:95%; text-shadow:0 1px 6px rgba(0,0,0,.5); }
             .oco-bottom-tabs { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding-top:14px; border-top:1px solid rgba(255,255,255,.18); }
-            .oco-pill { border:none; font-size:.78rem; font-weight:600; padding:7px 14px; border-radius:999px; cursor:pointer; transition:transform .2s ease; }
+            .oco-pill { display:inline-flex; align-items:center; gap:6px; border:none; font-size:.78rem; font-weight:600; padding:7px 14px; border-radius:999px; cursor:pointer; transition:transform .2s ease; }
             .oco-pill:hover { transform:translateY(-1px); }
             .oco-pill { border:none; font-size:.75rem; font-weight:600; padding:6px 12px; border-radius:999px; cursor:pointer; }
             .oco-arrow { position:absolute; top:50%; transform:translateY(-50%); width:38px; height:38px; border-radius:50%; border:none; color:#fff; font-size:1.1rem; font-weight:bold; cursor:pointer; z-index:60; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(0,0,0,.25); }
@@ -278,6 +280,7 @@ export default function OneClickObraHomeCarousel({
                         className="oco-pill"
                         style={{ background: bg, color }}
                       >
+                        <NavItemIcon route={link.route} label={link.label} />
                         {link.label}
                       </button>
                     );

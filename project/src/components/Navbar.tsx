@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import Logo from './Logo';
 import AuthModal from './AuthModal';
 import type { UserType } from '@/lib/types';
+import NavItemIcon from './NavItemIcon';
+import { Building2, HardHat, LogIn } from 'lucide-react';
 
 interface NavbarProps {
   currentRoute: string;
@@ -29,7 +31,7 @@ const SLIDE_MENUS: Record<0 | 1 | 2, { label: string; route: string }[]> = {
     { label: 'Calculadora de Obra', route: 'calculadora' },
     { label: 'Guias & Dicas', route: 'guias' },
     { label: 'Orçamentos', route: 'orcamentos' },
-    { label: '📚 Aprender', route: 'aprender' },
+    { label: 'Aprender', route: 'aprender' },
   ],
 };
 
@@ -137,6 +139,9 @@ export default function Navbar({ currentRoute, activeSlideIndex = 1, onNavigate 
           gap: 6px;
         }
         .oco-nav-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
           background: transparent;
           border: none;
           color: #374151;
@@ -163,6 +168,9 @@ export default function Navbar({ currentRoute, activeSlideIndex = 1, onNavigate 
           flex-shrink: 0;
         }
         .oco-btn-entrar {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
           background: none;
           border: none;
           color: #1e2923;
@@ -173,6 +181,9 @@ export default function Navbar({ currentRoute, activeSlideIndex = 1, onNavigate 
         }
         .oco-btn-entrar:hover { color: #a34d28; }
         .oco-btn-pro {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
           background-color: #a34d28;
           color: #fff;
           border: none;
@@ -183,6 +194,9 @@ export default function Navbar({ currentRoute, activeSlideIndex = 1, onNavigate 
           cursor: pointer;
         }
         .oco-btn-contratar {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
           background-color: #1e2923;
           color: #fff;
           border: none;
@@ -241,6 +255,7 @@ export default function Navbar({ currentRoute, activeSlideIndex = 1, onNavigate 
               onClick={() => handleNav(item.route)}
               className={`oco-nav-link ${currentRoute === item.route ? 'active' : ''}`}
             >
+              <NavItemIcon route={item.route} label={item.label} />
               {item.label}
             </button>
           ))}
@@ -248,13 +263,13 @@ export default function Navbar({ currentRoute, activeSlideIndex = 1, onNavigate 
 
         <div className="oco-right-actions">
           <button type="button" onClick={() => handleNav('entrar')} className="oco-btn-entrar">
-            Entrar
+            <LogIn size={15} strokeWidth={2} aria-hidden="true" /> Entrar
           </button>
           <button type="button" onClick={() => handleNav('sou-profissional')} className="oco-btn-pro">
-            👤 Sou Profissional
+            <HardHat size={15} strokeWidth={2} aria-hidden="true" /> Sou Profissional
           </button>
           <button type="button" onClick={() => handleNav('contratar')} className="oco-btn-contratar">
-            🏢 Contratar
+            <Building2 size={15} strokeWidth={2} aria-hidden="true" /> Contratar
           </button>
         </div>
 
@@ -278,18 +293,19 @@ export default function Navbar({ currentRoute, activeSlideIndex = 1, onNavigate 
             className={`oco-nav-link ${currentRoute === item.route ? 'active' : ''}`}
             style={{ textAlign: 'left' }}
           >
+            <NavItemIcon route={item.route} label={item.label} />
             {item.label}
           </button>
         ))}
         <hr style={{ border: 'none', borderTop: '1px solid #e5e7eb', margin: '6px 0' }} />
         <button type="button" onClick={() => handleNav('entrar')} className="oco-btn-entrar" style={{ textAlign: 'left' }}>
-          Entrar
+          <LogIn size={15} strokeWidth={2} aria-hidden="true" /> Entrar
         </button>
         <button type="button" onClick={() => handleNav('sou-profissional')} className="oco-btn-pro">
-          👤 Sou Profissional
+          <HardHat size={15} strokeWidth={2} aria-hidden="true" /> Sou Profissional
         </button>
         <button type="button" onClick={() => handleNav('contratar')} className="oco-btn-contratar">
-          🏢 Contratar
+          <Building2 size={15} strokeWidth={2} aria-hidden="true" /> Contratar
         </button>
       </div>
     </header>

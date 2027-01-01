@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import NavItemIcon from './NavItemIcon';
 
 interface SubTab {
   label: string;
@@ -31,6 +32,7 @@ const CATEGORIES: CategoryBannerItem[] = [
       { label: 'Home', route: 'home' },
       { label: 'Sobre Nós', route: 'sobre-nos' },
       { label: 'Nossos Serviços', route: 'servicos' },
+      { label: 'Cadastro', route: 'cadastro' },
     ],
   },
   {
@@ -50,7 +52,7 @@ const CATEGORIES: CategoryBannerItem[] = [
       { label: 'Mapa & Vagas', route: 'vagas' },
       { label: 'Materiais', route: 'materiais' },
       { label: 'Comunidade', route: 'comunidade' },
-      { label: '📍 Regiões & Cidades', route: 'vagas' },
+      { label: 'Regiões & Cidades', route: 'vagas' },
     ],
   },
   {
@@ -69,7 +71,7 @@ const CATEGORIES: CategoryBannerItem[] = [
       { label: 'Calculadora de Obra', route: 'calculadora' },
       { label: 'Guias & Dicas', route: 'guias' },
       { label: 'Orçamentos', route: 'orcamentos' },
-      { label: '📚 Aprender', route: 'aprender' },
+      { label: 'Aprender', route: 'aprender' },
     ],
   },
 ];
@@ -239,6 +241,9 @@ export default function CategoryMiniBanner3D({
           margin-top: 14px;
         }
         .oco-full-tab {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
           border: 1px solid rgba(255, 255, 255, 0.24);
           border-radius: 999px;
           background: rgba(255, 255, 255, 0.12);
@@ -316,6 +321,7 @@ export default function CategoryMiniBanner3D({
                   onNavigate(tab.route);
                 }}
               >
+                <NavItemIcon route={tab.route} label={tab.label} />
                 {tab.label}
               </button>
             ))}
