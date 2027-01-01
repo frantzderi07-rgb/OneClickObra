@@ -139,25 +139,9 @@ export default function CategoryMiniBanner3D({
   };
 
   const handleBannerClick = () => {
-    if (activeCategory.id === 0) {
-      onNavigate(
-        currentRoute === 'sobre-nos' || currentRoute === 'about'
-          ? 'servicos'
-          : 'sobre-nos'
-      );
-    } else if (activeCategory.id === 1) {
-      onNavigate(
-        currentRoute === 'cadastro' || currentRoute === 'register'
-          ? 'sou-profissional'
-          : 'cadastro'
-      );
-    } else {
-      onNavigate(
-        currentRoute === 'contratar' || currentRoute === 'jobs'
-          ? 'servicos'
-          : 'contratar'
-      );
-    }
+    console.log('Banner clicked:', activeCategory.title);
+    onNavigate(activeCategory.defaultRoute);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (

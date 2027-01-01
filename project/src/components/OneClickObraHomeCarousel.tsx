@@ -46,7 +46,7 @@ const SLIDES: SlideItem[] = [
     shortDesc: 'Encontre profissionais verificados e gerencie sua obra em um só lugar.',
     image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80',
     bgFallback: 'linear-gradient(135deg, #a34d28 0%, #1e2923 100%)',
-    mainRoute: 'servicos',
+    mainRoute: 'cadastro',
     subLinks: [
       { label: 'Cadastro', route: 'cadastro' },
       { label: 'Entrar', route: 'entrar' },
@@ -100,6 +100,7 @@ export default function OneClickObraHomeCarousel({
         default: navigate({ name: 'home' });
       }
     }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSlideLeft = (event: React.MouseEvent<HTMLButtonElement>) => {
