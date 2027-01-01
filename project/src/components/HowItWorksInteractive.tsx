@@ -10,9 +10,33 @@ interface StepScenario {
   location: string;
   timeline: string;
   realDetails: string[];
+  professionals?: ProfessionalExample[];
+  stores?: StoreExample[];
   highlightMetric: string;
   ctaLabel: string;
   targetRoute: string;
+}
+
+interface ProfessionalExample {
+  name: string;
+  role: string;
+  city: string;
+  rating: string;
+  completedJobs: number;
+  responseTime: string;
+  quotePreview: string;
+  avatar: string;
+}
+
+interface StoreExample {
+  name: string;
+  city: string;
+  rating: string;
+  deliveryTime: string;
+  sameProductList: string;
+  totalPrice: string;
+  badge?: string;
+  image: string;
 }
 
 const SCENARIOS: Record<1 | 2 | 3, StepScenario> = {
@@ -41,16 +65,44 @@ const SCENARIOS: Record<1 | 2 | 3, StepScenario> = {
     cardDesc:
       'Talentos apresentam seu trabalho, recebem contatos diretos e transformam oportunidades em serviços.',
     icon: '👷',
-    badgeStatus: 'Proposta Enviada • Profissional Verificado',
-    scenarioTitle: 'Exemplo Real: Carlos Mendes — Pedreiro Estrutural & Mestre de Obras',
-    location: 'Três Lagoas - MS / Andradina - SP',
-    timeline: 'Resposta enviada em 15 minutos',
-    realDetails: [
-      '⭐ Avaliação verificada: 4.9 / 5.0 (34 obras concluídas com fotos reais no portfólio).',
-      '📄 Proposta enviada: "Faço a caixaria, ferragem, concretagem da laje e escoramento completo com contrato digital e garantia."',
-      '🤝 Fechamento direto: Cliente e profissional combinam visita técnica sem intermediários cobrando comissão.',
+    badgeStatus: '3 Profissionais Responderam • Verificados',
+    scenarioTitle: 'Exemplo Real: 3 profissionais qualificados prontos para atender sua obra',
+    location: 'Andradina - SP • Três Lagoas - MS • Ilha Solteira - SP',
+    timeline: 'Propostas enviadas em até 15 minutos',
+    realDetails: [],
+    professionals: [
+      {
+        name: 'Carlos Mendes',
+        role: 'Pedreiro Estrutural & Mestre de Obras',
+        city: 'Andradina - SP',
+        rating: '4.9 ★',
+        completedJobs: 34,
+        responseTime: 'Respondeu em 12 min',
+        quotePreview: '"Faço caixaria, ferragem, colunas e concretagem da laje com contrato digital e garantia."',
+        avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80',
+      },
+      {
+        name: 'Rafael Oliveira',
+        role: 'Eletricista Residencial & Predial',
+        city: 'Três Lagoas - MS',
+        rating: '4.8 ★',
+        completedJobs: 27,
+        responseTime: 'Respondeu em 15 min',
+        quotePreview: '"Instalação de conduítes na laje, quadro de distribuição e proteção elétrica completa."',
+        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80',
+      },
+      {
+        name: 'Marcos Santos',
+        role: 'Pintor & Acabamento Fino',
+        city: 'Ilha Solteira - SP',
+        rating: '5.0 ★',
+        completedJobs: 41,
+        responseTime: 'Respondeu em 18 min',
+        quotePreview: '"Reboco fino, massa corrida, textura e pintura interna e externa com entrega limpa."',
+        avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=300&q=80',
+      },
     ],
-    highlightMetric: 'Taxa de aprovação com portfólio completo: +78%',
+    highlightMetric: 'Compare avaliações reais e feche direto sem comissão abusiva',
     ctaLabel: 'Cadastrar meu perfil profissional →',
     targetRoute: 'sou-profissional',
   },
@@ -60,16 +112,44 @@ const SCENARIOS: Record<1 | 2 | 3, StepScenario> = {
     cardDesc:
       'Marcas e fornecedores aproximam materiais e equipamentos certos de quem está construindo.',
     icon: '🏪',
-    badgeStatus: 'Cotação Integrada • Entrega na Obra',
-    scenarioTitle: 'Exemplo Real: Lista de materiais gerada para a laje e colunas',
-    location: 'Ilha Solteira - SP / Andradina - SP',
+    badgeStatus: '3 Lojas Cadastradas • Mesmo Kit de Materiais',
+    scenarioTitle: 'Comparação Real: Mesmo pedido cotado em 3 lojas parceiras da região',
+    location: 'Andradina - SP • Três Lagoas - MS • Ilha Solteira - SP',
     timeline: 'Entrega programada em até 24h no canteiro',
-    realDetails: [
-      '🧱 Lista cotada: 35 sacos de Cimento CP-II, 28 barras de Ferro 3/8", 3m³ de Areia Média, 3m³ de Brita 1 e lajotas.',
-      '🚚 Logística direta: Loja parceira da região confirma estoque e entrega direto no endereço da obra.',
-      '🔒 Segurança total: Contrato de serviço + nota fiscal dos materiais organizados em um só fluxo.',
+    realDetails: [],
+    stores: [
+      {
+        name: 'Casa do Construtor Andradina',
+        city: 'Andradina - SP',
+        rating: '4.9 ★',
+        deliveryTime: 'Entrega hoje em até 4h • Frete Grátis',
+        sameProductList: '35 sacos Cimento CP-II + 28 barras Ferro 3/8" + Areia + Brita 1',
+        totalPrice: 'R$ 3.180,00',
+        badge: 'Melhor Preço ✓',
+        image: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=700&q=85',
+      },
+      {
+        name: 'Depósito Três Lagoas Materiais',
+        city: 'Três Lagoas - MS',
+        rating: '4.8 ★',
+        deliveryTime: 'Entrega em 24h no canteiro',
+        sameProductList: '35 sacos Cimento CP-II + 28 barras Ferro 3/8" + Areia + Brita 1',
+        totalPrice: 'R$ 3.340,00',
+        badge: 'Estoque Completo',
+        image: 'https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=700&q=85',
+      },
+      {
+        name: 'Central da Obra Ilha Solteira',
+        city: 'Ilha Solteira - SP',
+        rating: '4.7 ★',
+        deliveryTime: 'Entrega agendada • Parcela em 6x',
+        sameProductList: '35 sacos Cimento CP-II + 28 barras Ferro 3/8" + Areia + Brita 1',
+        totalPrice: 'R$ 3.410,00',
+        badge: 'Parcelamento Fácil',
+        image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=85',
+      },
     ],
-    highlightMetric: 'Economia média comparando cotações locais: até 18%',
+    highlightMetric: 'Economia real de até R$ 230,00 comparando as 3 lojas parceiras',
     ctaLabel: 'Cadastrar minha loja / solicitar materiais →',
     targetRoute: 'cadastro',
   },
@@ -80,7 +160,7 @@ interface HowItWorksInteractiveProps {
 }
 
 export default function HowItWorksInteractive({ onNavigate }: HowItWorksInteractiveProps) {
-  const [selectedStep, setSelectedStep] = useState<1 | 2 | 3>(1);
+  const [selectedStep, setSelectedStep] = useState<1 | 2 | 3>(3);
   const currentScenario = SCENARIOS[selectedStep];
 
   const handleAction = (route: string) => {
@@ -150,6 +230,73 @@ export default function HowItWorksInteractive({ onNavigate }: HowItWorksInteract
         </div>
 
         <h3 className="mt-4 text-xl font-extrabold text-[#1E2923]">{currentScenario.scenarioTitle}</h3>
+
+        {currentScenario.professionals && (
+          <div className="mt-4 grid gap-4 md:grid-cols-3">
+            {currentScenario.professionals.map((professional) => (
+              <article key={professional.name} className="overflow-hidden rounded-2xl border border-stone-200 bg-[#FAF8F5]">
+                <div className="flex items-center gap-3 p-4">
+                  <img
+                    src={professional.avatar}
+                    alt={professional.name}
+                    className="h-16 w-16 rounded-full object-cover"
+                  />
+                  <div className="min-w-0">
+                    <h4 className="font-extrabold text-[#1E2923]">{professional.name}</h4>
+                    <p className="text-xs text-slate-600">{professional.role}</p>
+                  </div>
+                </div>
+                <div className="border-t border-stone-200 px-4 py-3">
+                  <p className="text-xs font-bold text-[#A34D28]">{professional.city}</p>
+                  <p className="mt-1 text-sm font-bold text-[#1E2923]">{professional.rating} • {professional.completedJobs} obras</p>
+                  <p className="mt-1 text-xs text-slate-600">{professional.responseTime}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-700">{professional.quotePreview}</p>
+                  <button
+                    type="button"
+                    onClick={() => handleAction('sou-profissional')}
+                    className="mt-4 w-full rounded-full border border-[#A34D28] px-4 py-2 text-sm font-bold text-[#A34D28] transition hover:bg-[#A34D28] hover:text-white"
+                  >
+                    Ver profissional →
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+
+        {currentScenario.stores && (
+          <div className="mt-4 grid gap-4 md:grid-cols-3">
+            {currentScenario.stores.map((store) => (
+              <article key={store.name} className="overflow-hidden rounded-2xl border border-stone-200 bg-[#FAF8F5]">
+                <div className="relative h-40">
+                  <img src={store.image} alt={store.name} className="h-full w-full object-cover" />
+                  {store.badge && (
+                    <span className="absolute right-3 top-3 rounded-full bg-[#A34D28] px-3 py-1 text-xs font-extrabold text-white shadow">
+                      {store.badge}
+                    </span>
+                  )}
+                </div>
+                <div className="p-4">
+                  <h4 className="font-extrabold text-[#1E2923]">{store.name}</h4>
+                  <p className="mt-1 text-xs font-bold text-[#A34D28]">{store.city} • {store.rating}</p>
+                  <p className="mt-3 text-sm font-extrabold text-[#166534]">{store.totalPrice}</p>
+                  <p className="mt-2 text-xs font-semibold text-slate-700">{store.deliveryTime}</p>
+                  <p className="mt-3 rounded-xl bg-white p-3 text-xs leading-relaxed text-slate-600">
+                    <span className="font-bold text-[#1E2923]">Mesmo kit:</span> {store.sameProductList}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => handleAction(store.badge === 'Melhor Preço ✓' ? 'contratar' : 'cadastro')}
+                    className="mt-4 w-full rounded-full bg-[#A34D28] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#873D1E]"
+                  >
+                    {store.badge === 'Melhor Preço ✓' ? 'Contratar loja →' : 'Solicitar cotação →'}
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+
         <ul className="mt-4 space-y-2">
           {currentScenario.realDetails.map((detail) => (
             <li key={detail} className="rounded-xl border border-black/5 bg-[#FAF8F5] px-4 py-3 text-sm leading-relaxed text-[#1E2923]">
