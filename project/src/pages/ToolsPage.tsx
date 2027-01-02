@@ -128,7 +128,7 @@ function buildQuotePrintableHtml(params: {
     * { box-sizing: border-box; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      color: #1B302C;
+      color: #2E4026;
       background: #ffffff;
       margin: 0;
       padding: 0;
@@ -162,14 +162,14 @@ function buildQuotePrintableHtml(params: {
       width: 56px;
       height: 56px;
       border-radius: 10px;
-      background: #FFFDF9;
+      background: #FFFFFF;
       border: 1px dashed #cbd5e1;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 10px;
       font-weight: 700;
-      color: #64748b;
+      color: #4A5048;
     }
     .eyebrow {
       margin: 0;
@@ -177,16 +177,16 @@ function buildQuotePrintableHtml(params: {
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: #00D09C;
+      color: #B46528;
     }
-    .company-title { margin: 2px 0 0; font-size: 18px; font-weight: 800; color: #1B302C; }
-    .brand-name { font-size: 18px; font-weight: 800; color: #1B302C; }
-    .brand-accent { color: #00D09C; }
-    .brand-sub { margin: 2px 0 0; font-size: 11px; color: #64748b; }
+    .company-title { margin: 2px 0 0; font-size: 18px; font-weight: 800; color: #2E4026; }
+    .brand-name { font-size: 18px; font-weight: 800; color: #2E4026; }
+    .brand-accent { color: #B46528; }
+    .brand-sub { margin: 2px 0 0; font-size: 11px; color: #4A5048; }
     .meta-right { text-align: right; }
     .pro-pill {
       display: inline-block;
-      background: #1B302C;
+      background: #2E4026;
       color: #ffffff;
       font-size: 10px;
       font-weight: 700;
@@ -195,7 +195,7 @@ function buildQuotePrintableHtml(params: {
       border-radius: 999px;
     }
     .date-text { margin: 5px 0 0; font-size: 11px; color: #475569; }
-    .doc-title { margin: 0 0 14px; font-size: 20px; font-weight: 800; color: #1B302C; }
+    .doc-title { margin: 0 0 14px; font-size: 20px; font-weight: 800; color: #2E4026; }
     .parties-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -203,7 +203,7 @@ function buildQuotePrintableHtml(params: {
       margin-bottom: 20px;
     }
     .party-card {
-      background: #FFFDF9;
+      background: #FFFFFF;
       border: 1px solid #e7e5e4;
       border-radius: 10px;
       padding: 10px 14px;
@@ -214,13 +214,13 @@ function buildQuotePrintableHtml(params: {
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: #64748b;
+      color: #4A5048;
     }
-    .party-value { display: block; margin-top: 3px; font-size: 13.5px; font-weight: 700; color: #1B302C; }
+    .party-value { display: block; margin-top: 3px; font-size: 13.5px; font-weight: 700; color: #2E4026; }
     table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 12px; }
     th {
       text-align: left;
-      background: #F5F2EB;
+      background: #F7F5F0;
       color: #334155;
       font-size: 10px;
       font-weight: 700;
@@ -236,13 +236,13 @@ function buildQuotePrintableHtml(params: {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #F5F2EB;
+      background: #F7F5F0;
       border: 1px solid #e7e5e4;
       border-radius: 12px;
       padding: 14px 18px;
     }
     .total-label { font-size: 13px; font-weight: 700; color: #334155; }
-    .total-value { font-size: 20px; font-weight: 800; color: #1B302C; }
+    .total-value { font-size: 20px; font-weight: 800; color: #2E4026; }
     .watermark-bg {
       position: fixed;
       top: 50%;
@@ -262,7 +262,7 @@ function buildQuotePrintableHtml(params: {
       text-align: center;
       font-size: 11.5px;
       font-weight: 700;
-      color: #64748b;
+      color: #4A5048;
     }
   </style>
 </head>
@@ -580,7 +580,7 @@ export default function ToolsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFDF9] text-slate-900">
+    <div className="min-h-screen bg-[#FFFFFF] text-slate-900">
       <PageHero
         section="tools"
         badge="Ferramentas & Gestão"
@@ -601,8 +601,8 @@ export default function ToolsPage() {
                 onClick={() => setActiveTab(card.id)}
                 className={`group overflow-hidden rounded-2xl border text-left transition-all duration-200 ${
                   selected
-                    ? 'border-[#00D09C] bg-[#FFFDF9] shadow-lg ring-2 ring-[#00D09C]/20'
-                    : 'border-stone-200/90 bg-[#FFFDF9] shadow-sm hover:-translate-y-1 hover:border-[#00D09C]/60 hover:shadow-md'
+                    ? 'border-[#B46528] bg-[#FFFFFF] shadow-lg ring-2 ring-[#B46528]/20'
+                    : 'border-stone-200/90 bg-[#FFFFFF] shadow-sm hover:-translate-y-1 hover:border-[#B46528]/60 hover:shadow-md'
                 }`}
               >
                 <div className="relative h-44 w-full overflow-hidden bg-slate-900">
@@ -623,8 +623,8 @@ export default function ToolsPage() {
                     <span
                       className={`flex h-9 w-9 items-center justify-center rounded-xl transition ${
                         selected
-                          ? 'bg-[#00D09C] text-[#0B1917]'
-                          : 'bg-orange-100/80 text-[#00D09C] group-hover:bg-[#00D09C] group-hover:text-[#0B1917]'
+                          ? 'bg-[#B46528] text-white'
+                          : 'bg-orange-100/80 text-[#B46528] group-hover:bg-[#96511D] group-hover:text-white'
                       }`}
                     >
                       <Icon size={18} />
@@ -641,12 +641,12 @@ export default function ToolsPage() {
         </div>
 
         {/* Zone interactive principale */}
-        <div className="mt-10 rounded-2xl border border-stone-200/90 bg-[#FFFDF9] p-6 shadow-sm sm:p-8">
+        <div className="mt-10 rounded-2xl border border-stone-200/90 bg-[#FFFFFF] p-6 shadow-sm sm:p-8">
           {activeTab === 'calc' && (
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200/80 pb-4">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#00D09C]">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#B46528]">
                     Calculadora de Materiais
                   </span>
                   <h3 className="mt-1 text-xl font-extrabold text-slate-900">
@@ -665,7 +665,7 @@ export default function ToolsPage() {
                     min={1}
                     value={areaM2}
                     onChange={(e) => setAreaM2(Math.max(1, Number(e.target.value)))}
-                    className="mt-2 w-full rounded-xl border border-stone-300 bg-[#FFFDF9] px-4 py-2.5 text-sm font-semibold text-slate-900 focus:border-[#00D09C] focus:outline-none"
+                    className="mt-2 w-full rounded-xl border border-stone-300 bg-[#FFFFFF] px-4 py-2.5 text-sm font-semibold text-slate-900 focus:border-[#B46528] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -678,31 +678,31 @@ export default function ToolsPage() {
                     max={30}
                     value={wastePercent}
                     onChange={(e) => setWastePercent(Math.max(0, Number(e.target.value)))}
-                    className="mt-2 w-full rounded-xl border border-stone-300 bg-[#FFFDF9] px-4 py-2.5 text-sm font-semibold text-slate-900 focus:border-[#00D09C] focus:outline-none"
+                    className="mt-2 w-full rounded-xl border border-stone-300 bg-[#FFFFFF] px-4 py-2.5 text-sm font-semibold text-slate-900 focus:border-[#B46528] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-                <div className="rounded-xl border border-stone-200/80 bg-[#FFFDF9] p-4">
+                <div className="rounded-xl border border-stone-200/80 bg-[#FFFFFF] p-4">
                   <p className="text-xs font-medium text-slate-500">Blocos / Tijolos</p>
                   <p className="mt-1 text-2xl font-extrabold text-slate-900">
                     {bricksEstimate} <span className="text-xs font-semibold">un</span>
                   </p>
                 </div>
-                <div className="rounded-xl border border-stone-200/80 bg-[#FFFDF9] p-4">
+                <div className="rounded-xl border border-stone-200/80 bg-[#FFFFFF] p-4">
                   <p className="text-xs font-medium text-slate-500">Cimento (50kg)</p>
                   <p className="mt-1 text-2xl font-extrabold text-slate-900">
                     {cementBagsEstimate} <span className="text-xs font-semibold">sacos</span>
                   </p>
                 </div>
-                <div className="rounded-xl border border-stone-200/80 bg-[#FFFDF9] p-4">
+                <div className="rounded-xl border border-stone-200/80 bg-[#FFFFFF] p-4">
                   <p className="text-xs font-medium text-slate-500">Areia Média</p>
                   <p className="mt-1 text-2xl font-extrabold text-slate-900">
                     {sandM3Estimate} <span className="text-xs font-semibold">m³</span>
                   </p>
                 </div>
-                <div className="rounded-xl border border-stone-200/80 bg-[#FFFDF9] p-4">
+                <div className="rounded-xl border border-stone-200/80 bg-[#FFFFFF] p-4">
                   <p className="text-xs font-medium text-slate-500">Argamassa (20kg)</p>
                   <p className="mt-1 text-2xl font-extrabold text-slate-900">
                     {mortarBagsEstimate} <span className="text-xs font-semibold">sacos</span>
@@ -716,7 +716,7 @@ export default function ToolsPage() {
             <div>
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200/80 pb-4">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#00D09C]">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#B46528]">
                     Guia de Orçamento
                   </span>
                   <h3 className="mt-1 text-xl font-extrabold text-slate-900">
@@ -726,7 +726,7 @@ export default function ToolsPage() {
 
                 <div className="flex flex-wrap items-center gap-2.5">
                   {!isProUser && (
-                    <span className="rounded-full bg-[#F5F2EB] px-3 py-1 text-xs font-semibold text-slate-700">
+                    <span className="rounded-full bg-[#F7F5F0] px-3 py-1 text-xs font-semibold text-slate-700">
                       Etapas: {items.length}/{FREE_QUOTE_STAGES_LIMIT} (Grátis)
                     </span>
                   )}
@@ -735,7 +735,7 @@ export default function ToolsPage() {
                   <button
                     type="button"
                     onClick={addStage}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#00D09C] px-4 py-2 text-xs font-semibold text-[#0B1917] shadow-xs transition hover:bg-[#059669] sm:text-sm"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#B46528] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#96511D] sm:text-sm"
                   >
                     <Plus size={16} />
                     <span>Adicionar etapa</span>
@@ -744,7 +744,7 @@ export default function ToolsPage() {
                   <button
                     type="button"
                     onClick={handlePrintQuotePdf}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-[#FFFDF9] px-4 py-2 text-xs font-semibold text-slate-800 transition hover:bg-[#F5F2EB] sm:text-sm"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-slate-800 transition hover:bg-[#F7F5F0] sm:text-sm"
                   >
                     <Printer size={15} />
                     <span>Imprimir / PDF</span>
@@ -761,7 +761,7 @@ export default function ToolsPage() {
                     type="text"
                     value={clientName}
                     onChange={(e) => setClientName(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-stone-300 bg-[#FFFDF9] px-3.5 py-2 text-sm text-slate-900 focus:border-[#00D09C] focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-stone-300 bg-[#FFFFFF] px-3.5 py-2 text-sm text-slate-900 focus:border-[#B46528] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -772,21 +772,21 @@ export default function ToolsPage() {
                     type="text"
                     value={professionalName}
                     onChange={(e) => setProfessionalName(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-stone-300 bg-[#FFFDF9] px-3.5 py-2 text-sm text-slate-900 focus:border-[#00D09C] focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-stone-300 bg-[#FFFFFF] px-3.5 py-2 text-sm text-slate-900 focus:border-[#B46528] focus:outline-none"
                   />
                 </div>
               </div>
 
               {/* Campos exclusivos do Plano PRO (completamente ocultos para usuários gratuitos) */}
               {isProUser && (
-                <div className="mt-5 grid grid-cols-1 gap-4 rounded-2xl border border-orange-200/80 bg-[#FFFDF9] p-4 lg:grid-cols-2">
+                <div className="mt-5 grid grid-cols-1 gap-4 rounded-2xl border border-orange-200/80 bg-[#FFFFFF] p-4 lg:grid-cols-2">
                   {/* Upload / Inserção de Logotipo da Empresa */}
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
                       Logotipo da Empresa (Cabeçalho PDF PRO)
                     </label>
                     <div className="mt-2 flex flex-wrap items-center gap-3">
-                      <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-stone-300 bg-[#FFFDF9] px-3.5 py-2 text-xs font-semibold text-slate-800 transition hover:border-[#00D09C] hover:text-[#00D09C]">
+                      <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-stone-300 bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold text-slate-800 transition hover:border-[#B46528] hover:text-[#B46528]">
                         <ImagePlus size={15} />
                         <span>Enviar logo (PNG/JPG)</span>
                         <input
@@ -801,7 +801,7 @@ export default function ToolsPage() {
                         value={companyLogo.startsWith('data:') ? '' : companyLogo}
                         onChange={(e) => setCompanyLogo(e.target.value)}
                         placeholder="Ou cole a URL da sua logo..."
-                        className="min-w-0 flex-1 rounded-xl border border-stone-300 bg-[#FFFDF9] px-3 py-2 text-xs text-slate-900 focus:border-[#00D09C] focus:outline-none"
+                        className="min-w-0 flex-1 rounded-xl border border-stone-300 bg-[#FFFFFF] px-3 py-2 text-xs text-slate-900 focus:border-[#B46528] focus:outline-none"
                       />
                       {companyLogo.trim() && !isSafeImageUrl(companyLogo) && (
                         <p role="alert" className="w-full text-[11px] font-medium text-red-600">
@@ -839,7 +839,7 @@ export default function ToolsPage() {
                         value={templateName}
                         onChange={(e) => setTemplateName(e.target.value)}
                         placeholder="Nome do modelo (ex.: Reforma Banheiro)"
-                        className="min-w-0 flex-1 rounded-xl border border-stone-300 bg-[#FFFDF9] px-3 py-2 text-xs text-slate-900 focus:border-[#00D09C] focus:outline-none"
+                        className="min-w-0 flex-1 rounded-xl border border-stone-300 bg-[#FFFFFF] px-3 py-2 text-xs text-slate-900 focus:border-[#B46528] focus:outline-none"
                       />
                       <button
                         type="submit"
@@ -864,12 +864,12 @@ export default function ToolsPage() {
                         {savedTemplates.map((tpl) => (
                           <div
                             key={tpl.id}
-                            className="inline-flex items-center gap-1 rounded-full border border-stone-300 bg-[#FFFDF9] px-2.5 py-1 text-[11px] font-semibold text-slate-700"
+                            className="inline-flex items-center gap-1 rounded-full border border-stone-300 bg-[#FFFFFF] px-2.5 py-1 text-[11px] font-semibold text-slate-700"
                           >
                             <button
                               type="button"
                               onClick={() => handleApplyTemplate(tpl)}
-                              className="inline-flex items-center gap-1 hover:text-[#00D09C]"
+                              className="inline-flex items-center gap-1 hover:text-[#B46528]"
                             >
                               <FolderOpen size={12} />
                               <span>{tpl.name}</span>
@@ -896,7 +896,7 @@ export default function ToolsPage() {
                   return (
                     <div
                       key={item.id}
-                      className="grid grid-cols-1 items-end gap-3 rounded-xl border border-stone-200/90 bg-[#FFFDF9] p-4 lg:grid-cols-12"
+                      className="grid grid-cols-1 items-end gap-3 rounded-xl border border-stone-200/90 bg-[#FFFFFF] p-4 lg:grid-cols-12"
                     >
                       <div className="lg:col-span-3">
                         <label className="block text-[11px] font-semibold text-slate-500">
@@ -906,7 +906,7 @@ export default function ToolsPage() {
                           type="text"
                           value={item.stage}
                           onChange={(e) => updateItem(item.id, 'stage', e.target.value)}
-                          className="mt-1 w-full rounded-lg border border-stone-300 bg-[#FFFDF9] px-3 py-1.5 text-sm font-semibold text-slate-900"
+                          className="mt-1 w-full rounded-lg border border-stone-300 bg-[#FFFFFF] px-3 py-1.5 text-sm font-semibold text-slate-900"
                         />
                       </div>
 
@@ -918,7 +918,7 @@ export default function ToolsPage() {
                           type="text"
                           value={item.description}
                           onChange={(e) => updateItem(item.id, 'description', e.target.value)}
-                          className="mt-1 w-full rounded-lg border border-stone-300 bg-[#FFFDF9] px-3 py-1.5 text-sm text-slate-800"
+                          className="mt-1 w-full rounded-lg border border-stone-300 bg-[#FFFFFF] px-3 py-1.5 text-sm text-slate-800"
                         />
                       </div>
 
@@ -934,7 +934,7 @@ export default function ToolsPage() {
                             onChange={(e) =>
                               updateItem(item.id, 'quantity', Number(e.target.value))
                             }
-                            className="mt-1 w-full rounded-lg border border-stone-300 bg-[#FFFDF9] px-2.5 py-1.5 text-sm text-slate-900"
+                            className="mt-1 w-full rounded-lg border border-stone-300 bg-[#FFFFFF] px-2.5 py-1.5 text-sm text-slate-900"
                           />
                         </div>
                         <div>
@@ -945,7 +945,7 @@ export default function ToolsPage() {
                             type="text"
                             value={item.unit}
                             onChange={(e) => updateItem(item.id, 'unit', e.target.value)}
-                            className="mt-1 w-full rounded-lg border border-stone-300 bg-[#FFFDF9] px-2.5 py-1.5 text-sm text-slate-900"
+                            className="mt-1 w-full rounded-lg border border-stone-300 bg-[#FFFFFF] px-2.5 py-1.5 text-sm text-slate-900"
                           />
                         </div>
                         <div>
@@ -959,7 +959,7 @@ export default function ToolsPage() {
                             onChange={(e) =>
                               updateItem(item.id, 'unitPrice', Number(e.target.value))
                             }
-                            className="mt-1 w-full rounded-lg border border-stone-300 bg-[#FFFDF9] px-2.5 py-1.5 text-sm text-slate-900"
+                            className="mt-1 w-full rounded-lg border border-stone-300 bg-[#FFFFFF] px-2.5 py-1.5 text-sm text-slate-900"
                           />
                         </div>
                       </div>
@@ -982,7 +982,7 @@ export default function ToolsPage() {
                 })}
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-stone-200 bg-[#F5F2EB] px-5 py-4">
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-stone-200 bg-[#F7F5F0] px-5 py-4">
                 <span className="text-sm font-semibold text-slate-700">
                   Total estimado do orçamento
                 </span>
@@ -1003,7 +1003,7 @@ export default function ToolsPage() {
           {/* Encart OneClickObra PRO integrado ao Mercado Pago */}
           <div className="mt-8 flex flex-col justify-between gap-4 rounded-2xl border border-orange-300/70 bg-gradient-to-r from-slate-900 via-slate-900 to-zinc-900 p-6 text-white shadow-md sm:flex-row sm:items-center">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-[#00D09C]/20 px-3 py-0.5 text-xs font-bold text-[#00D09C]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-[#B46528]/20 px-3 py-0.5 text-xs font-bold text-[#B46528]">
                 <Crown size={14} />
                 <span>PLANO ORÇAMENTO PRO</span>
               </div>
@@ -1034,7 +1034,7 @@ export default function ToolsPage() {
                 type="button"
                 disabled={authLoading}
                 onClick={handleProClick}
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#00D09C] px-5 py-3 text-sm font-semibold text-[#0B1917] shadow-sm transition hover:bg-[#059669] disabled:opacity-60"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#B46528] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#96511D] disabled:opacity-60"
               >
                 <Sparkles size={16} />
                 <span>Ativar Plano Orçamento PRO</span>
@@ -1044,9 +1044,9 @@ export default function ToolsPage() {
           </div>
 
           {/* Atalho para o Gerador de Contratos Blindados */}
-          <div className="mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-stone-200 bg-[#FFFDF9] p-6 sm:flex-row sm:items-center">
+          <div className="mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-stone-200 bg-[#FFFFFF] p-6 sm:flex-row sm:items-center">
             <div className="flex items-start gap-3.5">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-[#00D09C]">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-[#B46528]">
                 <FileText size={21} />
               </span>
               <div>
@@ -1098,18 +1098,18 @@ export default function ToolsPage() {
           onClick={() => setProLimitModalOpen(false)}
         >
           <div
-            className="w-full max-w-md rounded-2xl border border-stone-200 bg-[#FFFDF9] p-6 text-slate-900 shadow-2xl"
+            className="w-full max-w-md rounded-2xl border border-stone-200 bg-[#FFFFFF] p-6 text-slate-900 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-100 px-3 py-1 text-xs font-bold text-[#00D09C]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-100 px-3 py-1 text-xs font-bold text-[#B46528]">
                 <Crown size={14} /> OneClickObra PRO
               </span>
               <button
                 type="button"
                 onClick={() => setProLimitModalOpen(false)}
                 aria-label="Fechar aviso"
-                className="rounded-lg p-1 text-slate-400 hover:bg-[#F5F2EB] hover:text-slate-700"
+                className="rounded-lg p-1 text-slate-400 hover:bg-[#F7F5F0] hover:text-slate-700"
               >
                 <X size={18} />
               </button>
@@ -1130,7 +1130,7 @@ export default function ToolsPage() {
               <button
                 type="button"
                 onClick={() => setProLimitModalOpen(false)}
-                className="rounded-full border border-stone-300 px-4 py-2 text-xs font-semibold text-slate-700 transition hover:bg-[#F5F2EB]"
+                className="rounded-full border border-stone-300 px-4 py-2 text-xs font-semibold text-slate-700 transition hover:bg-[#F7F5F0]"
               >
                 Agora não
               </button>
@@ -1140,7 +1140,7 @@ export default function ToolsPage() {
                   setProLimitModalOpen(false);
                   handleProClick();
                 }}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#00D09C] px-5 py-2 text-sm font-semibold text-[#0B1917] transition hover:bg-[#059669]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#B46528] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#96511D]"
               >
                 <Sparkles size={15} />
                 <span>Ativar OneClickObra PRO</span>

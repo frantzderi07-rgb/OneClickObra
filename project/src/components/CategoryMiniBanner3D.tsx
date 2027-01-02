@@ -197,7 +197,7 @@ export default function CategoryMiniBanner3D({
         }
         .oco-full-badge {
           display: inline-block;
-          background-color: #9E472A;
+          background-color: #B46528;
           color: #fff;
           font-size: 0.8rem;
           font-weight: 700;

@@ -204,7 +204,7 @@ function buildPrintableReportHtml(params: {
     }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      color: #1B302C;
+      color: #2E4026;
       background: #ffffff;
       margin: 0;
       padding: 0;
@@ -236,15 +236,15 @@ function buildPrintableReportHtml(params: {
       font-size: 18px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      color: #1B302C;
+      color: #2E4026;
     }
     .brand-accent {
-      color: #00D09C;
+      color: #B46528;
     }
     .brand-sub {
       margin: 2px 0 0;
       font-size: 11px;
-      color: #64748b;
+      color: #4A5048;
     }
     .pro-brand-area {
       display: flex;
@@ -256,14 +256,14 @@ function buildPrintableReportHtml(params: {
       height: 58px;
       border: 1.5px dashed #cbd5e1;
       border-radius: 10px;
-      background: #FFFDF9;
+      background: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
       font-size: 9px;
       font-weight: 700;
-      color: #64748b;
+      color: #4A5048;
       line-height: 1.25;
     }
     .pro-company-label {
@@ -271,14 +271,14 @@ function buildPrintableReportHtml(params: {
       font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: #64748b;
+      color: #4A5048;
       font-weight: 700;
     }
     .pro-company-name {
       margin: 2px 0 0;
       font-size: 17px;
       font-weight: 800;
-      color: #1B302C;
+      color: #2E4026;
     }
     .pro-doc-meta,
     .free-doc-meta {
@@ -286,7 +286,7 @@ function buildPrintableReportHtml(params: {
     }
     .doc-tag-pro {
       display: inline-block;
-      background: #1B302C;
+      background: #2E4026;
       color: #ffffff;
       font-size: 10px;
       font-weight: 700;
@@ -303,7 +303,7 @@ function buildPrintableReportHtml(params: {
       margin: 0 0 14px;
       font-size: 20px;
       font-weight: 800;
-      color: #1B302C;
+      color: #2E4026;
     }
     .info-grid {
       display: grid;
@@ -312,7 +312,7 @@ function buildPrintableReportHtml(params: {
       margin-bottom: 22px;
     }
     .info-card {
-      background: #FFFDF9;
+      background: #FFFFFF;
       border: 1px solid #e7e5e4;
       border-radius: 10px;
       padding: 10px 12px;
@@ -323,14 +323,14 @@ function buildPrintableReportHtml(params: {
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: #64748b;
+      color: #4A5048;
     }
     .info-value {
       display: block;
       margin-top: 3px;
       font-size: 13px;
       font-weight: 700;
-      color: #1B302C;
+      color: #2E4026;
     }
     .section-heading {
       margin: 0 0 10px;
@@ -338,7 +338,7 @@ function buildPrintableReportHtml(params: {
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: #00D09C;
+      color: #B46528;
     }
     table {
       width: 100%;
@@ -348,7 +348,7 @@ function buildPrintableReportHtml(params: {
     }
     th {
       text-align: left;
-      background: #F5F2EB;
+      background: #F7F5F0;
       color: #334155;
       font-size: 10px;
       font-weight: 700;
@@ -386,15 +386,15 @@ function buildPrintableReportHtml(params: {
       color: #ffffff;
     }
     .checkbox.checked {
-      background: #00D09C;
-      border-color: #00D09C;
+      background: #B46528;
+      border-color: #B46528;
     }
     .text-done {
       color: #475569;
     }
     .stage-pill {
       display: inline-block;
-      background: #F5F2EB;
+      background: #F7F5F0;
       color: #334155;
       font-size: 10px;
       font-weight: 600;
@@ -417,12 +417,12 @@ function buildPrintableReportHtml(params: {
       color: #92400e;
     }
     .diary-box {
-      background: #FFFDF9;
+      background: #FFFFFF;
       border: 1px solid #e7e5e4;
       border-radius: 10px;
       padding: 14px;
       font-size: 12.5px;
-      color: #1B302C;
+      color: #2E4026;
       white-space: pre-wrap;
       min-height: 90px;
     }
@@ -445,7 +445,7 @@ function buildPrintableReportHtml(params: {
       text-align: center;
       font-size: 11px;
       font-weight: 600;
-      color: #64748b;
+      color: #4A5048;
     }
   </style>
 </head>
@@ -604,7 +604,7 @@ export default function ChecklistEtapasSection({
       <div className="lg:col-span-7">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-[#00D09C]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#B46528]">
               Checklist de Etapas
             </span>
             <h3 className="mt-1 text-xl font-extrabold text-slate-900">
@@ -613,11 +613,11 @@ export default function ChecklistEtapasSection({
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="rounded-full border border-stone-200 bg-[#FFFDF9] px-3 py-1 text-xs font-semibold text-slate-700">
+            <span className="rounded-full border border-stone-200 bg-[#FFFFFF] px-3 py-1 text-xs font-semibold text-slate-700">
               {completedCount}/{tasks.length} concluídos
             </span>
             {!isProUser && (
-              <span className="rounded-full bg-[#F5F2EB] px-2.5 py-1 text-[11px] font-semibold text-slate-600">
+              <span className="rounded-full bg-[#F7F5F0] px-2.5 py-1 text-[11px] font-semibold text-slate-600">
                 Extras grátis: {customTasksCount}/{FREE_CUSTOM_ITEMS_LIMIT}
               </span>
             )}
@@ -628,14 +628,14 @@ export default function ChecklistEtapasSection({
           {tasks.map((task) => (
             <div
               key={task.id}
-              className="flex items-center justify-between gap-3 rounded-xl border border-stone-200 bg-[#FFFDF9] px-4 py-3 transition hover:border-[#00D09C]/50"
+              className="flex items-center justify-between gap-3 rounded-xl border border-stone-200 bg-[#FFFFFF] px-4 py-3 transition hover:border-[#B46528]/50"
             >
               <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-3">
                 <input
                   type="checkbox"
                   checked={task.done}
                   onChange={() => toggleTask(task.id)}
-                  className="h-4 w-4 shrink-0 accent-[#00D09C]"
+                  className="h-4 w-4 shrink-0 accent-[#B46528]"
                 />
                 <span
                   className={`text-sm font-medium ${
@@ -647,7 +647,7 @@ export default function ChecklistEtapasSection({
               </label>
 
               <div className="flex shrink-0 items-center gap-2">
-                <span className="rounded-full bg-[#F5F2EB] px-2.5 py-0.5 text-[11px] font-semibold text-slate-700">
+                <span className="rounded-full bg-[#F7F5F0] px-2.5 py-0.5 text-[11px] font-semibold text-slate-700">
                   {task.phase}
                 </span>
 
@@ -670,14 +670,14 @@ export default function ChecklistEtapasSection({
         {/* Barra para adicionar novo item */}
         <form
           onSubmit={handleAddTask}
-          className="mt-4 flex flex-col gap-2.5 rounded-xl border border-stone-200/90 bg-[#FFFDF9] p-3 sm:flex-row sm:items-center"
+          className="mt-4 flex flex-col gap-2.5 rounded-xl border border-stone-200/90 bg-[#FFFFFF] p-3 sm:flex-row sm:items-center"
         >
           <input
             type="text"
             value={newTaskLabel}
             onChange={(e) => setNewTaskLabel(e.target.value)}
             placeholder="Adicionar novo item de verificação..."
-            className="min-w-0 flex-1 rounded-xl border border-stone-300 bg-[#FFFDF9] px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#00D09C] focus:outline-none"
+            className="min-w-0 flex-1 rounded-xl border border-stone-300 bg-[#FFFFFF] px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#B46528] focus:outline-none"
           />
 
           <div className="flex items-center gap-2">
@@ -685,7 +685,7 @@ export default function ChecklistEtapasSection({
               value={newTaskStage}
               onChange={(e) => setNewTaskStage(e.target.value as ChecklistStage)}
               aria-label="Etapa da obra"
-              className="rounded-xl border border-stone-300 bg-[#FFFDF9] px-3 py-2 text-sm font-medium text-slate-800 focus:border-[#00D09C] focus:outline-none"
+              className="rounded-xl border border-stone-300 bg-[#FFFFFF] px-3 py-2 text-sm font-medium text-slate-800 focus:border-[#B46528] focus:outline-none"
             >
               {STAGE_OPTIONS.map((stage) => (
                 <option key={stage} value={stage}>
@@ -696,7 +696,7 @@ export default function ChecklistEtapasSection({
 
             <button
               type="submit"
-              className="shrink-0 rounded-xl bg-[#00D09C] px-4 py-2 text-sm font-semibold text-[#0B1917] transition hover:bg-[#059669]"
+              className="shrink-0 rounded-xl bg-[#B46528] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#96511D]"
             >
               + Adicionar
             </button>
@@ -710,7 +710,7 @@ export default function ChecklistEtapasSection({
             className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-orange-200 bg-orange-50/90 px-4 py-2.5 text-xs text-slate-700"
           >
             <div className="flex items-center gap-2">
-              <Crown size={15} className="shrink-0 text-[#00D09C]" />
+              <Crown size={15} className="shrink-0 text-[#B46528]" />
               <span>
                 O plano gratuito permite adicionar até{' '}
                 <strong>{FREE_CUSTOM_ITEMS_LIMIT} novos itens</strong>. Faça upgrade para o{' '}
@@ -722,7 +722,7 @@ export default function ChecklistEtapasSection({
               <button
                 type="button"
                 onClick={onUpgradeClick}
-                className="shrink-0 rounded-full bg-[#00D09C] px-3 py-1 text-[11px] font-bold text-[#0B1917] transition hover:bg-[#059669]"
+                className="shrink-0 rounded-full bg-[#B46528] px-3 py-1 text-[11px] font-bold text-white transition hover:bg-[#96511D]"
               >
                 Conhecer PRO
               </button>
@@ -733,9 +733,9 @@ export default function ChecklistEtapasSection({
 
       {/* Coluna Direita: Diário de Obra Editável + Exportação PDF */}
       <div className="lg:col-span-5">
-        <div className="rounded-2xl border border-stone-200 bg-[#FFFDF9] p-5">
+        <div className="rounded-2xl border border-stone-200 bg-[#FFFFFF] p-5">
           <div className="flex items-center gap-2 text-slate-900">
-            <NotebookPen size={18} className="text-[#00D09C]" />
+            <NotebookPen size={18} className="text-[#B46528]" />
             <h4 className="text-base font-bold">Diário de Obra</h4>
           </div>
           <p className="mt-1 text-xs text-slate-500">
@@ -756,7 +756,7 @@ export default function ChecklistEtapasSection({
                 type="date"
                 value={diaryDate}
                 onChange={(e) => setDiaryDate(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-stone-300 bg-[#FFFDF9] px-3 py-2 text-sm font-medium text-slate-800 focus:border-[#00D09C] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-stone-300 bg-[#FFFFFF] px-3 py-2 text-sm font-medium text-slate-800 focus:border-[#B46528] focus:outline-none"
               />
             </div>
 
@@ -775,8 +775,8 @@ export default function ChecklistEtapasSection({
                       onClick={() => setWeather(option.value)}
                       className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-2.5 py-2 text-xs font-semibold transition ${
                         active
-                          ? 'border-[#00D09C] bg-[#00D09C] text-[#0B1917] shadow-sm'
-                          : 'border-stone-200 bg-[#FFFDF9] text-slate-700 hover:border-[#00D09C]/50 hover:bg-[#F5F2EB]'
+                          ? 'border-[#B46528] bg-[#B46528] text-white shadow-sm'
+                          : 'border-stone-200 bg-[#FFFFFF] text-slate-700 hover:border-[#B46528]/50 hover:bg-[#F7F5F0]'
                       }`}
                     >
                       <Icon size={14} />
@@ -801,7 +801,7 @@ export default function ChecklistEtapasSection({
                   value={proCompanyName}
                   onChange={(e) => setProCompanyName(e.target.value)}
                   placeholder="Ex.: Construtora Horizonte Ltda."
-                  className="mt-1 w-full rounded-xl border border-stone-300 bg-[#FFFDF9] px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#00D09C] focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-stone-300 bg-[#FFFFFF] px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#B46528] focus:outline-none"
                 />
               </div>
             )}
@@ -819,7 +819,7 @@ export default function ChecklistEtapasSection({
                 value={diaryNote}
                 onChange={(e) => setDiaryNote(e.target.value)}
                 placeholder="Descreva atividades executadas, equipe presente, entregas de materiais ou imprevistos..."
-                className="mt-1 w-full rounded-xl border border-stone-300 bg-[#FFFDF9] p-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#00D09C] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-stone-300 bg-[#FFFFFF] p-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#B46528] focus:outline-none"
               />
             </div>
           </div>

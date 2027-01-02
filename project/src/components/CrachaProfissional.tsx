@@ -53,13 +53,13 @@ export default function CrachaProfissional({
       {/* Cartão Compacto estilo Crachá Vertical (54mm x 86mm proporcional) */}
       <div className="relative w-72 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl">
         {/* Topo Azul-Marinho com Recorte de Cordão e Marca OneClickObra */}
-        <div className="relative bg-gradient-to-r from-[#1B302C] via-[#1B302C] to-[#1B302C] px-4 pb-10 pt-3 text-white">
+        <div className="relative bg-gradient-to-r from-[#2E4026] via-[#2E4026] to-[#2E4026] px-4 pb-10 pt-3 text-white">
           {/* Furo do cordão do crachá */}
           <div className="mx-auto mb-2.5 h-2.5 w-12 rounded-full bg-slate-800 ring-1 ring-white/20" />
 
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5">
-              <div className="flex h-6 w-6 items-center justify-center rounded-md bg-[#00D09C] text-[#0B1917]">
+              <div className="flex h-6 w-6 items-center justify-center rounded-md bg-[#B46528] text-white">
                 <HardHat className="h-3.5 w-3.5" />
               </div>
               <span className="text-sm font-extrabold tracking-tight">
@@ -68,7 +68,7 @@ export default function CrachaProfissional({
             </div>
 
             {dados.verificado !== false && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-orange-500/20 px-2 py-0.5 text-[10px] font-bold text-orange-400">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#B46528]/20 px-2 py-0.5 text-[10px] font-bold text-orange-400">
                 <ShieldCheck className="h-3 w-3" />
                 Verificado
               </span>
@@ -86,7 +86,7 @@ export default function CrachaProfissional({
                 className="h-full w-full object-cover"
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center bg-[#1B302C] text-lg font-extrabold text-orange-500">
+              <div className="flex h-full w-full items-center justify-center bg-[#2E4026] text-lg font-extrabold text-orange-500">
                 {dados.nome.charAt(0).toUpperCase()}
               </div>
             )}
@@ -95,10 +95,10 @@ export default function CrachaProfissional({
 
         {/* Nome e Profissão */}
         <div className="px-4 pt-2 text-center">
-          <h3 className="truncate text-base font-extrabold text-[#1B302C]">
+          <h3 className="truncate text-base font-extrabold text-[#2E4026]">
             {dados.nome}
           </h3>
-          <span className="mt-1 inline-block rounded-full bg-orange-500/10 px-3 py-0.5 text-xs font-bold text-orange-600">
+          <span className="mt-1 inline-block rounded-full bg-[#B46528]/10 px-3 py-0.5 text-xs font-bold text-orange-600">
             {dados.profissao}
           </span>
         </div>
@@ -110,7 +110,7 @@ export default function CrachaProfissional({
               <Calendar className="h-3.5 w-3.5 text-orange-500" />
               Nascimento:
             </span>
-            <span className="font-bold text-[#1B302C]">
+            <span className="font-bold text-[#2E4026]">
               {dados.dataNascimento}
             </span>
           </div>
@@ -121,7 +121,7 @@ export default function CrachaProfissional({
               {dados.documentoTipo || 'CPF'}:
             </span>
             <div className="flex items-center gap-1.5">
-              <span className="font-bold text-[#1B302C]">
+              <span className="font-bold text-[#2E4026]">
                 {formatarDocumentoSeguranca(dados.documentoNumero)}
               </span>
               <button
@@ -144,7 +144,7 @@ export default function CrachaProfissional({
               <MapPin className="h-3.5 w-3.5 text-orange-500" />
               Cidade:
             </span>
-            <span className="truncate max-w-[140px] font-bold text-[#1B302C]">
+            <span className="truncate max-w-[140px] font-bold text-[#2E4026]">
               {dados.cidade}
             </span>
           </div>
@@ -156,17 +156,17 @@ export default function CrachaProfissional({
             <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
               ID Profissional
             </p>
-            <p className="font-mono text-xs font-bold text-[#1B302C]">
+            <p className="font-mono text-xs font-bold text-[#2E4026]">
               {dados.codigoRegistro || 'PO-2026-8492'}
             </p>
           </div>
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-[#1B302C]">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-[#2E4026]">
             <QrCode className="h-5 w-5" />
           </div>
         </div>
 
         {/* Barra inferior laranja */}
-        <div className="h-1.5 w-full bg-orange-500" />
+        <div className="h-1.5 w-full bg-[#B46528]" />
       </div>
 
       {/* Botão opcional de imprimir crachá */}
@@ -174,7 +174,7 @@ export default function CrachaProfissional({
         <button
           type="button"
           onClick={() => window.print()}
-          className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-[#1B302C] shadow-sm transition hover:bg-orange-50 hover:text-orange-600"
+          className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-[#2E4026] shadow-sm transition hover:bg-orange-50 hover:text-orange-600"
         >
           <Printer className="h-3.5 w-3.5" />
           Imprimir / Salvar Crachá

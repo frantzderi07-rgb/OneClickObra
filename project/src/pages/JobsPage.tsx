@@ -92,7 +92,7 @@ export default function JobsPage({ initialSpecialty = 'all', initialCity = 'all'
   };
 
   return (
-    <div className="min-h-screen animate-fade-in bg-[#F5F2EB]">
+    <div className="min-h-screen animate-fade-in bg-[#F7F5F0]">
       <PageHero
         pageLabel="Vagas"
         eyebrow="Oportunidades na construção"
@@ -145,7 +145,7 @@ export default function JobsPage({ initialSpecialty = 'all', initialCity = 'all'
               <button
                 type="button"
                 onClick={() => setCity('Andradina')}
-                className="rounded-full bg-[#00D09C] px-3 py-2 text-xs font-bold text-[#0B1917]"
+                className="rounded-full bg-[#B46528] px-3 py-2 text-xs font-bold text-white"
               >
                 ⭐ Destaque Regional: Andradina - SP, Três Lagoas - MS e Ilha Solteira - SP
               </button>
@@ -194,7 +194,7 @@ export default function JobsPage({ initialSpecialty = 'all', initialCity = 'all'
                   key={city}
                   type="button"
                   onClick={() => setCity(city.split(' - ')[0])}
-                  className="rounded-2xl border border-stone-200 bg-[#FFFDF9] p-4 text-left"
+                  className="rounded-2xl border border-stone-200 bg-[#FFFFFF] p-4 text-left"
                 >
                   <strong className="block text-sm text-navy-900">{city}</strong>
                   <span className="mt-1 block text-xs text-slate-600">{detail}</span>
@@ -302,7 +302,7 @@ export default function JobsPage({ initialSpecialty = 'all', initialCity = 'all'
                     Confirmar alerta no WhatsApp <ArrowRight size={16} />
                   </a>
                 ) : (
-                  <button type="submit" className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#9E472A] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9E472A]">
+                  <button type="submit" className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#B46528] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#96511D]">
                     Preparar meu alerta <ArrowRight size={16} />
                   </button>
                 )}

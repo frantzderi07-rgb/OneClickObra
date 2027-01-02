@@ -86,27 +86,27 @@ export function SectionExperience({
   };
 
   return (
-    <div className="bg-[#FFFDF9] text-slate-900">
+    <div className="bg-[#FFFFFF] text-slate-900">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         {/* Barre supérieure de retour rapide dans la section */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
             onClick={() => navigate({ name: 'home' } as Page)}
-            className="inline-flex items-center gap-2 rounded-full border border-stone-300/90 bg-[#FFFDF9] px-4 py-2 text-xs font-semibold text-slate-800 shadow-2xs transition hover:border-[#00D09C] hover:text-[#00D09C] sm:text-sm"
+            className="inline-flex items-center gap-2 rounded-full border border-stone-300/90 bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-slate-800 shadow-2xs transition hover:border-[#B46528] hover:text-[#B46528] sm:text-sm"
           >
             <ArrowLeft size={15} />
             <span>Voltar</span>
           </button>
 
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F2EB] px-3 py-1 text-xs font-semibold text-slate-700">
-            <Sparkles size={14} className="text-[#00D09C]" />
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F7F5F0] px-3 py-1 text-xs font-semibold text-slate-700">
+            <Sparkles size={14} className="text-[#B46528]" />
             <span>{sectionKey.toUpperCase()}</span>
           </span>
         </div>
 
         {/* Cadre vidéo / animation d'ambiance construction & architecture */}
-        <div className="mb-10 overflow-hidden rounded-2xl border border-stone-200/90 bg-[#FFFDF9] shadow-sm">
+        <div className="mb-10 overflow-hidden rounded-2xl border border-stone-200/90 bg-[#FFFFFF] shadow-sm">
           <div className="grid grid-cols-1 items-center lg:grid-cols-12">
             <div className="relative h-56 overflow-hidden bg-slate-900 sm:h-64 lg:col-span-5">
               {ambientVideoSrc ? (
@@ -150,7 +150,7 @@ export function SectionExperience({
             </div>
 
             <div className="p-6 sm:p-8 lg:col-span-7">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#00D09C]">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#B46528]">
                 {eyebrow}
               </p>
               <h2 className="mt-1.5 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
@@ -169,16 +169,16 @@ export function SectionExperience({
           {items.map((item) => (
             <article
               key={item.id}
-              className="flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-[#FFFDF9] p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#00D09C]/70 hover:shadow-md"
+              className="flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-[#FFFFFF] p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#B46528]/70 hover:shadow-md"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F2EB] px-3 py-1 text-xs font-semibold text-slate-800">
-                    <Building2 size={13} className="text-[#00D09C]" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F7F5F0] px-3 py-1 text-xs font-semibold text-slate-800">
+                    <Building2 size={13} className="text-[#B46528]" />
                     <span>{item.subtitle}</span>
                   </span>
                   {item.badge && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2.5 py-1 text-xs font-bold text-[#00D09C]">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2.5 py-1 text-xs font-bold text-[#B46528]">
                       <Star size={12} />
                       <span>{item.badge}</span>
                     </span>
@@ -187,7 +187,7 @@ export function SectionExperience({
 
                 <h3 className="mt-4 text-lg font-bold text-slate-900">{item.title}</h3>
                 <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
-                  <MapPin size={13} className="text-[#00D09C]" />
+                  <MapPin size={13} className="text-[#B46528]" />
                   <span>{item.meta}</span>
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600">
@@ -199,7 +199,7 @@ export function SectionExperience({
                 <button
                   type="button"
                   onClick={() => handleActionClick(item)}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#00D09C] px-4 py-2 text-xs font-semibold text-[#0B1917] transition hover:bg-[#059669] sm:text-sm"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#B46528] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#96511D] sm:text-sm"
                 >
                   <span>{item.actionLabel}</span>
                   <ArrowRight size={14} />
@@ -209,7 +209,7 @@ export function SectionExperience({
                   <button
                     type="button"
                     onClick={() => setSelectedItem(item)}
-                    className="inline-flex items-center rounded-full border border-stone-300 bg-[#FFFDF9] px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-[#F5F2EB]"
+                    className="inline-flex items-center rounded-full border border-stone-300 bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-[#F7F5F0]"
                   >
                     {item.secondaryActionLabel}
                   </button>
@@ -230,12 +230,12 @@ export function SectionExperience({
           onClick={() => setSelectedItem(null)}
         >
           <div
-            className="w-full max-w-lg rounded-2xl border border-stone-200 bg-[#FFFDF9] p-6 text-slate-900 shadow-2xl"
+            className="w-full max-w-lg rounded-2xl border border-stone-200 bg-[#FFFFFF] p-6 text-slate-900 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="rounded-full bg-[#F5F2EB] px-3 py-1 text-xs font-semibold text-[#00D09C]">
+                <span className="rounded-full bg-[#F7F5F0] px-3 py-1 text-xs font-semibold text-[#B46528]">
                   {selectedItem.subtitle}
                 </span>
                 <h3 className="mt-2 text-xl font-extrabold text-slate-900">
@@ -249,7 +249,7 @@ export function SectionExperience({
                 type="button"
                 onClick={() => setSelectedItem(null)}
                 aria-label="Fechar"
-                className="rounded-lg p-1.5 text-slate-500 transition hover:bg-[#F5F2EB] hover:text-slate-900"
+                className="rounded-lg p-1.5 text-slate-500 transition hover:bg-[#F7F5F0] hover:text-slate-900"
               >
                 <X size={20} />
               </button>
@@ -270,14 +270,14 @@ export function SectionExperience({
               <button
                 type="button"
                 onClick={() => setSelectedItem(null)}
-                className="rounded-full border border-stone-300 bg-[#FFFDF9] px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-[#F5F2EB] sm:text-sm"
+                className="rounded-full border border-stone-300 bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-[#F7F5F0] sm:text-sm"
               >
                 Fechar
               </button>
               <button
                 type="button"
                 onClick={() => confirmModalAction(selectedItem)}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#00D09C] px-5 py-2 text-xs font-semibold text-[#0B1917] hover:bg-[#059669] sm:text-sm"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#B46528] px-5 py-2 text-xs font-semibold text-white hover:bg-[#96511D] sm:text-sm"
               >
                 <span>{selectedItem.actionLabel}</span>
                 <ArrowRight size={15} />

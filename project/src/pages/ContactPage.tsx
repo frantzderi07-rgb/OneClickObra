@@ -134,7 +134,7 @@ export default function ContactPage({
   }, [coords.label, professionals]);
 
   return (
-    <div className="min-h-screen bg-[#F5F2EB] text-[#1E1E1E]">
+    <div className="min-h-screen bg-[#F7F5F0] text-[#161817]">
       <PageHero
         section="about"
         badge="Fale Conosco"
@@ -146,25 +146,25 @@ export default function ContactPage({
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Coluna Esquerda: Canais Oficiais + Cobertura */}
           <div className="space-y-6 lg:col-span-5">
-            <div className="rounded-3xl border border-[#D6CFC7] bg-white p-6 shadow-sm">
-              <h2 className="text-xl font-extrabold text-[#1B302C]">Canais de Atendimento</h2>
-              <p className="mt-1.5 text-sm text-[#64748B]">
+            <div className="rounded-3xl border border-[#E5E0D8] bg-white p-6 shadow-sm">
+              <h2 className="text-xl font-extrabold text-[#2E4026]">Canais de Atendimento</h2>
+              <p className="mt-1.5 text-sm text-[#4A5048]">
                 Fale diretamente com a equipe da OneClickObra para dúvidas, parcerias ou suporte.
               </p>
 
               <div className="mt-5 space-y-3">
                 <a
                   href="mailto:OneClickObra@gmail.com?subject=Contato%20OneClickObra"
-                  className="flex items-center gap-3 rounded-2xl border border-[#D6CFC7] bg-[#F5F2EB] p-4 transition hover:border-[#9E472A]"
+                  className="flex items-center gap-3 rounded-2xl border border-[#E5E0D8] bg-[#F7F5F0] p-4 transition hover:border-[#B46528]"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#9E472A] text-[#F5F2EB]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#B46528] text-[#F7F5F0]">
                     <Mail size={18} />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#4A5048]">
                       E-mail Oficial
                     </p>
-                    <p className="truncate text-sm font-semibold text-[#1B302C]">
+                    <p className="truncate text-sm font-semibold text-[#2E4026]">
                       OneClickObra@gmail.com
                     </p>
                   </div>
@@ -175,13 +175,13 @@ export default function ContactPage({
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 rounded-2xl border border-[#D6CFC7] bg-[#1B302C] p-4 text-[#F5F2EB] transition hover:bg-[#1B302C]"
+                    className="flex items-center gap-3 rounded-2xl border border-[#E5E0D8] bg-[#2E4026] p-4 text-[#F7F5F0] transition hover:bg-[#2E4026]"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#D97706] text-[#1B302C]">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#B46528] text-white">
                       <MessageCircle size={18} />
                     </span>
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-[#D97706]">
+                      <p className="text-xs font-bold uppercase tracking-wider text-[#B46528]">
                         WhatsApp
                       </p>
                       <p className="text-sm font-semibold">Conversar com a equipe</p>
@@ -189,15 +189,15 @@ export default function ContactPage({
                   </a>
                 )}
 
-                <div className="flex items-center gap-3 rounded-2xl border border-[#D6CFC7] bg-[#F5F2EB] p-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#1B302C] border border-[#D6CFC7]">
+                <div className="flex items-center gap-3 rounded-2xl border border-[#E5E0D8] bg-[#F7F5F0] p-4">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#2E4026] border border-[#E5E0D8]">
                     <MapPin size={18} />
                   </span>
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#4A5048]">
                       Região Base
                     </p>
-                    <p className="text-sm font-semibold text-[#1B302C]">
+                    <p className="text-sm font-semibold text-[#2E4026]">
                       Andradina — SP (atuação em todo o Brasil)
                     </p>
                   </div>
@@ -206,26 +206,26 @@ export default function ContactPage({
             </div>
 
             {/* Cobertura real da cidade pesquisada */}
-            <div className="rounded-3xl border border-[#D6CFC7] bg-white p-6 shadow-sm">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#9E472A]">
+            <div className="rounded-3xl border border-[#E5E0D8] bg-white p-6 shadow-sm">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#B46528]">
                 Cobertura na região selecionada
               </p>
-              <h3 className="mt-1 text-lg font-extrabold text-[#1B302C]">{coords.label}</h3>
+              <h3 className="mt-1 text-lg font-extrabold text-[#2E4026]">{coords.label}</h3>
               <div className="mt-4 grid grid-cols-2 gap-3">
-                <div className="rounded-2xl border border-[#D6CFC7] bg-[#F5F2EB] p-4">
-                  <Users size={18} className="text-[#9E472A]" />
-                  <p className="mt-2 text-2xl font-extrabold text-[#1B302C]">{coverage.prosCount}</p>
-                  <p className="text-xs text-[#64748B]">Profissionais cadastrados</p>
+                <div className="rounded-2xl border border-[#E5E0D8] bg-[#F7F5F0] p-4">
+                  <Users size={18} className="text-[#B46528]" />
+                  <p className="mt-2 text-2xl font-extrabold text-[#2E4026]">{coverage.prosCount}</p>
+                  <p className="text-xs text-[#4A5048]">Profissionais cadastrados</p>
                 </div>
-                <div className="rounded-2xl border border-[#D6CFC7] bg-[#F5F2EB] p-4">
-                  <Building2 size={18} className="text-[#1B302C]" />
-                  <p className="mt-2 text-2xl font-extrabold text-[#1B302C]">
+                <div className="rounded-2xl border border-[#E5E0D8] bg-[#F7F5F0] p-4">
+                  <Building2 size={18} className="text-[#2E4026]" />
+                  <p className="mt-2 text-2xl font-extrabold text-[#2E4026]">
                     {coverage.companiesCount}
                   </p>
-                  <p className="text-xs text-[#64748B]">Empresas na base</p>
+                  <p className="text-xs text-[#4A5048]">Empresas na base</p>
                 </div>
               </div>
-              <p className="mt-3 text-xs text-[#64748B]">
+              <p className="mt-3 text-xs text-[#4A5048]">
                 Dados exibidos diretamente dos cadastros ativos da plataforma para {coords.label}.
               </p>
             </div>
@@ -233,9 +233,9 @@ export default function ContactPage({
 
           {/* Coluna Direita: Busca + Mapa Dinâmico OpenStreetMap */}
           <div className="lg:col-span-7">
-            <div className="overflow-hidden rounded-3xl border border-[#D6CFC7] bg-white shadow-sm">
-              <div className="border-b border-[#D6CFC7] p-5 sm:p-6">
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#64748B]">
+            <div className="overflow-hidden rounded-3xl border border-[#E5E0D8] bg-white shadow-sm">
+              <div className="border-b border-[#E5E0D8] p-5 sm:p-6">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#4A5048]">
                   Pesquisar cidade no mapa
                 </label>
                 <form
@@ -255,7 +255,7 @@ export default function ContactPage({
                   <button
                     type="submit"
                     disabled={loadingMap}
-                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#9E472A] px-5 py-2.5 text-sm font-semibold text-[#F5F2EB] transition hover:bg-[#7D351E] disabled:opacity-60"
+                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#B46528] px-5 py-2.5 text-sm font-semibold text-[#F7F5F0] transition hover:bg-[#7D351E] disabled:opacity-60"
                   >
                     {loadingMap ? (
                       <Loader2 size={16} className="animate-spin" />
@@ -266,13 +266,13 @@ export default function ContactPage({
                   </button>
                 </form>
                 {mapNotice && (
-                  <p role="status" className="mt-2 text-xs text-[#9E472A]">
+                  <p role="status" className="mt-2 text-xs text-[#B46528]">
                     {mapNotice}
                   </p>
                 )}
               </div>
 
-              <div className="relative h-[380px] w-full bg-[#F5F2EB] sm:h-[440px]">
+              <div className="relative h-[380px] w-full bg-[#F7F5F0] sm:h-[440px]">
                 <iframe
                   title={`Mapa dinâmico de ${coords.label}`}
                   src={mapEmbedUrl}
@@ -280,8 +280,8 @@ export default function ContactPage({
                   className="h-full w-full border-0"
                   referrerPolicy="no-referrer-when-downgrade"
                 />
-                <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-[#D6CFC7] bg-[#1B302C]/90 px-3.5 py-1.5 text-xs font-semibold text-[#F5F2EB] shadow-md backdrop-blur-sm">
-                  <MapPin size={13} className="text-[#D97706]" />
+                <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-[#E5E0D8] bg-[#2E4026]/90 px-3.5 py-1.5 text-xs font-semibold text-[#F7F5F0] shadow-md backdrop-blur-sm">
+                  <MapPin size={13} className="text-[#B46528]" />
                   {coords.label}
                 </span>
               </div>

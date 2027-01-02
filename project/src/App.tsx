@@ -34,7 +34,7 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 function PageFallback() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="h-64 animate-pulse rounded-2xl border border-stone-200 bg-[#FFFDF9]" />
+      <div className="h-64 animate-pulse rounded-2xl border border-stone-200 bg-[#FFFFFF]" />
     </div>
   );
 }
@@ -270,7 +270,7 @@ function AppContent() {
   };
 
   return (
-    <div className="min-h-screen w-full max-w-none overflow-x-hidden flex flex-col bg-[#F5F2EB] text-[#1E1E1E]">
+    <div className="min-h-screen w-full max-w-none overflow-x-hidden flex flex-col bg-[#F7F5F0] text-[#161817]">
       <AnalyticsManager />
       <Navbar
         currentRoute={page.name}
@@ -394,16 +394,16 @@ function AppContent() {
       </main>
       <Footer />
       {showQuickBar && (
-        <aside className="fixed bottom-3 left-1/2 z-[65] w-[calc(100%-1.5rem)] max-w-5xl -translate-x-1/2 rounded-2xl border border-[#00D09C]/30 bg-[#162623]/95 px-3 py-3 text-white shadow-2xl backdrop-blur-md sm:px-4">
+        <aside className="fixed bottom-3 left-1/2 z-[65] w-[calc(100%-1.5rem)] max-w-5xl -translate-x-1/2 rounded-2xl border border-[#B46528]/30 bg-[#161817]/95 px-3 py-3 text-white shadow-2xl backdrop-blur-md sm:px-4">
           <div className="flex items-center gap-3">
-            <button type="button" onClick={() => setShowQuickBar(false)} aria-label="Fechar barra rápida" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-[#94A3B8] transition hover:border-[#00D09C]/40 hover:text-white">
+            <button type="button" onClick={() => setShowQuickBar(false)} aria-label="Fechar barra rápida" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-[#94A3B8] transition hover:border-[#B46528]/40 hover:text-white">
               ✕
             </button>
             <p className="hidden min-w-0 flex-1 text-sm text-[#94A3B8] sm:block">
               <strong className="text-white">Teste grátis</strong> — Peça seu primeiro orçamento ou gere uma prévia de contrato sem cartão
             </p>
             <div className="ml-auto flex shrink-0 items-center gap-2">
-              <button type="button" onClick={() => navigate({ name: 'register' })} className="rounded-full bg-[#00D09C] px-4 py-2 text-xs font-extrabold text-[#0B1917] sm:text-sm">
+              <button type="button" onClick={() => navigate({ name: 'register' })} className="rounded-full bg-[#B46528] px-4 py-2 text-xs font-extrabold text-white sm:text-sm">
                 Começar grátis
               </button>
               <button type="button" onClick={() => navigate({ name: 'learn' })} className="hidden rounded-full border border-white/15 px-4 py-2 text-xs font-bold text-white sm:block">
@@ -453,7 +453,7 @@ function Breadcrumbs() {
   return (
     <nav aria-label="Caminho de navegação" className="border-b border-slate-100 bg-white">
       <ol className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-3 text-xs sm:px-6 lg:px-8">
-        <li><button type="button" onClick={() => navigate(backPage)} className="inline-flex items-center gap-1 font-semibold text-[#9E472A] transition hover:text-[#9E472A]">← Voltar</button></li>
+        <li><button type="button" onClick={() => navigate(backPage)} className="inline-flex items-center gap-1 font-semibold text-[#B46528] transition hover:text-[#B46528]">← Voltar</button></li>
         <li aria-hidden="true" className="mr-1 text-slate-300">|</li>
         <li><button type="button" onClick={() => navigate({ name: 'home' })} className="font-medium text-slate-500 hover:text-orange-600">Início</button></li>
         <li aria-hidden="true" className="text-slate-300">›</li>

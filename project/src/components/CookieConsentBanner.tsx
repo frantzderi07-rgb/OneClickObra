@@ -33,11 +33,11 @@ export default function CookieConsentBanner() {
   return (
     <aside
       aria-label="Aviso de cookies e privacidade"
-      className="fixed bottom-4 left-0 right-0 z-[95] mx-auto w-[calc(100%-2rem)] max-w-[1100px] rounded-2xl border border-stone-200 bg-[#FFFDF9]/95 p-4 text-slate-900 shadow-2xl backdrop-blur-md sm:bottom-5 sm:p-5"
+      className="fixed bottom-4 left-0 right-0 z-[95] mx-auto w-[calc(100%-2rem)] max-w-[1100px] rounded-2xl border border-stone-200 bg-[#FFFFFF]/95 p-4 text-slate-900 shadow-2xl backdrop-blur-md sm:bottom-5 sm:p-5"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
-          <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-[#00D09C]">
+          <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-[#B46528]">
             <Cookie size={18} />
           </span>
           <p className="text-xs leading-relaxed text-slate-700 sm:text-sm">
@@ -46,7 +46,7 @@ export default function CookieConsentBanner() {
             <button
               type="button"
               onClick={() => navigate({ name: 'privacy' })}
-              className="font-semibold text-[#00D09C] underline underline-offset-2 hover:text-[#9E472A]"
+              className="font-semibold text-[#B46528] underline underline-offset-2 hover:text-[#B46528]"
             >
               Política de Privacidade
             </button>
@@ -65,7 +65,7 @@ export default function CookieConsentBanner() {
           <button
             type="button"
             onClick={() => handleChoice('accepted')}
-            className="rounded-full bg-[#00D09C] px-4 py-2 text-xs font-semibold text-[#0B1917] transition hover:bg-[#059669]"
+            className="rounded-full bg-[#B46528] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#96511D]"
           >
             Aceitar
           </button>

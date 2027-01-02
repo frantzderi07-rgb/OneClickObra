@@ -102,13 +102,13 @@ export default function PageHero({
   };
 
   return (
-    <section className="relative overflow-hidden border-b border-[#D6CFC7] bg-[#F5F2EB] text-[#1E1E1E]">
+    <section className="relative overflow-hidden border-b border-[#E5E0D8] bg-[#F7F5F0] text-[#161817]">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-10 lg:px-8">
         <div className="mb-6">
           <button
             type="button"
             onClick={handleBack}
-            className="inline-flex items-center gap-2 rounded-full border border-[#D6CFC7] bg-white px-4 py-2 text-xs font-semibold text-[#1B302C] transition hover:border-[#9E472A] hover:text-[#9E472A] sm:text-sm"
+            className="inline-flex items-center gap-2 rounded-full border border-[#E5E0D8] bg-white px-4 py-2 text-xs font-semibold text-[#2E4026] transition hover:border-[#B46528] hover:text-[#B46528] sm:text-sm"
           >
             <ArrowLeft size={16} />
             <span>{backLabel}</span>
@@ -119,19 +119,19 @@ export default function PageHero({
           {/* Coluna de texto */}
           <div className="lg:col-span-7">
             {resolvedBadge && (
-              <span className="inline-flex items-center rounded-full border border-[#D97706]/40 bg-white px-3.5 py-1 text-xs font-semibold text-[#9E472A] shadow-sm">
+              <span className="inline-flex items-center rounded-full border border-[#B46528]/40 bg-white px-3.5 py-1 text-xs font-semibold text-[#B46528] shadow-sm">
                 {resolvedBadge}
               </span>
             )}
 
             {title && (
-              <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-[#1B302C] sm:text-3xl lg:text-4xl">
+              <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-[#2E4026] sm:text-3xl lg:text-4xl">
                 {title}
               </h1>
             )}
 
             {resolvedSubtitle && (
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#64748B] sm:text-base">
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#4A5048] sm:text-base">
                 {resolvedSubtitle}
               </p>
             )}
@@ -144,9 +144,9 @@ export default function PageHero({
           <div className="relative lg:col-span-5">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-2 rounded-3xl bg-[#D97706]/15 blur-xl"
+              className="pointer-events-none absolute -inset-2 rounded-3xl bg-[#B46528]/15 blur-xl"
             />
-            <div className="relative overflow-hidden rounded-2xl border border-[#D6CFC7] bg-white shadow-xl">
+            <div className="relative overflow-hidden rounded-2xl border border-[#E5E0D8] bg-white shadow-xl">
               {customVisual ? (
                 customVisual
               ) : (
@@ -159,7 +159,7 @@ export default function PageHero({
                   className="h-48 w-full object-cover sm:h-56 lg:h-60"
                 />
               )}
-              <span className="absolute bottom-3 left-3 rounded-full border border-[#D6CFC7]/70 bg-[#1B302C]/85 px-3 py-1 text-[11px] font-semibold tracking-wide text-[#F5F2EB] backdrop-blur-sm">
+              <span className="absolute bottom-3 left-3 rounded-full border border-[#E5E0D8]/70 bg-[#2E4026]/85 px-3 py-1 text-[11px] font-semibold tracking-wide text-[#F7F5F0] backdrop-blur-sm">
                 {resolvedTag}
               </span>
             </div>

@@ -84,7 +84,7 @@ export const RecommendedTools: React.FC = () => {
       {/* Baniè Pwomosyonèl Partners (ranplase tèks afilye gri a) */}
       <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-orange-950 rounded-3xl p-6 md:p-8 text-white shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
         <div className="space-y-2 max-w-2xl">
-          <div className="inline-flex items-center gap-2 bg-orange-500/20 border border-orange-500/40 text-orange-300 text-xs font-bold uppercase px-3 py-1 rounded-full">
+          <div className="inline-flex items-center gap-2 bg-[#B46528]/20 border border-orange-500/40 text-orange-300 text-xs font-bold uppercase px-3 py-1 rounded-full">
             <ShieldCheck className="w-4 h-4" />
             Parceiros Oficiais OneClickObra
           </div>

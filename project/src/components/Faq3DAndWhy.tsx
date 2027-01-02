@@ -62,14 +62,14 @@ export default function Faq3DAndWhy() {
   };
 
   return (
-    <section className="w-full border-y border-[#D6CFC7] bg-[#FAF7F0] py-12">
+    <section className="w-full border-y border-[#E5E0D8] bg-[#FAF7F0] py-12">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[1.15fr_.85fr] lg:px-8">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-[#9E472A]">Dúvidas frequentes</p>
-          <h2 className="mt-2 text-2xl font-extrabold text-[#1B302C] sm:text-3xl">Perguntas sobre a OneClickObra</h2>
+          <p className="text-xs font-bold uppercase tracking-widest text-[#B46528]">Dúvidas frequentes</p>
+          <h2 className="mt-2 text-2xl font-extrabold text-[#2E4026] sm:text-3xl">Perguntas sobre a OneClickObra</h2>
 
           <div
-            className="mt-6 overflow-hidden rounded-3xl border border-[#D6CFC7] bg-white p-5 shadow-lg sm:p-7"
+            className="mt-6 overflow-hidden rounded-3xl border border-[#E5E0D8] bg-white p-5 shadow-lg sm:p-7"
             style={{ transform: 'perspective(1300px) rotateY(-1deg)', transformStyle: 'preserve-3d' }}
             onClick={openQuestionRoute}
             role="button"
@@ -82,28 +82,28 @@ export default function Faq3DAndWhy() {
             }}
           >
             <div className="flex items-start justify-between gap-4">
-              <span className="rounded-full bg-[#F5F2EB] px-3 py-1 text-xs font-bold text-[#9E472A]">
+              <span className="rounded-full bg-[#F7F5F0] px-3 py-1 text-xs font-bold text-[#B46528]">
                 {String(active + 1).padStart(2, '0')} / {FAQS.length}
               </span>
               <div className="flex gap-2">
-                <button type="button" onClick={(event) => { event.stopPropagation(); previous(); }} aria-label="Pergunta anterior" className="rounded-full border border-[#D6CFC7] p-2 text-[#1B302C] hover:border-[#9E472A]">
+                <button type="button" onClick={(event) => { event.stopPropagation(); previous(); }} aria-label="Pergunta anterior" className="rounded-full border border-[#E5E0D8] p-2 text-[#2E4026] hover:border-[#B46528]">
                   <ChevronLeft size={18} />
                 </button>
-                <button type="button" onClick={(event) => { event.stopPropagation(); next(); }} aria-label="Próxima pergunta" className="rounded-full border border-[#D6CFC7] p-2 text-[#1B302C] hover:border-[#9E472A]">
+                <button type="button" onClick={(event) => { event.stopPropagation(); next(); }} aria-label="Próxima pergunta" className="rounded-full border border-[#E5E0D8] p-2 text-[#2E4026] hover:border-[#B46528]">
                   <ChevronRight size={18} />
                 </button>
               </div>
             </div>
-            <h3 className="mt-5 text-xl font-bold text-[#1B302C]">{FAQS[active][0]}</h3>
+            <h3 className="mt-5 text-xl font-bold text-[#2E4026]">{FAQS[active][0]}</h3>
             <p className="mt-3 min-h-20 text-sm leading-relaxed text-[#64748B] sm:text-base">{FAQS[active][1]}</p>
-            <button type="button" onClick={(event) => { event.stopPropagation(); navigate({ name: 'contact' }); }} className="mt-4 text-sm font-bold text-[#9E472A] hover:underline">
+            <button type="button" onClick={(event) => { event.stopPropagation(); navigate({ name: 'contact' }); }} className="mt-4 text-sm font-bold text-[#B46528] hover:underline">
               Ainda tenho outra dúvida
             </button>
           </div>
         </div>
 
-        <div className="rounded-3xl bg-[#1B302C] p-6 text-[#F5F2EB] shadow-xl sm:p-8">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#D97706]">Simples e direto</p>
+        <div className="rounded-3xl bg-[#2E4026] p-6 text-[#F7F5F0] shadow-xl sm:p-8">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#B46528]">Simples e direto</p>
           <h2 className="mt-2 text-2xl font-extrabold">Por que OneClickObra?</h2>
           <div className="mt-6 space-y-5">
             {[
@@ -123,21 +123,21 @@ export default function Faq3DAndWhy() {
                   )}
                   className="flex w-full gap-3 text-left"
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F5F2EB]/10 text-[#D97706]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F7F5F0]/10 text-[#B46528]">
                     <BenefitIcon size={20} />
                   </div>
                   <div>
                     <h3 className="font-bold">{title as string}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-[#F5F2EB]/75">{description as string}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-[#F7F5F0]/75">{description as string}</p>
                   </div>
                 </button>
               );
             })}
           </div>
-          <div className="mt-6 border-t border-[#F5F2EB]/15 pt-5">
+          <div className="mt-6 border-t border-[#F7F5F0]/15 pt-5">
             {['Contato direto', 'Filtros por cidade e especialidade', 'Ferramentas de planejamento'].map((item) => (
               <p key={item} className="mt-2 flex items-center gap-2 text-sm">
-                <CheckCircle2 size={16} className="text-[#D97706]" /> {item}
+                <CheckCircle2 size={16} className="text-[#B46528]" /> {item}
               </p>
             ))}
           </div>

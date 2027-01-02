@@ -33,7 +33,7 @@ const SLIDES: SlideItem[] = [
     title: 'Institucional',
     shortDesc: 'Conheça nossa história, missão e valores para modernizar a construção civil.',
     image: 'https://images.unsplash.com/photo-1541888946425-d0fbb1878d65?auto=format&fit=crop&w=800&q=80',
-    bgFallback: 'linear-gradient(135deg, #1B302C 0%, #374151 100%)',
+    bgFallback: 'linear-gradient(135deg, #2E4026 0%, #374151 100%)',
     mainRoute: 'sobre-nos',
     subLinks: [
       { label: 'Home', route: 'home' },
@@ -48,7 +48,7 @@ const SLIDES: SlideItem[] = [
     title: 'Plataforma & Obras',
     shortDesc: 'Encontre profissionais verificados e gerencie sua obra em um só lugar.',
     image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80',
-    bgFallback: 'linear-gradient(135deg, #9E472A 0%, #1B302C 100%)',
+    bgFallback: 'linear-gradient(135deg, #B46528 0%, #2E4026 100%)',
     mainRoute: 'cadastro',
     subLinks: [
       { label: 'Início', route: 'home' },
@@ -149,7 +149,7 @@ export default function OneClickObraHomeCarousel({
             event.preventDefault();
             if (searchQuery.trim()) goTo('sou-profissional');
           }}
-          className="flex w-full max-w-[640px] items-center rounded-full border border-[#d6cfc7] bg-white px-4 py-2 shadow-sm"
+          className="flex w-full max-w-[640px] items-center rounded-full border border-[#E5E0D8] bg-white px-4 py-2 shadow-sm"
         >
           <span className="mr-3">🔍</span>
           <input
@@ -157,9 +157,9 @@ export default function OneClickObraHomeCarousel({
             value={searchQuery}
             onChange={(event) => setSearchQuery(event.target.value)}
             placeholder="Buscar por profissão, cidade, preço..."
-            className="min-w-0 flex-1 border-0 bg-transparent text-[0.95rem] text-[#1B302C] outline-none"
+            className="min-w-0 flex-1 border-0 bg-transparent text-[0.95rem] text-[#2E4026] outline-none"
           />
-          <button type="submit" className="rounded-full bg-[#9e472a] px-6 py-2.5 text-sm font-semibold text-white">
+          <button type="submit" className="rounded-full bg-[#B46528] px-6 py-2.5 text-sm font-semibold text-white">
             Buscar
           </button>
         </form>
@@ -209,8 +209,8 @@ export default function OneClickObraHomeCarousel({
             .oco-pill:hover { transform:translateY(-1px); }
             .oco-pill { border:none; font-size:.75rem; font-weight:600; padding:6px 12px; border-radius:999px; cursor:pointer; }
             .oco-arrow { position:absolute; top:50%; transform:translateY(-50%); width:38px; height:38px; border-radius:50%; border:none; color:#fff; font-size:1.1rem; font-weight:bold; cursor:pointer; z-index:60; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(0,0,0,.25); }
-            .oco-arrow-left { left:6px; background:#1B302C; }
-            .oco-arrow-right { right:6px; background:#9E472A; }
+            .oco-arrow-left { left:6px; background:#2E4026; }
+            .oco-arrow-right { right:6px; background:#B46528; }
             .oco-hero-arrow { position:absolute; top:50%; transform:translateY(-50%); width:42px; height:42px; border-radius:50%; border:1px solid rgba(255,255,255,.25); color:#fff; font-size:1.15rem; font-weight:bold; cursor:pointer; z-index:60; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 16px rgba(0,0,0,.3); }
             .oco-hero-arrow-left { left:4px; background:rgba(30,41,35,.9); }
             .oco-hero-arrow-right { right:4px; background:rgba(163,77,40,.92); }
@@ -264,11 +264,11 @@ export default function OneClickObraHomeCarousel({
                   {slide.subLinks.map((link) => {
                     const bg =
                       link.variant === 'primary'
-                        ? '#9E472A'
+                        ? '#B46528'
                         : link.variant === 'light'
-                          ? '#f5f2eb'
-                          : '#FFFDF9';
-                    const color = link.variant === 'light' ? '#1B302C' : link.variant ? '#ffffff' : '#1B302C';
+                          ? '#F7F5F0'
+                          : '#FFFFFF';
+                    const color = link.variant === 'light' ? '#2E4026' : link.variant ? '#ffffff' : '#2E4026';
                     return (
                       <button
                         key={link.label}

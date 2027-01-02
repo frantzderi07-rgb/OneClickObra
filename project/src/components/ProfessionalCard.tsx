@@ -65,7 +65,7 @@ export default function ProfessionalCard({ professional: p }: ProfessionalCardPr
           <div className="h-full w-full bg-gradient-to-br from-navy-200 to-navy-300" />
         )}
         {p.is_featured && (
-          <span className="badge absolute left-3 top-3 inline-flex items-center gap-1 bg-[#00D09C] text-[#0B1917] shadow-md">
+          <span className="badge absolute left-3 top-3 inline-flex items-center gap-1 bg-[#B46528] text-white shadow-md">
             <BadgeCheck size={13} /> Destaque VIP
           </span>
         )}

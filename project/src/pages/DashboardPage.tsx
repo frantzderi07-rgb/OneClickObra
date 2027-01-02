@@ -450,7 +450,7 @@ export default function DashboardPage() {
                 {isProfessional ? `${profile.specialty} · ${profile.city}/${profile.state}` : profile.user_type === 'company' ? 'Conta Empresarial' : 'Conta de Cliente'}
               </p>
               {(isProfessional || isCompany) && profile.is_featured && (
-                <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-orange-500/20 px-2.5 py-1 text-xs font-bold text-orange-200">
+                <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#B46528]/20 px-2.5 py-1 text-xs font-bold text-orange-200">
                   <BadgeCheck size={14} /> Destaque VIP
                 </span>
               )}
@@ -538,7 +538,7 @@ export default function DashboardPage() {
               <div className="grid gap-5 lg:grid-cols-2">
                 <section className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm">
                   <div className="flex items-center gap-3 bg-gradient-to-r from-navy-950 to-navy-800 p-5 text-white">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-500"><BadgeCheck size={24} /></span>
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#B46528]"><BadgeCheck size={24} /></span>
                     <div>
                       <p className="text-xs font-bold uppercase tracking-wider text-orange-200">Selo oficial OneClickObra</p>
                       <h2 className="font-display text-lg font-bold">{sealLabel}</h2>
@@ -607,17 +607,17 @@ export default function DashboardPage() {
                       <>
                         <label className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-slate-200 p-4">
                           <span><span className="block text-sm font-semibold text-navy-800">{isProfessional ? 'Receber alertas de clientes na minha cidade' : 'Receber alertas de pedidos e obras na minha região'}</span><span className="text-xs text-gray-500">Enviaremos avisos relacionados à sua cidade e especialidades.</span></span>
-                          <button type="button" role="switch" aria-checked={whatsappAlerts} aria-label="Receber alertas do WhatsApp" onClick={() => setWhatsappAlerts((enabled) => !enabled)} className={`relative h-6 w-11 shrink-0 rounded-full transition ${whatsappAlerts ? 'bg-orange-500' : 'bg-slate-300'}`}><span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition ${whatsappAlerts ? 'left-5' : 'left-0.5'}`} /></button>
+                          <button type="button" role="switch" aria-checked={whatsappAlerts} aria-label="Receber alertas do WhatsApp" onClick={() => setWhatsappAlerts((enabled) => !enabled)} className={`relative h-6 w-11 shrink-0 rounded-full transition ${whatsappAlerts ? 'bg-[#B46528]' : 'bg-slate-300'}`}><span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition ${whatsappAlerts ? 'left-5' : 'left-0.5'}`} /></button>
                         </label>
                         <label className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-slate-200 p-4">
                           <span><span className="block text-sm font-semibold text-navy-800">Publicar fotos/vídeos no feed enviando direto pelo WhatsApp</span><span className="text-xs text-gray-500">Publicações só serão feitas quando você enviar a mídia e solicitar a publicação.</span></span>
-                          <button type="button" role="switch" aria-checked={whatsappFeed} aria-label="Permitir publicação de mídia no feed pelo WhatsApp" onClick={() => setWhatsappFeed((enabled) => !enabled)} className={`relative h-6 w-11 shrink-0 rounded-full transition ${whatsappFeed ? 'bg-orange-500' : 'bg-slate-300'}`}><span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition ${whatsappFeed ? 'left-5' : 'left-0.5'}`} /></button>
+                          <button type="button" role="switch" aria-checked={whatsappFeed} aria-label="Permitir publicação de mídia no feed pelo WhatsApp" onClick={() => setWhatsappFeed((enabled) => !enabled)} className={`relative h-6 w-11 shrink-0 rounded-full transition ${whatsappFeed ? 'bg-[#B46528]' : 'bg-slate-300'}`}><span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition ${whatsappFeed ? 'left-5' : 'left-0.5'}`} /></button>
                         </label>
                       </>
                     ) : (
                       <label className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-slate-200 p-4">
                         <span><span className="block text-sm font-semibold text-navy-800">Receber recomendações de profissionais/empresas e status de orçamentos no WhatsApp</span><span className="text-xs text-gray-500">Você pode revogar esta autorização a qualquer momento.</span></span>
-                        <button type="button" role="switch" aria-checked={whatsappRecommendations} aria-label="Receber recomendações pelo WhatsApp" onClick={() => setWhatsappRecommendations((enabled) => !enabled)} className={`relative h-6 w-11 shrink-0 rounded-full transition ${whatsappRecommendations ? 'bg-orange-500' : 'bg-slate-300'}`}><span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition ${whatsappRecommendations ? 'left-5' : 'left-0.5'}`} /></button>
+                        <button type="button" role="switch" aria-checked={whatsappRecommendations} aria-label="Receber recomendações pelo WhatsApp" onClick={() => setWhatsappRecommendations((enabled) => !enabled)} className={`relative h-6 w-11 shrink-0 rounded-full transition ${whatsappRecommendations ? 'bg-[#B46528]' : 'bg-slate-300'}`}><span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition ${whatsappRecommendations ? 'left-5' : 'left-0.5'}`} /></button>
                       </label>
                     )}
                   </div>
@@ -659,7 +659,7 @@ export default function DashboardPage() {
                                   onClick={() => setEditForm((prev) => ({ ...prev, specialties: selected
                                     ? prev.specialties.filter((item) => item !== specialty)
                                     : prev.specialties.length < 3 ? [...prev.specialties, specialty] : prev.specialties }))}
-                                  className={`rounded-full border px-3 py-1.5 text-sm ${selected ? 'border-orange-500 bg-[#00D09C] text-[#0B1917]' : 'border-gray-200 text-gray-600'}`}>{specialty}</button>;
+                                  className={`rounded-full border px-3 py-1.5 text-sm ${selected ? 'border-orange-500 bg-[#B46528] text-white' : 'border-gray-200 text-gray-600'}`}>{specialty}</button>;
                               })}
                             </div>
                           </div>

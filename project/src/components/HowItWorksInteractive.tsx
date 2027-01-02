@@ -175,10 +175,10 @@ export default function HowItWorksInteractive({ onNavigate }: HowItWorksInteract
   return (
     <section className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="how-it-works-title">
       <div className="mx-auto max-w-2xl text-center">
-        <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#9E472A]">
+        <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#B46528]">
           Um setor conectado
         </span>
-        <h2 id="how-it-works-title" className="mt-2 text-2xl font-extrabold text-[#1B302C] sm:text-3xl">
+        <h2 id="how-it-works-title" className="mt-2 text-2xl font-extrabold text-[#2E4026] sm:text-3xl">
           Como a OneClickObra funciona na prática
         </h2>
         <p className="mt-2 text-sm text-slate-600 sm:text-base">
@@ -199,21 +199,21 @@ export default function HowItWorksInteractive({ onNavigate }: HowItWorksInteract
               aria-pressed={isActive}
               className={`rounded-2xl border p-5 text-left transition-all ${
                 isActive
-                  ? '-translate-y-1 border-[#9E472A] bg-white shadow-lg'
-                  : 'border-stone-200 bg-[#FFFDF9] hover:-translate-y-1 hover:border-[#9E472A]/50 hover:bg-white'
+                  ? '-translate-y-1 border-[#B46528] bg-white shadow-lg'
+                  : 'border-stone-200 bg-[#FFFFFF] hover:-translate-y-1 hover:border-[#B46528]/50 hover:bg-white'
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className={`rounded-full px-3 py-1 text-xs font-extrabold ${isActive ? 'bg-[#9E472A] text-white' : 'border border-[#9E472A]/25 bg-white text-[#9E472A]'}`}>
+                <span className={`rounded-full px-3 py-1 text-xs font-extrabold ${isActive ? 'bg-[#B46528] text-white' : 'border border-[#B46528]/25 bg-white text-[#B46528]'}`}>
                   {item.stepNumber}
                 </span>
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5F2EB] text-lg">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F7F5F0] text-lg">
                   {item.icon}
                 </span>
               </div>
-              <h3 className="mt-4 text-lg font-extrabold text-[#1B302C]">{item.title}</h3>
+              <h3 className="mt-4 text-lg font-extrabold text-[#2E4026]">{item.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.cardDesc}</p>
-              <span className={`mt-4 inline-block text-sm font-bold ${isActive ? 'text-[#9E472A]' : 'text-slate-500'}`}>
+              <span className={`mt-4 inline-block text-sm font-bold ${isActive ? 'text-[#B46528]' : 'text-slate-500'}`}>
                 {isActive ? 'Cenário selecionado' : 'Ver exemplo prático'} →
               </span>
             </button>
@@ -221,20 +221,20 @@ export default function HowItWorksInteractive({ onNavigate }: HowItWorksInteract
         })}
       </div>
 
-      <div key={selectedStep} className="mt-6 rounded-2xl border border-[#9E472A]/30 border-l-4 border-l-[#9E472A] bg-white p-6 shadow-sm sm:p-8">
+      <div key={selectedStep} className="mt-6 rounded-2xl border border-[#B46528]/30 border-l-4 border-l-[#B46528] bg-white p-6 shadow-sm sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="rounded-full bg-[#F5F2EB] px-3 py-1 text-xs font-extrabold text-[#9E472A]">
+          <span className="rounded-full bg-[#F7F5F0] px-3 py-1 text-xs font-extrabold text-[#B46528]">
             {currentScenario.badgeStatus}
           </span>
           <span className="text-xs font-semibold text-slate-500">{currentScenario.location} • {currentScenario.timeline}</span>
         </div>
 
-        <h3 className="mt-4 text-xl font-extrabold text-[#1B302C]">{currentScenario.scenarioTitle}</h3>
+        <h3 className="mt-4 text-xl font-extrabold text-[#2E4026]">{currentScenario.scenarioTitle}</h3>
 
         {currentScenario.professionals && (
           <div className="mt-4 grid gap-4 md:grid-cols-3">
             {currentScenario.professionals.map((professional) => (
-              <article key={professional.name} className="overflow-hidden rounded-2xl border border-stone-200 bg-[#FFFDF9]">
+              <article key={professional.name} className="overflow-hidden rounded-2xl border border-stone-200 bg-[#FFFFFF]">
                 <div className="flex items-center gap-3 p-4">
                   <img
                     src={professional.avatar}
@@ -242,19 +242,19 @@ export default function HowItWorksInteractive({ onNavigate }: HowItWorksInteract
                     className="h-16 w-16 rounded-full object-cover"
                   />
                   <div className="min-w-0">
-                    <h4 className="font-extrabold text-[#1B302C]">{professional.name}</h4>
+                    <h4 className="font-extrabold text-[#2E4026]">{professional.name}</h4>
                     <p className="text-xs text-slate-600">{professional.role}</p>
                   </div>
                 </div>
                 <div className="border-t border-stone-200 px-4 py-3">
-                  <p className="text-xs font-bold text-[#9E472A]">{professional.city}</p>
-                  <p className="mt-1 text-sm font-bold text-[#1B302C]">{professional.rating} • {professional.completedJobs} obras</p>
+                  <p className="text-xs font-bold text-[#B46528]">{professional.city}</p>
+                  <p className="mt-1 text-sm font-bold text-[#2E4026]">{professional.rating} • {professional.completedJobs} obras</p>
                   <p className="mt-1 text-xs text-slate-600">{professional.responseTime}</p>
                   <p className="mt-3 text-sm leading-relaxed text-slate-700">{professional.quotePreview}</p>
                   <button
                     type="button"
                     onClick={() => handleAction('sou-profissional')}
-                    className="mt-4 w-full rounded-full border border-[#9E472A] px-4 py-2 text-sm font-bold text-[#9E472A] transition hover:bg-[#9E472A] hover:text-white"
+                    className="mt-4 w-full rounded-full border border-[#B46528] px-4 py-2 text-sm font-bold text-[#B46528] transition hover:bg-[#96511D] hover:text-white"
                   >
                     Ver profissional →
                   </button>
@@ -267,27 +267,27 @@ export default function HowItWorksInteractive({ onNavigate }: HowItWorksInteract
         {currentScenario.stores && (
           <div className="mt-4 grid gap-4 md:grid-cols-3">
             {currentScenario.stores.map((store) => (
-              <article key={store.name} className="overflow-hidden rounded-2xl border border-stone-200 bg-[#FFFDF9]">
+              <article key={store.name} className="overflow-hidden rounded-2xl border border-stone-200 bg-[#FFFFFF]">
                 <div className="relative h-40">
                   <img src={store.image} alt={store.name} className="h-full w-full object-cover" />
                   {store.badge && (
-                    <span className="absolute right-3 top-3 rounded-full bg-[#9E472A] px-3 py-1 text-xs font-extrabold text-white shadow">
+                    <span className="absolute right-3 top-3 rounded-full bg-[#B46528] px-3 py-1 text-xs font-extrabold text-white shadow">
                       {store.badge}
                     </span>
                   )}
                 </div>
                 <div className="p-4">
-                  <h4 className="font-extrabold text-[#1B302C]">{store.name}</h4>
-                  <p className="mt-1 text-xs font-bold text-[#9E472A]">{store.city} • {store.rating}</p>
+                  <h4 className="font-extrabold text-[#2E4026]">{store.name}</h4>
+                  <p className="mt-1 text-xs font-bold text-[#B46528]">{store.city} • {store.rating}</p>
                   <p className="mt-3 text-sm font-extrabold text-[#166534]">{store.totalPrice}</p>
                   <p className="mt-2 text-xs font-semibold text-slate-700">{store.deliveryTime}</p>
                   <p className="mt-3 rounded-xl bg-white p-3 text-xs leading-relaxed text-slate-600">
-                    <span className="font-bold text-[#1B302C]">Mesmo kit:</span> {store.sameProductList}
+                    <span className="font-bold text-[#2E4026]">Mesmo kit:</span> {store.sameProductList}
                   </p>
                   <button
                     type="button"
                     onClick={() => handleAction(store.badge === 'Melhor Preço ✓' ? 'contratar' : 'cadastro')}
-                    className="mt-4 w-full rounded-full bg-[#00D09C] px-4 py-2.5 text-sm font-bold text-[#0B1917] transition hover:bg-[#059669]"
+                    className="mt-4 w-full rounded-full bg-[#B46528] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#96511D]"
                   >
                     {store.badge === 'Melhor Preço ✓' ? 'Contratar loja →' : 'Solicitar cotação →'}
                   </button>
@@ -299,7 +299,7 @@ export default function HowItWorksInteractive({ onNavigate }: HowItWorksInteract
 
         <ul className="mt-4 space-y-2">
           {currentScenario.realDetails.map((detail) => (
-            <li key={detail} className="rounded-xl border border-black/5 bg-[#FFFDF9] px-4 py-3 text-sm leading-relaxed text-[#1B302C]">
+            <li key={detail} className="rounded-xl border border-black/5 bg-[#FFFFFF] px-4 py-3 text-sm leading-relaxed text-[#2E4026]">
               {detail}
             </li>
           ))}
@@ -312,7 +312,7 @@ export default function HowItWorksInteractive({ onNavigate }: HowItWorksInteract
           <button
             type="button"
             onClick={() => handleAction(currentScenario.targetRoute)}
-            className="rounded-full bg-[#00D09C] px-5 py-3 text-sm font-bold text-[#0B1917] transition hover:bg-[#059669]"
+            className="rounded-full bg-[#B46528] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#96511D]"
           >
             {currentScenario.ctaLabel}
           </button>

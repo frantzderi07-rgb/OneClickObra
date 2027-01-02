@@ -17,7 +17,7 @@
   html,
   body,
   #root {
-    background-color: #F5F2EB;
+    background-color: #F7F5F0;
   }
 
   main,
@@ -31,37 +31,36 @@
   }
 
   :root {
-    --color-forest: #1B302C;
-    --color-terracotta: #9E472A;
-    --color-mint-cta: #00D09C;
-    --color-mint-hover: #059669;
-    --color-gold-accent: #D97706;
-    --color-cream-bg: #F5F2EB;
-    --color-cream-card: #FFFDF9;
+    --color-forest: #2E4026;
+    --color-charcoal: #161817;
+    --color-caramel: #B46528;
+    --color-caramel-hover: #96511D;
+    --color-cream-bg: #F7F5F0;
+    --color-cream-card: #FFFFFF;
 
-    --oco-bg: #F5F2EB;
-    --oco-surface: #FFFDF9;
-    --oco-surface-alt: #F5F2EB;
-    --oco-border: #D8CEBE;
-    --oco-primary: #9E472A;
-    --oco-primary-hover: #7D351E;
-    --oco-secondary: #1B302C;
+    --oco-bg: #F7F5F0;
+    --oco-surface: #FFFFFF;
+    --oco-surface-alt: #F7F5F0;
+    --oco-border: #E5E0D8;
+    --oco-primary: #B46528;
+    --oco-primary-hover: #96511D;
+    --oco-secondary: #2E4026;
     --oco-wood: #5C3824;
     --oco-oak: #C8A878;
-    --oco-bronze: #D97706;
-    --oco-ink: #1E1E1E;
+    --oco-bronze: #B46528;
+    --oco-ink: #161817;
 
     /* Aliases de compatibilidade amadeirados */
-    --oco-cream: #F5F2EB;
-    --oco-cream-soft: #FFFDF9;
-    --oco-cream-warm: #F5F2EB;
-    --oco-navy: #1B302C;
-    --oco-charcoal: #1E1E1E;
-    --oco-orange: #9E472A;
+    --oco-cream: #F7F5F0;
+    --oco-cream-soft: #FFFFFF;
+    --oco-cream-warm: #F7F5F0;
+    --oco-navy: #2E4026;
+    --oco-charcoal: #161817;
+    --oco-orange: #B46528;
   }
 
   body {
-    background-color: #F5F2EB;
+    background-color: #F7F5F0;
     color: #1E1E1E;
   }
 }
@@ -79,33 +78,33 @@ main button[class*="rounded"][class*="border"] {
 main article:nth-child(4n + 1),
 main a[class*="rounded"][class*="border"]:nth-child(4n + 1),
 main button[class*="rounded"][class*="border"]:nth-child(4n + 1) {
-  background: linear-gradient(180deg, #FFFFFF 0%, #ECFDF5 100%);
-  border: 1px solid rgba(0, 208, 156, 0.35);
-  --platform-card-accent: #00D09C;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7F5F0 100%);
+  border: 1px solid rgba(229, 224, 216, 0.95);
+  --platform-card-accent: #B46528;
 }
 
 main article:nth-child(4n + 2),
 main a[class*="rounded"][class*="border"]:nth-child(4n + 2),
 main button[class*="rounded"][class*="border"]:nth-child(4n + 2) {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F0F5F4 100%);
-  border: 1px solid rgba(27, 48, 44, 0.30);
-  --platform-card-accent: #1B302C;
+  background: linear-gradient(180deg, #FFFFFF 0%, #EDF0EB 100%);
+  border: 1px solid rgba(46, 64, 38, 0.28);
+  --platform-card-accent: #2E4026;
 }
 
 main article:nth-child(4n + 3),
 main a[class*="rounded"][class*="border"]:nth-child(4n + 3),
 main button[class*="rounded"][class*="border"]:nth-child(4n + 3) {
-  background: linear-gradient(180deg, #FFFFFF 0%, #FDF4F0 100%);
-  border: 1px solid rgba(158, 71, 42, 0.32);
-  --platform-card-accent: #9E472A;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8F1EA 100%);
+  border: 1px solid rgba(180, 101, 40, 0.32);
+  --platform-card-accent: #B46528;
 }
 
 main article:nth-child(4n + 4),
 main a[class*="rounded"][class*="border"]:nth-child(4n + 4),
 main button[class*="rounded"][class*="border"]:nth-child(4n + 4) {
-  background: linear-gradient(180deg, #FFFFFF 0%, #FFFBEB 100%);
-  border: 1px solid rgba(217, 119, 6, 0.35);
-  --platform-card-accent: #D97706;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F1EFEB 100%);
+  border: 1px solid rgba(22, 24, 23, 0.22);
+  --platform-card-accent: #161817;
 }
 
 main article:hover,
@@ -121,21 +120,21 @@ main button[class*="rounded"][class*="border"]:active {
 main article svg,
 main a[class*="rounded"][class*="border"] svg,
 main button[class*="rounded"][class*="border"] svg {
-  color: var(--platform-card-accent, #00D09C);
+  color: var(--platform-card-accent, #B46528);
 }
 
 main article [class*="rounded-full"],
 main a[class*="rounded"][class*="border"] [class*="rounded-full"],
 main button[class*="rounded"][class*="border"] [class*="rounded-full"] {
-  border-color: color-mix(in srgb, var(--platform-card-accent, #00D09C) 35%, transparent);
-  color: var(--platform-card-accent, #00D09C);
+  border-color: color-mix(in srgb, var(--platform-card-accent, #B46528) 35%, transparent);
+  color: var(--platform-card-accent, #B46528);
 }
 
 main article.dark-platform-card,
 main article.dark-platform-card:nth-child(n) {
-  background: #1B302C;
-  border: 1px solid rgba(16, 185, 129, 0.25);
-  --platform-card-accent: #00D09C;
+  background: #2E4026;
+  border: 1px solid rgba(180, 101, 40, 0.25);
+  --platform-card-accent: #B46528;
   color: #FFFFFF;
 }
 

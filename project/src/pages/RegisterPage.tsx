@@ -22,7 +22,7 @@ export default function RegisterPage() {
   const setAuthUserTypeSafe = (type: UserType) => setUserType(type);
 
   return (
-    <div className="min-h-screen bg-[#F5F2EB] text-[#1E1E1E]">
+    <div className="min-h-screen bg-[#F7F5F0] text-[#161817]">
       <PageHero
         section="professionals"
         badge="Cadastro"
@@ -32,18 +32,18 @@ export default function RegisterPage() {
 
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         {user ? (
-          <div className="mx-auto max-w-xl rounded-3xl border border-[#D6CFC7] bg-white p-8 text-center shadow-sm">
-            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#1B302C] text-[#D97706]">
+          <div className="mx-auto max-w-xl rounded-3xl border border-[#E5E0D8] bg-white p-8 text-center shadow-sm">
+            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#2E4026] text-[#B46528]">
               <CheckCircle2 size={28} />
             </span>
-            <h2 className="mt-4 text-2xl font-extrabold text-[#1B302C]">Você já está conectado</h2>
-            <p className="mt-2 text-sm text-[#64748B]">
+            <h2 className="mt-4 text-2xl font-extrabold text-[#2E4026]">Você já está conectado</h2>
+            <p className="mt-2 text-sm text-[#4A5048]">
               Acesse seu painel para editar seu perfil, portfólio, vagas e assinatura.
             </p>
             <button
               type="button"
               onClick={() => navigate({ name: 'dashboard' })}
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#9E472A] px-6 py-3 text-sm font-semibold text-[#F5F2EB] transition hover:bg-[#7D351E]"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#B46528] px-6 py-3 text-sm font-semibold text-[#F7F5F0] transition hover:bg-[#7D351E]"
             >
               <LayoutDashboard size={17} />
               Ir para o Painel
@@ -52,13 +52,13 @@ export default function RegisterPage() {
         ) : (
           <>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-              <article className="flex flex-col justify-between rounded-3xl border border-[#D6CFC7] bg-white p-6 shadow-sm">
+              <article className="flex flex-col justify-between rounded-3xl border border-[#E5E0D8] bg-white p-6 shadow-sm">
                 <div>
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#9E472A]/15 text-[#9E472A]">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#B46528]/15 text-[#B46528]">
                     <Users size={24} />
                   </span>
-                  <h2 className="mt-4 text-xl font-bold text-[#1B302C]">Sou Profissional</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
+                  <h2 className="mt-4 text-xl font-bold text-[#2E4026]">Sou Profissional</h2>
+                  <p className="mt-2 text-sm leading-relaxed text-[#4A5048]">
                     Pedreiros, eletricistas, encanadores, pintores, engenheiros e arquitetos que
                     querem mostrar seu trabalho e fechar obras direto no WhatsApp.
                   </p>
@@ -66,19 +66,19 @@ export default function RegisterPage() {
                 <button
                   type="button"
                   onClick={() => openModal('signup', 'professional')}
-                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#9E472A] px-5 py-3 text-sm font-semibold text-[#F5F2EB] transition hover:bg-[#7D351E]"
+                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#B46528] px-5 py-3 text-sm font-semibold text-[#F7F5F0] transition hover:bg-[#7D351E]"
                 >
                   Cadastrar Profissional <ArrowRight size={16} />
                 </button>
               </article>
 
-              <article className="flex flex-col justify-between rounded-3xl border border-[#D6CFC7] bg-white p-6 shadow-sm">
+              <article className="flex flex-col justify-between rounded-3xl border border-[#E5E0D8] bg-white p-6 shadow-sm">
                 <div>
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1B302C]/10 text-[#1B302C]">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2E4026]/10 text-[#2E4026]">
                     <Briefcase size={24} />
                   </span>
-                  <h2 className="mt-4 text-xl font-bold text-[#1B302C]">Quero Contratar</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
+                  <h2 className="mt-4 text-xl font-bold text-[#2E4026]">Quero Contratar</h2>
+                  <p className="mt-2 text-sm leading-relaxed text-[#4A5048]">
                     Clientes pessoa física que desejam reformar ou construir com clareza,
                     comparando profissionais verificados da sua cidade.
                   </p>
@@ -86,19 +86,19 @@ export default function RegisterPage() {
                 <button
                   type="button"
                   onClick={() => openModal('signup', 'client')}
-                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1B302C] px-5 py-3 text-sm font-semibold text-[#F5F2EB] transition hover:bg-[#1B302C]"
+                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#2E4026] px-5 py-3 text-sm font-semibold text-[#F7F5F0] transition hover:bg-[#2E4026]"
                 >
                   Cadastrar Cliente <ArrowRight size={16} />
                 </button>
               </article>
 
-              <article className="flex flex-col justify-between rounded-3xl border border-[#D6CFC7] bg-white p-6 shadow-sm">
+              <article className="flex flex-col justify-between rounded-3xl border border-[#E5E0D8] bg-white p-6 shadow-sm">
                 <div>
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#D97706]/20 text-[#64748B]">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#B46528]/20 text-[#4A5048]">
                     <Building2 size={24} />
                   </span>
-                  <h2 className="mt-4 text-xl font-bold text-[#1B302C]">Sou Empresa</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
+                  <h2 className="mt-4 text-xl font-bold text-[#2E4026]">Sou Empresa</h2>
+                  <p className="mt-2 text-sm leading-relaxed text-[#4A5048]">
                     Construtoras, lojas e empresas que buscam divulgar vagas, contratar equipes e
                     receber propostas organizadas.
                   </p>
@@ -106,19 +106,19 @@ export default function RegisterPage() {
                 <button
                   type="button"
                   onClick={() => openModal('signup', 'company')}
-                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-[#1B302C] bg-transparent px-5 py-2.5 text-sm font-semibold text-[#1B302C] transition hover:bg-[#1B302C] hover:text-[#F5F2EB]"
+                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-[#2E4026] bg-transparent px-5 py-2.5 text-sm font-semibold text-[#2E4026] transition hover:bg-[#2E4026] hover:text-[#F7F5F0]"
                 >
                   Cadastrar Empresa <ArrowRight size={16} />
                 </button>
               </article>
             </div>
 
-            <p className="mt-8 text-center text-sm text-[#64748B]">
+            <p className="mt-8 text-center text-sm text-[#4A5048]">
               Já possui uma conta?{' '}
               <button
                 type="button"
                 onClick={() => openModal('signin', 'professional')}
-                className="font-bold text-[#9E472A] underline underline-offset-4 hover:text-[#7D351E]"
+                className="font-bold text-[#B46528] underline underline-offset-4 hover:text-[#7D351E]"
               >
                 Entrar agora
               </button>
