@@ -103,12 +103,12 @@ export default function ServicesPage() {
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F5F2EB] text-[#9E472A] transition group-hover:bg-[#9E472A] group-hover:text-[#F5F2EB]">
                     <Icon size={21} />
                   </span>
-                  <span className="rounded-full border border-[#D6CFC7] bg-[#F5F2EB] px-2.5 py-1 text-[11px] font-semibold text-[#5C4033]">
+                  <span className="rounded-full border border-[#D6CFC7] bg-[#F5F2EB] px-2.5 py-1 text-[11px] font-semibold text-[#64748B]">
                     {badge}
                   </span>
                 </div>
                 <h2 className="mt-4 text-lg font-bold text-[#1B302C]">{title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#5C4033]">{description}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[#64748B]">{description}</p>
               </div>
               <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#9E472A]">
                 {cta}

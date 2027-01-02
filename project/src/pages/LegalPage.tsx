@@ -11,7 +11,7 @@ export default function LegalPage({ mode }: LegalPageProps) {
   const isPrivacy = mode === 'privacy';
 
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-slate-900">
+    <div className="min-h-screen bg-[#F5F2EB] text-slate-900">
       <PageHero
         section="about"
         badge={isPrivacy ? 'LGPD • Lei nº 13.709/2018' : 'Regras da Plataforma'}
@@ -31,8 +31,8 @@ export default function LegalPage({ mode }: LegalPageProps) {
             onClick={() => navigate({ name: 'privacy' })}
             className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition ${
               isPrivacy
-                ? 'bg-[#EA580C] text-white shadow-sm'
-                : 'border border-stone-300 bg-[#FFFDF9] text-slate-700 hover:border-[#EA580C]'
+                ? 'bg-[#FF6B00] text-white shadow-sm'
+                : 'border border-stone-300 bg-[#FFFDF9] text-slate-700 hover:border-[#FF6B00]'
             }`}
           >
             <LockKeyhole size={14} />
@@ -43,8 +43,8 @@ export default function LegalPage({ mode }: LegalPageProps) {
             onClick={() => navigate({ name: 'terms' })}
             className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition ${
               !isPrivacy
-                ? 'bg-[#EA580C] text-white shadow-sm'
-                : 'border border-stone-300 bg-[#FFFDF9] text-slate-700 hover:border-[#EA580C]'
+                ? 'bg-[#FF6B00] text-white shadow-sm'
+                : 'border border-stone-300 bg-[#FFFDF9] text-slate-700 hover:border-[#FF6B00]'
             }`}
           >
             <FileText size={14} />
@@ -55,7 +55,7 @@ export default function LegalPage({ mode }: LegalPageProps) {
         <article className="space-y-6 rounded-3xl border border-stone-200 bg-[#FFFDF9] p-6 shadow-sm sm:p-10">
           {isPrivacy ? (
             <>
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#EA580C]">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF6B00]">
                 <ShieldCheck size={16} />
                 <span>Atualizado em 2026 • OneClickObra</span>
               </div>
@@ -104,7 +104,7 @@ export default function LegalPage({ mode }: LegalPageProps) {
                   eliminação de seus dados a qualquer momento pelo e-mail{' '}
                   <a
                     href="mailto:OneClickObra@gmail.com?subject=Privacidade%20e%20LGPD"
-                    className="font-semibold text-[#EA580C] hover:underline"
+                    className="font-semibold text-[#FF6B00] hover:underline"
                   >
                     OneClickObra@gmail.com
                   </a>
@@ -114,7 +114,7 @@ export default function LegalPage({ mode }: LegalPageProps) {
             </>
           ) : (
             <>
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#EA580C]">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF6B00]">
                 <FileText size={16} />
                 <span>Atualizado em 2026 • OneClickObra</span>
               </div>
@@ -162,7 +162,7 @@ export default function LegalPage({ mode }: LegalPageProps) {
                   enviadas para{' '}
                   <a
                     href="mailto:OneClickObra@gmail.com?subject=Termos%20de%20Uso"
-                    className="font-semibold text-[#EA580C] hover:underline"
+                    className="font-semibold text-[#FF6B00] hover:underline"
                   >
                     OneClickObra@gmail.com
                   </a>
@@ -174,7 +174,7 @@ export default function LegalPage({ mode }: LegalPageProps) {
 
           <section
             aria-labelledby="controller-info-title"
-            className="mt-8 rounded-2xl border border-orange-200/80 bg-[#FAF7F2] p-5 sm:p-6"
+            className="mt-8 rounded-2xl border border-orange-200/80 bg-[#FFFDF9] p-5 sm:p-6"
           >
             <h2
               id="controller-info-title"
@@ -209,7 +209,7 @@ export default function LegalPage({ mode }: LegalPageProps) {
                 <dd className="mt-1 font-semibold text-navy-900">
                   <a
                     href="mailto:OneClickObra@gmail.com?subject=Privacidade%20e%20LGPD"
-                    className="text-[#EA580C] hover:underline"
+                    className="text-[#FF6B00] hover:underline"
                   >
                     OneClickObra@gmail.com
                   </a>

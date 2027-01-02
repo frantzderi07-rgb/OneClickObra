@@ -131,7 +131,7 @@ export default function PageHero({
             )}
 
             {resolvedSubtitle && (
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#5C4033] sm:text-base">
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#64748B] sm:text-base">
                 {resolvedSubtitle}
               </p>
             )}

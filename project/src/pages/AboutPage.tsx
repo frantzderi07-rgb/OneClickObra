@@ -350,7 +350,7 @@ export default function AboutPage() {
   };
 
   return (
-    <div className="min-h-screen animate-fade-in bg-[#F7F5F0] text-slate-900">
+    <div className="min-h-screen animate-fade-in bg-[#F5F2EB] text-slate-900">
       <PageHero
         section="about"
         badge="Sobre a OneClickObra"
@@ -362,7 +362,7 @@ export default function AboutPage() {
             <button
               type="button"
               onClick={() => navigate({ name: 'partners' })}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#D94E28] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#BF411F]"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#9E472A] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#9E472A]"
             >
               <span>Conheça nossos parceiros</span>
               <ArrowRight size={17} />
@@ -386,7 +386,7 @@ export default function AboutPage() {
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="purpose-title">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
-            <p className="text-sm font-bold uppercase tracking-wider text-[#D94E28]">
+            <p className="text-sm font-bold uppercase tracking-wider text-[#9E472A]">
               Nosso propósito
             </p>
             <h2 id="purpose-title" className="mt-2 section-title">
@@ -406,7 +406,7 @@ export default function AboutPage() {
                     onClick={() => setActivePrincipleIdx(idx)}
                     className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
                       active
-                        ? 'bg-[#D94E28] text-white shadow-sm'
+                        ? 'bg-[#9E472A] text-white shadow-sm'
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
@@ -421,7 +421,7 @@ export default function AboutPage() {
                 type="button"
                 onClick={prevPrinciple}
                 aria-label="Slide anterior"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-stone-200 bg-[#FFFDF9] text-slate-700 transition hover:border-[#D94E28] hover:text-[#D94E28]"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-stone-200 bg-[#FFFDF9] text-slate-700 transition hover:border-[#9E472A] hover:text-[#9E472A]"
               >
                 <ChevronLeft size={18} />
               </button>
@@ -429,7 +429,7 @@ export default function AboutPage() {
                 type="button"
                 onClick={nextPrinciple}
                 aria-label="Próximo slide"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-stone-200 bg-[#FFFDF9] text-slate-700 transition hover:border-[#D94E28] hover:text-[#D94E28]"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-stone-200 bg-[#FFFDF9] text-slate-700 transition hover:border-[#9E472A] hover:text-[#9E472A]"
               >
                 <ChevronRight size={18} />
               </button>
@@ -455,11 +455,11 @@ export default function AboutPage() {
                   <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-start">
                     <div className="max-w-3xl">
                       <div className="flex items-center gap-3">
-                        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#D94E28]/10 text-[#D94E28]">
+                        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#9E472A]/10 text-[#9E472A]">
                           <Icon size={24} />
                         </span>
                         <div>
-                          <span className="text-xs font-bold uppercase tracking-wider text-[#D94E28]">
+                          <span className="text-xs font-bold uppercase tracking-wider text-[#9E472A]">
                             {slide.tag}
                           </span>
                           <h3 className="font-display text-2xl font-extrabold text-navy-900">
@@ -479,8 +479,8 @@ export default function AboutPage() {
                       aria-expanded={isExpanded}
                       className={`inline-flex shrink-0 items-center gap-2 self-start rounded-full border px-5 py-2.5 text-sm font-semibold transition ${
                         isExpanded
-                          ? 'border-[#D94E28] bg-[#D94E28] text-white'
-                          : 'border-stone-300 bg-[#FAF7F2] text-slate-800 hover:border-[#D94E28] hover:text-[#D94E28]'
+                          ? 'border-[#9E472A] bg-[#9E472A] text-white'
+                          : 'border-stone-300 bg-[#FFFDF9] text-slate-800 hover:border-[#9E472A] hover:text-[#9E472A]'
                       }`}
                     >
                       <span>{isExpanded ? 'Ocultar detalhes' : 'Ler mais detalhes'}</span>
@@ -495,7 +495,7 @@ export default function AboutPage() {
 
                   {/* Painel expansível com conteúdo inspirador */}
                   {isExpanded && (
-                    <div className="mt-6 rounded-2xl border border-stone-200/90 bg-[#FAF7F2] p-5 sm:p-6 animate-fade-in">
+                    <div className="mt-6 rounded-2xl border border-stone-200/90 bg-[#FFFDF9] p-5 sm:p-6 animate-fade-in">
                       <h4 className="font-display text-lg font-bold text-navy-900">
                         {slide.detailsTitle}
                       </h4>
@@ -511,7 +511,7 @@ export default function AboutPage() {
                               className="rounded-xl border border-stone-200/80 bg-[#FFFDF9] p-4"
                             >
                               <p className="flex items-center gap-2 text-sm font-bold text-navy-900">
-                                <span className="h-2 w-2 rounded-full bg-[#D94E28]" />
+                                <span className="h-2 w-2 rounded-full bg-[#9E472A]" />
                                 {pillar.title}
                               </p>
                               <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
@@ -529,7 +529,7 @@ export default function AboutPage() {
           </div>
 
           {/* Barra inferior do slide com indicadores clicáveis */}
-          <div className="flex items-center justify-between border-t border-stone-200/80 bg-[#FAF7F2] px-6 py-3.5">
+          <div className="flex items-center justify-between border-t border-stone-200/80 bg-[#FFFDF9] px-6 py-3.5">
             <span className="text-xs font-semibold text-slate-500">
               {currentPrinciple.title} • {activePrincipleIdx + 1} de {PRINCIPLE_SLIDES.length}
             </span>
@@ -541,7 +541,7 @@ export default function AboutPage() {
                   aria-label={`Ir para ${item.title}`}
                   onClick={() => setActivePrincipleIdx(idx)}
                   className={`h-2.5 rounded-full transition-all ${
-                    activePrincipleIdx === idx ? 'w-8 bg-[#D94E28]' : 'w-2.5 bg-stone-300 hover:bg-stone-400'
+                    activePrincipleIdx === idx ? 'w-8 bg-[#9E472A]' : 'w-2.5 bg-stone-300 hover:bg-stone-400'
                   }`}
                 />
               ))}
@@ -554,7 +554,7 @@ export default function AboutPage() {
       <section className="bg-white px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="connection-steps-title">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-bold uppercase tracking-wider text-[#D94E28]">
+            <p className="text-sm font-bold uppercase tracking-wider text-[#9E472A]">
               Um setor conectado
             </p>
             <h2 id="connection-steps-title" className="mt-2 section-title">
@@ -578,16 +578,16 @@ export default function AboutPage() {
                   aria-pressed={isActive}
                   className={`group rounded-3xl border p-6 text-left transition duration-300 ${
                     isActive
-                      ? '-translate-y-1 border-[#D94E28] bg-[#FAF7F2] shadow-lg ring-2 ring-[#D94E28]/15'
-                      : 'border-stone-200/90 bg-[#F7F5F0]/70 shadow-sm hover:-translate-y-0.5 hover:border-[#D94E28]/50 hover:bg-[#FAF7F2]'
+                      ? '-translate-y-1 border-[#9E472A] bg-[#FFFDF9] shadow-lg ring-2 ring-[#9E472A]/15'
+                      : 'border-stone-200/90 bg-[#F5F2EB]/70 shadow-sm hover:-translate-y-0.5 hover:border-[#9E472A]/50 hover:bg-[#FFFDF9]'
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <span
                       className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-extrabold tracking-widest ${
                         isActive
-                          ? 'bg-[#D94E28] text-white'
-                          : 'bg-[#FFFDF9] text-[#D94E28] border border-stone-200'
+                          ? 'bg-[#9E472A] text-white'
+                          : 'bg-[#FFFDF9] text-[#9E472A] border border-stone-200'
                       }`}
                     >
                       PASSO {step.number}
@@ -595,8 +595,8 @@ export default function AboutPage() {
                     <span
                       className={`flex h-11 w-11 items-center justify-center rounded-xl transition ${
                         isActive
-                          ? 'bg-[#D94E28]/15 text-[#D94E28]'
-                          : 'bg-white text-slate-700 group-hover:text-[#D94E28]'
+                          ? 'bg-[#9E472A]/15 text-[#9E472A]'
+                          : 'bg-white text-slate-700 group-hover:text-[#9E472A]'
                       }`}
                     >
                       <Icon size={22} />
@@ -610,7 +610,7 @@ export default function AboutPage() {
 
                   <span
                     className={`mt-4 inline-flex items-center gap-1.5 text-xs font-bold ${
-                      isActive ? 'text-[#D94E28]' : 'text-slate-500 group-hover:text-[#D94E28]'
+                      isActive ? 'text-[#9E472A]' : 'text-slate-500 group-hover:text-[#9E472A]'
                     }`}
                   >
                     <span>{isActive ? 'Cenário selecionado' : 'Ver exemplo prático'}</span>
@@ -624,12 +624,12 @@ export default function AboutPage() {
           {/* Painel dinâmico do cenário prático */}
           <div
             key={currentStep.number}
-            className="mt-6 rounded-3xl border border-[#D94E28]/25 bg-gradient-to-br from-[#FAF7F2] to-[#FFFDF9] p-6 shadow-sm sm:p-8 animate-fade-in"
+            className="mt-6 rounded-3xl border border-[#9E472A]/25 bg-gradient-to-br from-[#FFFDF9] to-[#FFFDF9] p-6 shadow-sm sm:p-8 animate-fade-in"
           >
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
               <div className="max-w-3xl">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="rounded-full bg-[#D94E28] px-3 py-1 text-xs font-bold text-white">
+                  <span className="rounded-full bg-[#9E472A] px-3 py-1 text-xs font-bold text-white">
                     Exemplo Passo {currentStep.number}
                   </span>
                   <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -654,7 +654,7 @@ export default function AboutPage() {
                     )
                   }
                   aria-label="Passo anterior"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-stone-300 bg-white text-slate-700 transition hover:border-[#D94E28] hover:text-[#D94E28]"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-stone-300 bg-white text-slate-700 transition hover:border-[#9E472A] hover:text-[#9E472A]"
                 >
                   <ChevronLeft size={18} />
                 </button>
@@ -680,12 +680,12 @@ export default function AboutPage() {
         <div className="relative overflow-hidden rounded-3xl border border-stone-200 bg-[#FFFDF9] p-6 shadow-sm sm:p-10">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#D94E28]/10 blur-3xl"
+            className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#9E472A]/10 blur-3xl"
           />
 
           <div className="relative grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#D94E28]/25 bg-[#D94E28]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#D94E28]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#9E472A]/25 bg-[#9E472A]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#9E472A]">
                 <Sparkles size={14} />
                 <span>Gestão &amp; Administração</span>
               </div>
@@ -709,13 +709,13 @@ export default function AboutPage() {
               </p>
 
               <div className="mt-6 flex flex-wrap gap-2.5 text-xs font-semibold text-slate-700">
-                <span className="rounded-full border border-stone-200 bg-[#FAF7F2] px-3.5 py-1.5">
+                <span className="rounded-full border border-stone-200 bg-[#FFFDF9] px-3.5 py-1.5">
                   Idealização &amp; Sistemas: Frantz Derifond
                 </span>
-                <span className="rounded-full border border-stone-200 bg-[#FAF7F2] px-3.5 py-1.5">
+                <span className="rounded-full border border-stone-200 bg-[#FFFDF9] px-3.5 py-1.5">
                   Foco no canteiro real
                 </span>
-                <span className="rounded-full border border-stone-200 bg-[#FAF7F2] px-3.5 py-1.5">
+                <span className="rounded-full border border-stone-200 bg-[#FFFDF9] px-3.5 py-1.5">
                   Inovação com transparência
                 </span>
               </div>
@@ -723,13 +723,13 @@ export default function AboutPage() {
 
             <div className="lg:col-span-5">
               <div className="rounded-3xl border border-stone-200 bg-gradient-to-br from-slate-900 via-slate-900 to-zinc-900 p-6 text-white shadow-lg sm:p-8">
-                <Quote size={28} className="text-[#D94E28]" />
+                <Quote size={28} className="text-[#9E472A]" />
                 <p className="mt-4 font-display text-lg font-semibold leading-relaxed text-slate-100">
                   &ldquo;Quando unimos tecnologia descomplicada ao respeito por quem coloca a mão na
                   massa, toda a obra ganha em qualidade, prazo e dignidade.&rdquo;
                 </p>
                 <div className="mt-6 flex items-center gap-3.5 border-t border-white/10 pt-5">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#D94E28] font-display text-sm font-extrabold text-white">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#9E472A] font-display text-sm font-extrabold text-white">
                     FD
                   </span>
                   <div>
@@ -747,7 +747,7 @@ export default function AboutPage() {
 
       {/* 3. Cards Clicáveis com Modal + 4B. Bloco de Privacidade (LGPD) + 5. Banner Interativo de Parcerias */}
       <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
-        <div className="grid gap-4 rounded-3xl border border-stone-200/80 bg-[#F3EDE2]/70 p-5 sm:grid-cols-3 sm:p-7">
+        <div className="grid gap-4 rounded-3xl border border-stone-200/80 bg-[#F5F2EB]/70 p-5 sm:grid-cols-3 sm:p-7">
           {TRUST_CARDS.map((card) => {
             const Icon = card.icon;
             return (
@@ -755,10 +755,10 @@ export default function AboutPage() {
                 key={card.id}
                 type="button"
                 onClick={() => setActiveTrustModal(card)}
-                className="group flex flex-col justify-between rounded-2xl border border-stone-200/80 bg-[#FFFDF9] p-5 text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#D94E28]/60 hover:shadow-md"
+                className="group flex flex-col justify-between rounded-2xl border border-stone-200/80 bg-[#FFFDF9] p-5 text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#9E472A]/60 hover:shadow-md"
               >
                 <div className="flex items-start gap-3.5">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#D94E28]/10 text-[#D94E28] transition group-hover:bg-[#D94E28] group-hover:text-white">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#9E472A]/10 text-[#9E472A] transition group-hover:bg-[#9E472A] group-hover:text-white">
                     <Icon size={21} />
                   </span>
                   <div>
@@ -769,7 +769,7 @@ export default function AboutPage() {
                   </div>
                 </div>
 
-                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#D94E28]">
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#9E472A]">
                   <span>Clique para saber mais</span>
                   <ArrowUpRight
                     size={14}
@@ -787,7 +787,7 @@ export default function AboutPage() {
           aria-labelledby="lgpd-title"
         >
           <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#D94E28]/10 text-[#D94E28]">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#9E472A]/10 text-[#9E472A]">
               <LockKeyhole size={23} />
             </span>
 
@@ -796,7 +796,7 @@ export default function AboutPage() {
                 <h2 id="lgpd-title" className="font-display text-xl font-bold text-navy-900">
                   Privacidade e proteção de dados (LGPD)
                 </h2>
-                <span className="rounded-full border border-stone-200 bg-[#FAF7F2] px-3 py-1 text-[11px] font-bold text-slate-600">
+                <span className="rounded-full border border-stone-200 bg-[#FFFDF9] px-3 py-1 text-[11px] font-bold text-slate-600">
                   Lei nº 13.709/2018
                 </span>
               </div>
@@ -807,7 +807,7 @@ export default function AboutPage() {
                 seus participantes com segurança. Para solicitar informações ou exercer seus
                 direitos como titular, fale pelo e-mail{' '}
                 <a
-                  className="font-semibold text-[#D94E28] hover:underline"
+                  className="font-semibold text-[#9E472A] hover:underline"
                   href="mailto:OneClickObra@gmail.com?subject=Privacidade%20e%20dados%20pessoais"
                 >
                   OneClickObra@gmail.com
@@ -819,7 +819,7 @@ export default function AboutPage() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-[#FAF7F2] px-4 py-2 text-xs font-bold text-slate-800 transition hover:border-[#D94E28] hover:text-[#D94E28]"
+                  className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-[#FFFDF9] px-4 py-2 text-xs font-bold text-slate-800 transition hover:border-[#9E472A] hover:text-[#9E472A]"
                 >
                   {emailCopied ? (
                     <>
@@ -838,7 +838,7 @@ export default function AboutPage() {
                   type="button"
                   onClick={() => setShowLgpdRights((prev) => !prev)}
                   aria-expanded={showLgpdRights}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#D94E28]/30 bg-[#D94E28]/10 px-4 py-2 text-xs font-bold text-[#D94E28] transition hover:bg-[#D94E28] hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#9E472A]/30 bg-[#9E472A]/10 px-4 py-2 text-xs font-bold text-[#9E472A] transition hover:bg-[#9E472A] hover:text-white"
                 >
                   <FileCheck2 size={14} />
                   <span>
@@ -848,13 +848,13 @@ export default function AboutPage() {
               </div>
 
               {showLgpdRights && (
-                <div className="mt-5 grid gap-3 rounded-2xl border border-stone-200 bg-[#FAF7F2] p-4 sm:grid-cols-2 sm:p-5 animate-fade-in">
+                <div className="mt-5 grid gap-3 rounded-2xl border border-stone-200 bg-[#FFFDF9] p-4 sm:grid-cols-2 sm:p-5 animate-fade-in">
                   {LGPD_RIGHTS.map((right) => (
                     <div
                       key={right.title}
                       className="rounded-xl border border-stone-200/80 bg-[#FFFDF9] p-3.5"
                     >
-                      <h3 className="text-xs font-bold uppercase tracking-wider text-[#D94E28]">
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-[#9E472A]">
                         {right.title}
                       </h3>
                       <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
@@ -869,10 +869,10 @@ export default function AboutPage() {
         </section>
 
         {/* Banner de Parcerias Interativo */}
-        <div className="mt-10 rounded-3xl border border-stone-200 bg-gradient-to-br from-[#FFFDF9] via-[#FAF7F2] to-[#F3EDE2] p-6 shadow-sm sm:p-9">
+        <div className="mt-10 rounded-3xl border border-stone-200 bg-gradient-to-br from-[#FFFDF9] via-[#FFFDF9] to-[#F5F2EB] p-6 shadow-sm sm:p-9">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
-              <div className="flex items-center gap-2 text-[#D94E28]">
+              <div className="flex items-center gap-2 text-[#9E472A]">
                 <Handshake size={20} />
                 <span className="text-xs font-bold uppercase tracking-wider">
                   Parcerias Estratégicas
@@ -898,8 +898,8 @@ export default function AboutPage() {
                       onClick={() => setSelectedPartnerCategory(profile.id)}
                       className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition ${
                         active
-                          ? 'border-[#D94E28] bg-[#D94E28] text-white shadow-sm'
-                          : 'border-stone-300 bg-white text-slate-700 hover:border-[#D94E28]/60 hover:text-[#D94E28]'
+                          ? 'border-[#9E472A] bg-[#9E472A] text-white shadow-sm'
+                          : 'border-stone-300 bg-white text-slate-700 hover:border-[#9E472A]/60 hover:text-[#9E472A]'
                       }`}
                     >
                       <Icon size={14} />
@@ -918,7 +918,7 @@ export default function AboutPage() {
               <button
                 type="button"
                 onClick={() => setPartnerModalOpen(true)}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#D94E28] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#BF411F]"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#9E472A] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#9E472A]"
               >
                 <Handshake size={18} />
                 <span>Solicitar Parceria</span>
@@ -926,7 +926,7 @@ export default function AboutPage() {
               <button
                 type="button"
                 onClick={() => navigate({ name: 'partners' })}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-stone-300 bg-white px-6 py-2.5 text-xs font-bold text-slate-800 transition hover:border-[#D94E28] hover:text-[#D94E28]"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-stone-300 bg-white px-6 py-2.5 text-xs font-bold text-slate-800 transition hover:border-[#9E472A] hover:text-[#9E472A]"
               >
                 <span>Ver planos e cotas</span>
                 <ArrowRight size={15} />
@@ -954,7 +954,7 @@ export default function AboutPage() {
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D94E28]/10 px-3 py-1 text-xs font-bold text-[#D94E28]">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#9E472A]/10 px-3 py-1 text-xs font-bold text-[#9E472A]">
                   <activeTrustModal.icon size={14} />
                   <span>{activeTrustModal.modalTag}</span>
                 </span>
@@ -970,7 +970,7 @@ export default function AboutPage() {
                 type="button"
                 onClick={() => setActiveTrustModal(null)}
                 aria-label="Fechar janela"
-                className="rounded-xl p-2 text-slate-400 transition hover:bg-[#F3EDE2] hover:text-slate-700"
+                className="rounded-xl p-2 text-slate-400 transition hover:bg-[#F5F2EB] hover:text-slate-700"
               >
                 <X size={20} />
               </button>
@@ -982,13 +982,13 @@ export default function AboutPage() {
               ))}
             </div>
 
-            <div className="mt-5 space-y-2 rounded-2xl border border-stone-200 bg-[#FAF7F2] p-4">
+            <div className="mt-5 space-y-2 rounded-2xl border border-stone-200 bg-[#FFFDF9] p-4">
               <p className="text-xs font-bold uppercase tracking-wider text-slate-700">
                 Principais benefícios
               </p>
               {activeTrustModal.highlights.map((item) => (
                 <div key={item} className="flex items-start gap-2 text-xs leading-relaxed text-slate-700 sm:text-sm">
-                  <Check size={15} className="mt-0.5 shrink-0 text-[#D94E28]" />
+                  <Check size={15} className="mt-0.5 shrink-0 text-[#9E472A]" />
                   <span>{item}</span>
                 </div>
               ))}
@@ -1002,7 +1002,7 @@ export default function AboutPage() {
                     setActiveTrustModal(null);
                     navigate({ name: 'learn' });
                   }}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#D94E28] px-5 py-2 text-sm font-semibold text-[#D94E28] transition hover:bg-[#D94E28]/10"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#9E472A] px-5 py-2 text-sm font-semibold text-[#9E472A] transition hover:bg-[#9E472A]/10"
                 >
                   <BookOpenCheck size={16} />
                   <span>{activeTrustModal.ctaLabel}</span>
@@ -1011,7 +1011,7 @@ export default function AboutPage() {
               <button
                 type="button"
                 onClick={() => setActiveTrustModal(null)}
-                className="rounded-full bg-[#D94E28] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#BF411F]"
+                className="rounded-full bg-[#9E472A] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#9E472A]"
               >
                 Entendi
               </button>

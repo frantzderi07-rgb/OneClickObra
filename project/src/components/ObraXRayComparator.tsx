@@ -97,7 +97,7 @@ export default function ObraXRayComparator() {
           >
             Antes vs. Depois com a OneClickObra
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#5C4033] sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-[#64748B] sm:text-base">
             Arraste a barra divisória para comparar o risco do improviso com a segurança de uma obra
             planejada e clique em qualquer recurso para abrir em 1 toque.
           </p>
@@ -122,7 +122,7 @@ export default function ObraXRayComparator() {
                     key={title}
                     type="button"
                     onClick={() => navigate(target)}
-                    className="relative z-20 group flex w-full items-center justify-between gap-3 rounded-2xl border border-[#5C4033] bg-[#243E39] p-3.5 text-left transition hover:border-[#B88A44] hover:bg-[#2A4943]"
+                    className="relative z-20 group flex w-full items-center justify-between gap-3 rounded-2xl border border-[#64748B] bg-[#1B302C] p-3.5 text-left transition hover:border-[#B88A44] hover:bg-[#1B302C]"
                   >
                     <div className="flex items-start gap-3">
                       <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#9E472A] text-[#F5F2EB]">
@@ -147,10 +147,10 @@ export default function ObraXRayComparator() {
           <div
             aria-hidden={splitPercent < 10}
             style={{ clipPath: `inset(0 ${100 - splitPercent}% 0 0)` }}
-            className="pointer-events-none absolute inset-0 z-20 min-h-[430px] bg-[#EDE7DC] p-6 text-[#1E1E1E] sm:min-h-[400px] sm:p-10"
+            className="pointer-events-none absolute inset-0 z-20 min-h-[430px] bg-[#F5F2EB] p-6 text-[#1E1E1E] sm:min-h-[400px] sm:p-10"
           >
             <div className="max-w-md lg:max-w-lg">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#5C4033]/30 bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#5C4033]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#64748B]/30 bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#64748B]">
                 <AlertTriangle size={14} className="text-[#9E472A]" />
                 Sem Método
               </span>
@@ -164,12 +164,12 @@ export default function ObraXRayComparator() {
                     key={title}
                     className="flex items-start gap-3 rounded-2xl border border-[#D6CFC7] bg-white/90 p-3.5"
                   >
-                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#D6CFC7]/60 text-[#5C4033]">
+                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#D6CFC7]/60 text-[#64748B]">
                       <Icon size={17} />
                     </span>
                     <div>
                       <p className="text-sm font-bold text-[#1E1E1E]">{title}</p>
-                      <p className="mt-0.5 text-xs leading-snug text-[#5C4033]">{detail}</p>
+                      <p className="mt-0.5 text-xs leading-snug text-[#64748B]">{detail}</p>
                     </div>
                   </div>
                 ))}
@@ -215,7 +215,7 @@ export default function ObraXRayComparator() {
               </span>
               <ArrowRight
                 size={15}
-                className="shrink-0 text-[#5C4033] transition group-hover:translate-x-0.5 group-hover:text-[#9E472A]"
+                className="shrink-0 text-[#64748B] transition group-hover:translate-x-0.5 group-hover:text-[#9E472A]"
               />
             </button>
           ))}

@@ -37,7 +37,7 @@ export default function RegisterPage() {
               <CheckCircle2 size={28} />
             </span>
             <h2 className="mt-4 text-2xl font-extrabold text-[#1B302C]">Você já está conectado</h2>
-            <p className="mt-2 text-sm text-[#5C4033]">
+            <p className="mt-2 text-sm text-[#64748B]">
               Acesse seu painel para editar seu perfil, portfólio, vagas e assinatura.
             </p>
             <button
@@ -58,7 +58,7 @@ export default function RegisterPage() {
                     <Users size={24} />
                   </span>
                   <h2 className="mt-4 text-xl font-bold text-[#1B302C]">Sou Profissional</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#5C4033]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
                     Pedreiros, eletricistas, encanadores, pintores, engenheiros e arquitetos que
                     querem mostrar seu trabalho e fechar obras direto no WhatsApp.
                   </p>
@@ -78,7 +78,7 @@ export default function RegisterPage() {
                     <Briefcase size={24} />
                   </span>
                   <h2 className="mt-4 text-xl font-bold text-[#1B302C]">Quero Contratar</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#5C4033]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
                     Clientes pessoa física que desejam reformar ou construir com clareza,
                     comparando profissionais verificados da sua cidade.
                   </p>
@@ -86,7 +86,7 @@ export default function RegisterPage() {
                 <button
                   type="button"
                   onClick={() => openModal('signup', 'client')}
-                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1B302C] px-5 py-3 text-sm font-semibold text-[#F5F2EB] transition hover:bg-[#27433E]"
+                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1B302C] px-5 py-3 text-sm font-semibold text-[#F5F2EB] transition hover:bg-[#1B302C]"
                 >
                   Cadastrar Cliente <ArrowRight size={16} />
                 </button>
@@ -94,11 +94,11 @@ export default function RegisterPage() {
 
               <article className="flex flex-col justify-between rounded-3xl border border-[#D6CFC7] bg-white p-6 shadow-sm">
                 <div>
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#B88A44]/20 text-[#5C4033]">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#B88A44]/20 text-[#64748B]">
                     <Building2 size={24} />
                   </span>
                   <h2 className="mt-4 text-xl font-bold text-[#1B302C]">Sou Empresa</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#5C4033]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
                     Construtoras, lojas e empresas que buscam divulgar vagas, contratar equipes e
                     receber propostas organizadas.
                   </p>
@@ -113,7 +113,7 @@ export default function RegisterPage() {
               </article>
             </div>
 
-            <p className="mt-8 text-center text-sm text-[#5C4033]">
+            <p className="mt-8 text-center text-sm text-[#64748B]">
               Já possui uma conta?{' '}
               <button
                 type="button"

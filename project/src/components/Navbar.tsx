@@ -95,7 +95,7 @@ export default function Navbar({ currentRoute, activeSlideIndex = 1, onNavigate 
           width: 100%;
           height: 26px;
           padding-left: 16px;
-          background-color: #faf8f5;
+          background-color: #FFFDF9;
           border-bottom: 1px solid rgba(30, 41, 35, 0.06);
           overflow: hidden;
           display: flex;
@@ -154,11 +154,11 @@ export default function Navbar({ currentRoute, activeSlideIndex = 1, onNavigate 
         }
         .oco-nav-link:hover {
           background-color: #f3f4f6;
-          color: #a34d28;
+          color: #9E472A;
         }
         .oco-nav-link.active {
-          background-color: #f6ebe4;
-          color: #a34d28;
+          background-color: #F5F2EB;
+          color: #9E472A;
           font-weight: 700;
         }
         .oco-right-actions {
@@ -173,18 +173,18 @@ export default function Navbar({ currentRoute, activeSlideIndex = 1, onNavigate 
           gap: 6px;
           background: none;
           border: none;
-          color: #1e2923;
+          color: #1B302C;
           font-weight: 600;
           font-size: 0.9rem;
           padding: 8px 12px;
           cursor: pointer;
         }
-        .oco-btn-entrar:hover { color: #a34d28; }
+        .oco-btn-entrar:hover { color: #9E472A; }
         .oco-btn-pro {
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          background-color: #a34d28;
+          background-color: #9E472A;
           color: #fff;
           border: none;
           padding: 8px 16px;
@@ -197,7 +197,7 @@ export default function Navbar({ currentRoute, activeSlideIndex = 1, onNavigate 
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          background-color: #1e2923;
+          background-color: #1B302C;
           color: #fff;
           border: none;
           padding: 8px 16px;
@@ -214,7 +214,7 @@ export default function Navbar({ currentRoute, activeSlideIndex = 1, onNavigate 
           padding: 8px 12px;
           font-size: 1.1rem;
           cursor: pointer;
-          color: #1e2923;
+          color: #1B302C;
         }
         .oco-mobile-drawer {
           display: none;

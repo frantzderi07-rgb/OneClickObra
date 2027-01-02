@@ -302,11 +302,11 @@ export default function AuthModal({
         {proCheckoutFlow && (
           <div className="border-b border-orange-200 bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 px-6 py-4 pr-12 sm:px-8">
             <div className="flex items-start gap-3">
-              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-[#D94E28] text-white shadow-sm">
+              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-[#9E472A] text-white shadow-sm">
                 <Crown size={18} />
               </span>
               <p className="text-xs font-semibold leading-relaxed text-slate-800 sm:text-sm">
-                <strong className="text-[#D94E28]">Assinatura OneClickObra PRO</strong> — Crie sua
+                <strong className="text-[#9E472A]">Assinatura OneClickObra PRO</strong> — Crie sua
                 conta rápida para liberar orçamentos ilimitados, sem marca d&apos;água e com sua
                 logo no PDF.
               </p>
@@ -476,7 +476,7 @@ export default function AuthModal({
                       onClose();
                       navigate({ name: 'terms' });
                     }}
-                    className="font-semibold text-[#D94E28] underline underline-offset-2 hover:text-[#BF411F]"
+                    className="font-semibold text-[#9E472A] underline underline-offset-2 hover:text-[#9E472A]"
                   >
                     Termos de Uso
                   </button>{' '}
@@ -487,7 +487,7 @@ export default function AuthModal({
                       onClose();
                       navigate({ name: 'privacy' });
                     }}
-                    className="font-semibold text-[#D94E28] underline underline-offset-2 hover:text-[#BF411F]"
+                    className="font-semibold text-[#9E472A] underline underline-offset-2 hover:text-[#9E472A]"
                   >
                     Política de Privacidade (LGPD)
                   </button>
@@ -504,7 +504,7 @@ export default function AuthModal({
                 {pendingCheckoutUserId && (
                   <a
                     href={buildProCheckoutUrl(pendingCheckoutUserId)}
-                    className="mt-3 inline-flex w-full items-center justify-center rounded-xl bg-[#D94E28] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#BF411F]"
+                    className="mt-3 inline-flex w-full items-center justify-center rounded-xl bg-[#9E472A] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#9E472A]"
                   >
                     Ir para o Pagamento PRO →
                   </a>
@@ -516,7 +516,7 @@ export default function AuthModal({
               disabled={loading}
               className={
                 proCheckoutFlow
-                  ? 'inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#D94E28] px-5 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#BF411F] disabled:opacity-60'
+                  ? 'inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#9E472A] px-5 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#9E472A] disabled:opacity-60'
                   : 'btn-primary w-full'
               }
             >

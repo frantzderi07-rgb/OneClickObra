@@ -70,7 +70,7 @@ export default function Header() {
                 <button
                   type="button"
                   onClick={() => void signOut()}
-                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-[#5C4033] transition hover:text-[#9E472A]"
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-[#64748B] transition hover:text-[#9E472A]"
                 >
                   <LogOut size={16} /> Sair
                 </button>
@@ -94,7 +94,7 @@ export default function Header() {
                 <button
                   type="button"
                   onClick={() => openAuth('signup', 'client')}
-                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#1B302C] px-4 py-2 text-sm font-semibold text-[#F5F2EB] shadow-sm transition hover:bg-[#27433E]"
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#1B302C] px-4 py-2 text-sm font-semibold text-[#F5F2EB] shadow-sm transition hover:bg-[#1B302C]"
                 >
                   <Briefcase size={15} /> Contratar
                 </button>
@@ -115,7 +115,7 @@ export default function Header() {
 
         {mobileOpen && (
           <div className="border-t border-[#D6CFC7] bg-white px-4 py-4 shadow-lg lg:hidden">
-            <div className="mb-3 overflow-hidden rounded-full bg-[#F5F2EB] px-3 py-2 text-center text-xs font-semibold text-[#5C4033]">
+            <div className="mb-3 overflow-hidden rounded-full bg-[#F5F2EB] px-3 py-2 text-center text-xs font-semibold text-[#64748B]">
               Quem entende de obra, encontra na OneClickObra.
             </div>
             <div className="flex flex-col gap-2">
@@ -134,7 +134,7 @@ export default function Header() {
                       void signOut();
                       setMobileOpen(false);
                     }}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#D6CFC7] px-4 py-2.5 text-sm font-semibold text-[#5C4033]"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#D6CFC7] px-4 py-2.5 text-sm font-semibold text-[#64748B]"
                   >
                     <LogOut size={17} /> Sair
                   </button>

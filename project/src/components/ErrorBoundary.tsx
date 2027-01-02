@@ -31,7 +31,7 @@ export class ErrorBoundary extends Component<Props, State> {
   render(): ReactNode {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center bg-[#F7F5F0] text-slate-900 p-6">
+        <div className="min-h-screen flex items-center justify-center bg-[#F5F2EB] text-slate-900 p-6">
           <div className="max-w-md text-center rounded-2xl border border-stone-200 bg-[#FFFDF9] p-8 shadow-sm">
             <h2 className="text-xl font-bold text-navy-900 mb-2">Ops, algo deu errado.</h2>
             <p className="text-sm text-slate-600 mb-6">{this.state.errorMessage}</p>

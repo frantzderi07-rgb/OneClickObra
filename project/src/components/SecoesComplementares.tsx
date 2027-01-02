@@ -29,7 +29,7 @@ export function SecoesComplementares() {
     <div className="w-full space-y-16 py-10">
       {/* Números de Confiança */}
       <section className="max-w-5xl mx-auto px-4">
-        <div className="rounded-2xl border border-[#5C4033]/40 bg-[#1B302C] text-[#F5F2EB] p-6 shadow-md grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+        <div className="rounded-2xl border border-[#64748B]/40 bg-[#1B302C] text-[#F5F2EB] p-6 shadow-md grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
           <div>
             <p className="text-3xl font-extrabold text-[#B88A44]">1.200+</p>
             <p className="text-sm text-[#F5F2EB]/80 mt-1">Profissionais</p>
@@ -74,7 +74,7 @@ export function SecoesComplementares() {
                   <p className="font-semibold text-sm text-[#1B302C]">
                     {dep.nome}
                   </p>
-                  <p className="text-xs text-[#5C4033]">{dep.cargo}</p>
+                  <p className="text-xs text-[#64748B]">{dep.cargo}</p>
                 </div>
               </div>
             </div>

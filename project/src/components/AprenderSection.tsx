@@ -38,8 +38,8 @@ export default function AprenderSection() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="aprender-title">
       <div className="mx-auto max-w-3xl text-center">
-        <p className="text-xs font-extrabold uppercase tracking-widest text-[#A34D28]">Aprender e se preparar</p>
-        <h2 id="aprender-title" className="mt-2 text-3xl font-extrabold text-[#1E2923]">Produtos oficiais OneClickObra</h2>
+        <p className="text-xs font-extrabold uppercase tracking-widest text-[#9E472A]">Aprender e se preparar</p>
+        <h2 id="aprender-title" className="mt-2 text-3xl font-extrabold text-[#1B302C]">Produtos oficiais OneClickObra</h2>
         <p className="mt-3 text-sm text-slate-600">
           Materiais práticos para contratar, calcular, conferir e entregar obras com mais segurança.
         </p>
@@ -51,7 +51,7 @@ export default function AprenderSection() {
           const url = index === 0 ? contratoUrl : index === 1 ? guiaUrl : planilhaUrl;
           return (
             <article key={product.title} className="flex flex-col rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-50 text-[#A34D28]">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-50 text-[#9E472A]">
                 <Icon size={24} />
               </div>
               <h3 className="mt-5 min-h-[56px] font-display text-lg font-extrabold text-navy-900">{product.title}</h3>
@@ -61,12 +61,12 @@ export default function AprenderSection() {
                   <li key={highlight} className="text-xs font-semibold text-slate-700">✓ {highlight}</li>
                 ))}
               </ul>
-              <strong className="mt-5 text-2xl font-extrabold text-[#A34D28]">{product.price}</strong>
+              <strong className="mt-5 text-2xl font-extrabold text-[#9E472A]">{product.price}</strong>
               <a
                 href={safeCheckoutUrl(url, product.title)}
                 target={url ? '_blank' : undefined}
                 rel={url ? 'noopener noreferrer' : undefined}
-                className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-[#A34D28] px-5 py-3 text-sm font-bold text-white"
+                className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-[#FF6B00] px-5 py-3 text-sm font-bold text-white"
               >
                 Comprar agora <ExternalLink size={16} />
               </a>
@@ -75,7 +75,7 @@ export default function AprenderSection() {
         })}
       </div>
 
-      <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-3xl bg-[#1E2923] p-6 text-white sm:flex-row sm:items-center">
+      <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-3xl bg-[#1B302C] p-6 text-white sm:flex-row sm:items-center">
         <div>
           <p className="text-xs font-extrabold uppercase tracking-widest text-orange-300">Plano Orçamento PRO</p>
           <h3 className="mt-2 text-xl font-extrabold">Ativar Plano Orçamento PRO</h3>

@@ -71,7 +71,7 @@ export default function LiveBlueprintCanvas({ onOpenSignup }: LiveBlueprintCanva
       <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:py-16 lg:px-8">
         {/* Coluna Esquerda: Headline Executiva & CTAs */}
         <div className="lg:col-span-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#B88A44]/50 bg-white px-4 py-1.5 text-xs font-semibold text-[#5C4033] shadow-sm">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#B88A44]/50 bg-white px-4 py-1.5 text-xs font-semibold text-[#64748B] shadow-sm">
             <Compass size={15} className="text-[#9E472A]" />
             <span>Planta Baixa Viva • Engenharia de Precisão</span>
           </div>
@@ -81,7 +81,7 @@ export default function LiveBlueprintCanvas({ onOpenSignup }: LiveBlueprintCanva
             <span className="text-[#9E472A]">engenharia de precisão.</span>
           </h1>
 
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5C4033] sm:text-lg">
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#64748B] sm:text-lg">
             Da escolha do profissional ao contrato blindado e orçamento exato: tudo conectado
             antes mesmo do primeiro tijolo.
           </p>
@@ -100,7 +100,7 @@ export default function LiveBlueprintCanvas({ onOpenSignup }: LiveBlueprintCanva
             <button
               type="button"
               onClick={() => onOpenSignup('client')}
-              className="inline-flex items-center gap-2 rounded-full bg-[#1B302C] px-6 py-3.5 text-sm font-semibold text-[#F5F2EB] shadow-md transition hover:bg-[#27433E] active:scale-[0.98]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#1B302C] px-6 py-3.5 text-sm font-semibold text-[#F5F2EB] shadow-md transition hover:bg-[#1B302C] active:scale-[0.98]"
             >
               <Briefcase size={17} />
               <span>Quero Contratar</span>
@@ -109,7 +109,7 @@ export default function LiveBlueprintCanvas({ onOpenSignup }: LiveBlueprintCanva
 
           {/* Indicador das 4 camadas da planta baixa traçadas com o scroll */}
           <div className="mt-8 rounded-2xl border border-[#D6CFC7] bg-white/90 p-4 shadow-sm backdrop-blur-sm">
-            <div className="mb-2.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#5C4033]">
+            <div className="mb-2.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
               <span className="inline-flex items-center gap-1.5">
                 <Layers size={13} className="text-[#B88A44]" />
                 Evolução do Projeto
@@ -126,7 +126,7 @@ export default function LiveBlueprintCanvas({ onOpenSignup }: LiveBlueprintCanva
                     className={`rounded-lg border px-2.5 py-1.5 text-center text-[11px] font-semibold transition-all duration-300 ${
                       active
                         ? 'border-[#1B302C] bg-[#1B302C] text-[#F5F2EB]'
-                        : 'border-[#D6CFC7] bg-[#F5F2EB] text-[#5C4033]'
+                        : 'border-[#D6CFC7] bg-[#F5F2EB] text-[#64748B]'
                     }`}
                   >
                     {stage.label}
@@ -173,7 +173,7 @@ export default function LiveBlueprintCanvas({ onOpenSignup }: LiveBlueprintCanva
                   y="300"
                   width="544"
                   height="96"
-                  stroke="#5C4033"
+                  stroke="#64748B"
                   strokeWidth="1.5"
                   strokeDasharray="6 4"
                   className="oco-bp-draw"
@@ -195,7 +195,7 @@ export default function LiveBlueprintCanvas({ onOpenSignup }: LiveBlueprintCanva
                       y="386"
                       width="20"
                       height="16"
-                      stroke="#5C4033"
+                      stroke="#64748B"
                       strokeWidth="1.4"
                       fill="rgba(245,242,235,0.45)"
                     />
@@ -239,7 +239,7 @@ export default function LiveBlueprintCanvas({ onOpenSignup }: LiveBlueprintCanva
                 {/* Pergolado frontal em madeira */}
                 <path
                   d="M110 218 H320 M110 226 H320"
-                  stroke="#5C4033"
+                  stroke="#64748B"
                   strokeWidth="2"
                   className="oco-bp-draw"
                 />
@@ -276,9 +276,9 @@ export default function LiveBlueprintCanvas({ onOpenSignup }: LiveBlueprintCanva
 
               {/* Camada 4: Cotas de Acabamento e precisão */}
               <g style={{ opacity: layerOpacity(0.6, 0.95) }} className="transition-opacity duration-500">
-                <line x1="78" y1="54" x2="560" y2="54" stroke="#5C4033" strokeWidth="1.2" />
-                <line x1="78" y1="48" x2="78" y2="60" stroke="#5C4033" strokeWidth="1.4" />
-                <line x1="560" y1="48" x2="560" y2="60" stroke="#5C4033" strokeWidth="1.4" />
+                <line x1="78" y1="54" x2="560" y2="54" stroke="#64748B" strokeWidth="1.2" />
+                <line x1="78" y1="48" x2="78" y2="60" stroke="#64748B" strokeWidth="1.4" />
+                <line x1="560" y1="48" x2="560" y2="60" stroke="#64748B" strokeWidth="1.4" />
                 <rect x="275" y="42" width="90" height="20" rx="4" fill="#FFFFFF" stroke="#D6CFC7" />
                 <text
                   x="320"

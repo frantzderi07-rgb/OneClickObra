@@ -95,7 +95,7 @@ export default function Faq3DAndWhy() {
               </div>
             </div>
             <h3 className="mt-5 text-xl font-bold text-[#1B302C]">{FAQS[active][0]}</h3>
-            <p className="mt-3 min-h-20 text-sm leading-relaxed text-[#5C4033] sm:text-base">{FAQS[active][1]}</p>
+            <p className="mt-3 min-h-20 text-sm leading-relaxed text-[#64748B] sm:text-base">{FAQS[active][1]}</p>
             <button type="button" onClick={(event) => { event.stopPropagation(); navigate({ name: 'contact' }); }} className="mt-4 text-sm font-bold text-[#9E472A] hover:underline">
               Ainda tenho outra dúvida
             </button>

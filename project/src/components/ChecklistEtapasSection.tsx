@@ -204,7 +204,7 @@ function buildPrintableReportHtml(params: {
     }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      color: #0f172a;
+      color: #1B302C;
       background: #ffffff;
       margin: 0;
       padding: 0;
@@ -236,10 +236,10 @@ function buildPrintableReportHtml(params: {
       font-size: 18px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      color: #0f172a;
+      color: #1B302C;
     }
     .brand-accent {
-      color: #ea580c;
+      color: #FF6B00;
     }
     .brand-sub {
       margin: 2px 0 0;
@@ -256,7 +256,7 @@ function buildPrintableReportHtml(params: {
       height: 58px;
       border: 1.5px dashed #cbd5e1;
       border-radius: 10px;
-      background: #faf7f2;
+      background: #FFFDF9;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -278,7 +278,7 @@ function buildPrintableReportHtml(params: {
       margin: 2px 0 0;
       font-size: 17px;
       font-weight: 800;
-      color: #0f172a;
+      color: #1B302C;
     }
     .pro-doc-meta,
     .free-doc-meta {
@@ -286,7 +286,7 @@ function buildPrintableReportHtml(params: {
     }
     .doc-tag-pro {
       display: inline-block;
-      background: #0f172a;
+      background: #1B302C;
       color: #ffffff;
       font-size: 10px;
       font-weight: 700;
@@ -303,7 +303,7 @@ function buildPrintableReportHtml(params: {
       margin: 0 0 14px;
       font-size: 20px;
       font-weight: 800;
-      color: #0f172a;
+      color: #1B302C;
     }
     .info-grid {
       display: grid;
@@ -312,7 +312,7 @@ function buildPrintableReportHtml(params: {
       margin-bottom: 22px;
     }
     .info-card {
-      background: #faf7f2;
+      background: #FFFDF9;
       border: 1px solid #e7e5e4;
       border-radius: 10px;
       padding: 10px 12px;
@@ -330,7 +330,7 @@ function buildPrintableReportHtml(params: {
       margin-top: 3px;
       font-size: 13px;
       font-weight: 700;
-      color: #0f172a;
+      color: #1B302C;
     }
     .section-heading {
       margin: 0 0 10px;
@@ -338,7 +338,7 @@ function buildPrintableReportHtml(params: {
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: #ea580c;
+      color: #FF6B00;
     }
     table {
       width: 100%;
@@ -348,7 +348,7 @@ function buildPrintableReportHtml(params: {
     }
     th {
       text-align: left;
-      background: #f3ede2;
+      background: #F5F2EB;
       color: #334155;
       font-size: 10px;
       font-weight: 700;
@@ -386,15 +386,15 @@ function buildPrintableReportHtml(params: {
       color: #ffffff;
     }
     .checkbox.checked {
-      background: #ea580c;
-      border-color: #ea580c;
+      background: #FF6B00;
+      border-color: #FF6B00;
     }
     .text-done {
       color: #475569;
     }
     .stage-pill {
       display: inline-block;
-      background: #f3ede2;
+      background: #F5F2EB;
       color: #334155;
       font-size: 10px;
       font-weight: 600;
@@ -417,12 +417,12 @@ function buildPrintableReportHtml(params: {
       color: #92400e;
     }
     .diary-box {
-      background: #faf7f2;
+      background: #FFFDF9;
       border: 1px solid #e7e5e4;
       border-radius: 10px;
       padding: 14px;
       font-size: 12.5px;
-      color: #1e293b;
+      color: #1B302C;
       white-space: pre-wrap;
       min-height: 90px;
     }
@@ -604,7 +604,7 @@ export default function ChecklistEtapasSection({
       <div className="lg:col-span-7">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-[#EA580C]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#FF6B00]">
               Checklist de Etapas
             </span>
             <h3 className="mt-1 text-xl font-extrabold text-slate-900">
@@ -613,11 +613,11 @@ export default function ChecklistEtapasSection({
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="rounded-full border border-stone-200 bg-[#FAF7F2] px-3 py-1 text-xs font-semibold text-slate-700">
+            <span className="rounded-full border border-stone-200 bg-[#FFFDF9] px-3 py-1 text-xs font-semibold text-slate-700">
               {completedCount}/{tasks.length} concluídos
             </span>
             {!isProUser && (
-              <span className="rounded-full bg-[#F3EDE2] px-2.5 py-1 text-[11px] font-semibold text-slate-600">
+              <span className="rounded-full bg-[#F5F2EB] px-2.5 py-1 text-[11px] font-semibold text-slate-600">
                 Extras grátis: {customTasksCount}/{FREE_CUSTOM_ITEMS_LIMIT}
               </span>
             )}
@@ -628,14 +628,14 @@ export default function ChecklistEtapasSection({
           {tasks.map((task) => (
             <div
               key={task.id}
-              className="flex items-center justify-between gap-3 rounded-xl border border-stone-200 bg-[#FAF7F2] px-4 py-3 transition hover:border-[#EA580C]/50"
+              className="flex items-center justify-between gap-3 rounded-xl border border-stone-200 bg-[#FFFDF9] px-4 py-3 transition hover:border-[#FF6B00]/50"
             >
               <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-3">
                 <input
                   type="checkbox"
                   checked={task.done}
                   onChange={() => toggleTask(task.id)}
-                  className="h-4 w-4 shrink-0 accent-[#EA580C]"
+                  className="h-4 w-4 shrink-0 accent-[#FF6B00]"
                 />
                 <span
                   className={`text-sm font-medium ${
@@ -647,7 +647,7 @@ export default function ChecklistEtapasSection({
               </label>
 
               <div className="flex shrink-0 items-center gap-2">
-                <span className="rounded-full bg-[#F3EDE2] px-2.5 py-0.5 text-[11px] font-semibold text-slate-700">
+                <span className="rounded-full bg-[#F5F2EB] px-2.5 py-0.5 text-[11px] font-semibold text-slate-700">
                   {task.phase}
                 </span>
 
@@ -670,14 +670,14 @@ export default function ChecklistEtapasSection({
         {/* Barra para adicionar novo item */}
         <form
           onSubmit={handleAddTask}
-          className="mt-4 flex flex-col gap-2.5 rounded-xl border border-stone-200/90 bg-[#FAF7F2] p-3 sm:flex-row sm:items-center"
+          className="mt-4 flex flex-col gap-2.5 rounded-xl border border-stone-200/90 bg-[#FFFDF9] p-3 sm:flex-row sm:items-center"
         >
           <input
             type="text"
             value={newTaskLabel}
             onChange={(e) => setNewTaskLabel(e.target.value)}
             placeholder="Adicionar novo item de verificação..."
-            className="min-w-0 flex-1 rounded-xl border border-stone-300 bg-[#FFFDF9] px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none"
+            className="min-w-0 flex-1 rounded-xl border border-stone-300 bg-[#FFFDF9] px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#FF6B00] focus:outline-none"
           />
 
           <div className="flex items-center gap-2">
@@ -685,7 +685,7 @@ export default function ChecklistEtapasSection({
               value={newTaskStage}
               onChange={(e) => setNewTaskStage(e.target.value as ChecklistStage)}
               aria-label="Etapa da obra"
-              className="rounded-xl border border-stone-300 bg-[#FFFDF9] px-3 py-2 text-sm font-medium text-slate-800 focus:border-[#EA580C] focus:outline-none"
+              className="rounded-xl border border-stone-300 bg-[#FFFDF9] px-3 py-2 text-sm font-medium text-slate-800 focus:border-[#FF6B00] focus:outline-none"
             >
               {STAGE_OPTIONS.map((stage) => (
                 <option key={stage} value={stage}>
@@ -696,7 +696,7 @@ export default function ChecklistEtapasSection({
 
             <button
               type="submit"
-              className="shrink-0 rounded-xl bg-[#EA580C] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#C2410C]"
+              className="shrink-0 rounded-xl bg-[#FF6B00] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#9E472A]"
             >
               + Adicionar
             </button>
@@ -710,7 +710,7 @@ export default function ChecklistEtapasSection({
             className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-orange-200 bg-orange-50/90 px-4 py-2.5 text-xs text-slate-700"
           >
             <div className="flex items-center gap-2">
-              <Crown size={15} className="shrink-0 text-[#EA580C]" />
+              <Crown size={15} className="shrink-0 text-[#FF6B00]" />
               <span>
                 O plano gratuito permite adicionar até{' '}
                 <strong>{FREE_CUSTOM_ITEMS_LIMIT} novos itens</strong>. Faça upgrade para o{' '}
@@ -722,7 +722,7 @@ export default function ChecklistEtapasSection({
               <button
                 type="button"
                 onClick={onUpgradeClick}
-                className="shrink-0 rounded-full bg-[#EA580C] px-3 py-1 text-[11px] font-bold text-white transition hover:bg-[#C2410C]"
+                className="shrink-0 rounded-full bg-[#FF6B00] px-3 py-1 text-[11px] font-bold text-white transition hover:bg-[#9E472A]"
               >
                 Conhecer PRO
               </button>
@@ -733,9 +733,9 @@ export default function ChecklistEtapasSection({
 
       {/* Coluna Direita: Diário de Obra Editável + Exportação PDF */}
       <div className="lg:col-span-5">
-        <div className="rounded-2xl border border-stone-200 bg-[#FAF7F2] p-5">
+        <div className="rounded-2xl border border-stone-200 bg-[#FFFDF9] p-5">
           <div className="flex items-center gap-2 text-slate-900">
-            <NotebookPen size={18} className="text-[#EA580C]" />
+            <NotebookPen size={18} className="text-[#FF6B00]" />
             <h4 className="text-base font-bold">Diário de Obra</h4>
           </div>
           <p className="mt-1 text-xs text-slate-500">
@@ -756,7 +756,7 @@ export default function ChecklistEtapasSection({
                 type="date"
                 value={diaryDate}
                 onChange={(e) => setDiaryDate(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-stone-300 bg-[#FFFDF9] px-3 py-2 text-sm font-medium text-slate-800 focus:border-[#EA580C] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-stone-300 bg-[#FFFDF9] px-3 py-2 text-sm font-medium text-slate-800 focus:border-[#FF6B00] focus:outline-none"
               />
             </div>
 
@@ -775,8 +775,8 @@ export default function ChecklistEtapasSection({
                       onClick={() => setWeather(option.value)}
                       className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-2.5 py-2 text-xs font-semibold transition ${
                         active
-                          ? 'border-[#EA580C] bg-[#EA580C] text-white shadow-sm'
-                          : 'border-stone-200 bg-[#FFFDF9] text-slate-700 hover:border-[#EA580C]/50 hover:bg-[#F3EDE2]'
+                          ? 'border-[#FF6B00] bg-[#FF6B00] text-white shadow-sm'
+                          : 'border-stone-200 bg-[#FFFDF9] text-slate-700 hover:border-[#FF6B00]/50 hover:bg-[#F5F2EB]'
                       }`}
                     >
                       <Icon size={14} />
@@ -801,7 +801,7 @@ export default function ChecklistEtapasSection({
                   value={proCompanyName}
                   onChange={(e) => setProCompanyName(e.target.value)}
                   placeholder="Ex.: Construtora Horizonte Ltda."
-                  className="mt-1 w-full rounded-xl border border-stone-300 bg-[#FFFDF9] px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-stone-300 bg-[#FFFDF9] px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#FF6B00] focus:outline-none"
                 />
               </div>
             )}
@@ -819,7 +819,7 @@ export default function ChecklistEtapasSection({
                 value={diaryNote}
                 onChange={(e) => setDiaryNote(e.target.value)}
                 placeholder="Descreva atividades executadas, equipe presente, entregas de materiais ou imprevistos..."
-                className="mt-1 w-full rounded-xl border border-stone-300 bg-[#FFFDF9] p-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-stone-300 bg-[#FFFDF9] p-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#FF6B00] focus:outline-none"
               />
             </div>
           </div>

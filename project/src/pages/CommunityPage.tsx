@@ -30,7 +30,7 @@ export default function CommunityPage({ professionals = [], jobs = [] }: Communi
   const availableCount = professionals.filter((professional) => professional.is_available === true).length;
 
   return (
-    <div className="min-h-screen animate-fade-in bg-[#F7F5F0]">
+    <div className="min-h-screen animate-fade-in bg-[#F5F2EB]">
       <PageHero
         pageLabel="Comunidade"
         eyebrow="Comunidade OneClickObra"
@@ -38,7 +38,7 @@ export default function CommunityPage({ professionals = [], jobs = [] }: Communi
         title="Cada obra fica melhor quando a gente constrói junto."
         description="Compartilhe experiências, reconheça bons trabalhos e encontre ideias para fortalecer a comunidade da construção."
         actions={(
-          <button type="button" onClick={() => document.getElementById('community-feed-title')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#D95D24] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#C24E1B]">
+          <button type="button" onClick={() => document.getElementById('community-feed-title')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#9E472A] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#9E472A]">
             Conhecer a comunidade <ArrowRight size={17} />
           </button>
         )}
@@ -150,7 +150,7 @@ export default function CommunityPage({ professionals = [], jobs = [] }: Communi
               </button>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-slate-600">{selectedPractice.detail}</p>
-            <button type="button" onClick={() => { setSelectedPractice(null); navigate({ name: 'community' }); document.getElementById('community-feed-title')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#A34D28] px-5 py-3 text-sm font-bold text-white">
+            <button type="button" onClick={() => { setSelectedPractice(null); navigate({ name: 'community' }); document.getElementById('community-feed-title')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#9E472A] px-5 py-3 text-sm font-bold text-white">
               Compartilhar na comunidade <ArrowRight size={16} />
             </button>
           </div>

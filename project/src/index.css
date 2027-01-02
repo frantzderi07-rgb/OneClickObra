@@ -4,9 +4,15 @@
 
 @layer base {
   :root {
+    --color-forest: #1B302C;
+    --color-terracotta: #9E472A;
+    --color-orange-cta: #FF6B00;
+    --color-cream-bg: #F5F2EB;
+    --color-cream-card: #FFFDF9;
+
     --oco-bg: #F5F2EB;
-    --oco-surface: #FAF6F0;
-    --oco-surface-alt: #F3ECE1;
+    --oco-surface: #FFFDF9;
+    --oco-surface-alt: #F5F2EB;
     --oco-border: #D8CEBE;
     --oco-primary: #9E472A;
     --oco-primary-hover: #7D351E;
@@ -18,8 +24,8 @@
 
     /* Aliases de compatibilidade amadeirados */
     --oco-cream: #F5F2EB;
-    --oco-cream-soft: #FAF6F0;
-    --oco-cream-warm: #F3ECE1;
+    --oco-cream-soft: #FFFDF9;
+    --oco-cream-warm: #F5F2EB;
     --oco-navy: #1B302C;
     --oco-charcoal: #1E1E1E;
     --oco-orange: #9E472A;

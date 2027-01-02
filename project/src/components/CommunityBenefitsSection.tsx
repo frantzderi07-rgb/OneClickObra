@@ -157,7 +157,7 @@ export default function CommunityBenefitsSection() {
                 <button
                   type="button"
                   onClick={() => navigate({ name: 'register' })}
-                  className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#A34D28] px-5 py-2.5 text-sm font-bold text-white"
+                  className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#9E472A] px-5 py-2.5 text-sm font-bold text-white"
                 >
                   Ir para Cadastro <CheckCircle2 size={16} />
                 </button>

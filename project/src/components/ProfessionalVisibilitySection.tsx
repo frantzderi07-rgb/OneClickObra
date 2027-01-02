@@ -68,7 +68,7 @@ export default function ProfessionalVisibilitySection({
               </div>
               <button type="button" onClick={onSignupRequest} className="btn-outline mt-6 w-full md:mt-auto">Criar perfil grátis</button>
             </article>
-            <article className="flex h-full flex-col rounded-2xl border-2 border-[#F97316] bg-[#1C1917] p-5 text-white shadow-lg shadow-orange-950/10 transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-6">
+            <article className="flex h-full flex-col rounded-2xl border-2 border-[#FF6B00] bg-[#1B302C] p-5 text-white shadow-lg shadow-orange-950/10 transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-6">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="font-display text-xl font-bold text-white">Destaque VIP</p>
@@ -77,12 +77,12 @@ export default function ProfessionalVisibilitySection({
                 <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-orange-400/30 bg-orange-500/15 px-3 py-1 text-xs font-bold text-orange-200"><Star size={13} fill="currentColor" /> Mais Escolhido</span>
               </div>
               <ul className="mt-5 flex-1 space-y-3 text-sm text-white/85">
-                <li className="flex items-start gap-2"><BadgeCheck size={18} className="mt-0.5 shrink-0 text-[#F97316]" />Selo de Profissional Verificado</li>
-                <li className="flex items-start gap-2"><Rocket size={18} className="mt-0.5 shrink-0 text-[#F97316]" />Prioridade no topo das buscas da região</li>
-                <li className="flex items-start gap-2"><Camera size={18} className="mt-0.5 shrink-0 text-[#F97316]" />Portfólio de fotos de obras realizadas</li>
-                <li className="flex items-start gap-2"><Handshake size={18} className="mt-0.5 shrink-0 text-[#F97316]" />Maior destaque para orçamentos rápidos</li>
+                <li className="flex items-start gap-2"><BadgeCheck size={18} className="mt-0.5 shrink-0 text-[#FF6B00]" />Selo de Profissional Verificado</li>
+                <li className="flex items-start gap-2"><Rocket size={18} className="mt-0.5 shrink-0 text-[#FF6B00]" />Prioridade no topo das buscas da região</li>
+                <li className="flex items-start gap-2"><Camera size={18} className="mt-0.5 shrink-0 text-[#FF6B00]" />Portfólio de fotos de obras realizadas</li>
+                <li className="flex items-start gap-2"><Handshake size={18} className="mt-0.5 shrink-0 text-[#FF6B00]" />Maior destaque para orçamentos rápidos</li>
               </ul>
-              <button type="button" onClick={() => onOpenPlans(2)} className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#F97316] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-orange-950/20 transition hover:bg-orange-600 active:scale-[0.98]">Quero ser VIP <ArrowRight size={17} /></button>
+              <button type="button" onClick={() => onOpenPlans(2)} className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF6B00] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-orange-950/20 transition hover:bg-orange-600 active:scale-[0.98]">Quero ser VIP <ArrowRight size={17} /></button>
             </article>
           </div>
           <div className="mt-5 grid gap-3 rounded-2xl border border-orange-100 bg-white/80 p-4 text-sm text-slate-700 sm:grid-cols-3">

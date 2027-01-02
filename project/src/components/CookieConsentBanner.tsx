@@ -37,7 +37,7 @@ export default function CookieConsentBanner() {
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
-          <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-[#EA580C]">
+          <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-[#FF6B00]">
             <Cookie size={18} />
           </span>
           <p className="text-xs leading-relaxed text-slate-700 sm:text-sm">
@@ -46,7 +46,7 @@ export default function CookieConsentBanner() {
             <button
               type="button"
               onClick={() => navigate({ name: 'privacy' })}
-              className="font-semibold text-[#EA580C] underline underline-offset-2 hover:text-[#C2410C]"
+              className="font-semibold text-[#FF6B00] underline underline-offset-2 hover:text-[#9E472A]"
             >
               Política de Privacidade
             </button>
@@ -65,7 +65,7 @@ export default function CookieConsentBanner() {
           <button
             type="button"
             onClick={() => handleChoice('accepted')}
-            className="rounded-full bg-[#EA580C] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#C2410C]"
+            className="rounded-full bg-[#FF6B00] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#9E472A]"
           >
             Aceitar
           </button>

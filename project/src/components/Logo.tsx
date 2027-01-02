@@ -28,24 +28,24 @@ export function OneClickObraMonogramIcon({
         wallLeft: '#9E472A', // Terracota
         wallRight: '#B88A44', // Bronze dourado
         windowDark: '#1B302C', // Verde esmeralda profundo
-        glassMain: '#2A4640',
+        glassMain: '#1B302C',
         glassStroke: '#F5F2EB',
         blockLeftMain: '#F5F2EB',
         blockLeftSide: '#D6CFC7',
         doorAccent: '#9E472A',
-        glassLeft: '#2A4640',
-        glassMid: '#365850',
+        glassLeft: '#1B302C',
+        glassMid: '#1B302C',
         glassReflection: '#F5F2EB',
         overhang: '#B88A44',
         blockRightDark: '#7D351E',
         blockRightMain: '#9E472A',
-        windowRight: '#2A4640',
+        windowRight: '#1B302C',
         windowRightStroke: '#F5F2EB',
         cursorFill: '#F5F2EB',
         cursorStroke: '#9E472A',
       }
     : {
-        base: '#5C4033', // Marrom madeira
+        base: '#64748B', // Marrom madeira
         roof: '#1B302C', // Verde esmeralda profundo
         wallLeft: '#7D351E', // Terracota escuro
         wallRight: '#9E472A', // Terracota
@@ -53,12 +53,12 @@ export function OneClickObraMonogramIcon({
         glassMain: '#E8E3D9',
         glassStroke: '#1B302C',
         blockLeftMain: '#1B302C',
-        blockLeftSide: '#5C4033',
+        blockLeftSide: '#64748B',
         doorAccent: '#9E472A',
         glassLeft: '#D6CFC7',
         glassMid: '#E8E3D9',
         glassReflection: '#FFFFFF',
-        overhang: '#5C4033',
+        overhang: '#64748B',
         blockRightDark: '#7D351E',
         blockRightMain: '#9E472A',
         windowRight: '#E8E3D9',
@@ -193,7 +193,7 @@ export function Logo({
           {showSlogan && (
             <span
               className={`${dims.slogan} oco-slogan-reveal mt-1 max-w-md leading-snug font-medium ${
-                isDark ? 'text-[#F5F2EB]/80' : 'text-[#5C4033]'
+                isDark ? 'text-[#F5F2EB]/80' : 'text-[#64748B]'
               }`}
             >
               {OFFICIAL_SLOGAN}

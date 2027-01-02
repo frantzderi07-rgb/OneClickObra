@@ -63,18 +63,18 @@ export default function QuickVideos() {
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-sm font-bold uppercase tracking-wider text-[#D94E28]">OneClickObra em ação</p>
+              <p className="text-sm font-bold uppercase tracking-wider text-[#9E472A]">OneClickObra em ação</p>
               <h2 id="quick-videos-title" className="mt-2 section-title">Vídeos rápidos &amp; reels da obra</h2>
               <p className="mt-2 text-sm text-gray-600">Conheça a plataforma, veja ideias de transformação e aprenda uma dica prática.</p>
             </div>
             <div className="flex items-center gap-3 self-start sm:self-auto">
-              <span className="badge bg-[#FAF7F2] text-slate-700 border border-stone-200">Players carregam só ao clicar</span>
+              <span className="badge bg-[#FFFDF9] text-slate-700 border border-stone-200">Players carregam só ao clicar</span>
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={handlePrev}
                   aria-label="Vídeo anterior"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-stone-200 bg-[#FAF7F2] text-slate-700 transition hover:border-[#D94E28] hover:text-[#D94E28]"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-stone-200 bg-[#FFFDF9] text-slate-700 transition hover:border-[#9E472A] hover:text-[#9E472A]"
                 >
                   <ChevronLeft size={18} />
                 </button>
@@ -82,7 +82,7 @@ export default function QuickVideos() {
                   type="button"
                   onClick={handleNext}
                   aria-label="Próximo vídeo"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-stone-200 bg-[#FAF7F2] text-slate-700 transition hover:border-[#D94E28] hover:text-[#D94E28]"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-stone-200 bg-[#FFFDF9] text-slate-700 transition hover:border-[#9E472A] hover:text-[#9E472A]"
                 >
                   <ChevronRight size={18} />
                 </button>
@@ -106,13 +106,13 @@ export default function QuickVideos() {
                     <button
                       type="button"
                       onClick={() => setSelected(video)}
-                      className="group w-full overflow-hidden rounded-2xl border border-stone-200 bg-[#FFFDF9] text-left shadow-sm transition hover:border-[#D94E28]/60"
+                      className="group w-full overflow-hidden rounded-2xl border border-stone-200 bg-[#FFFDF9] text-left shadow-sm transition hover:border-[#9E472A]/60"
                     >
                       <span className="relative block aspect-video overflow-hidden bg-navy-900">
                         <img src={video.thumbnail} alt={video.alt} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                         <span className="absolute inset-0 bg-navy-950/25 transition group-hover:bg-navy-950/40" />
-                        <span className="absolute left-3 top-3 rounded-full bg-[#D94E28] px-3 py-1 text-[11px] font-bold text-white">{video.tag}</span>
-                        <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#D94E28] shadow-lg transition group-hover:scale-110"><Play size={23} fill="currentColor" /></span>
+                        <span className="absolute left-3 top-3 rounded-full bg-[#9E472A] px-3 py-1 text-[11px] font-bold text-white">{video.tag}</span>
+                        <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#9E472A] shadow-lg transition group-hover:scale-110"><Play size={23} fill="currentColor" /></span>
                       </span>
                       <span className="block p-5">
                         <span className="block font-display text-lg font-bold text-navy-900">{video.title}</span>
@@ -131,7 +131,7 @@ export default function QuickVideos() {
                   aria-label={`Selecionar vídeo ${idx + 1}: ${video.title}`}
                   onClick={() => setActiveIndex(idx)}
                   className={`h-2.5 rounded-full transition-all ${
-                    activeIndex === idx ? 'w-7 bg-[#D94E28]' : 'w-2.5 bg-stone-300'
+                    activeIndex === idx ? 'w-7 bg-[#9E472A]' : 'w-2.5 bg-stone-300'
                   }`}
                 />
               ))}
@@ -152,15 +152,15 @@ export default function QuickVideos() {
                   }}
                   className={`group overflow-hidden rounded-2xl border bg-[#FFFDF9] text-left transition duration-300 hover:-translate-y-1 hover:shadow-xl ${
                     isHighlighted
-                      ? 'border-[#D94E28] shadow-lg ring-2 ring-[#D94E28]/15'
-                      : 'border-stone-200 shadow-sm hover:border-[#D94E28]/60'
+                      ? 'border-[#9E472A] shadow-lg ring-2 ring-[#9E472A]/15'
+                      : 'border-stone-200 shadow-sm hover:border-[#9E472A]/60'
                   }`}
                 >
                   <span className="relative block aspect-video overflow-hidden bg-navy-900">
                     <img src={video.thumbnail} alt={video.alt} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                     <span className="absolute inset-0 bg-navy-950/25 transition group-hover:bg-navy-950/40" />
-                    <span className="absolute left-3 top-3 rounded-full bg-[#D94E28] px-3 py-1 text-[11px] font-bold text-white">{video.tag}</span>
-                    <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#D94E28] shadow-lg transition group-hover:scale-110"><Play size={23} fill="currentColor" /></span>
+                    <span className="absolute left-3 top-3 rounded-full bg-[#9E472A] px-3 py-1 text-[11px] font-bold text-white">{video.tag}</span>
+                    <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#9E472A] shadow-lg transition group-hover:scale-110"><Play size={23} fill="currentColor" /></span>
                   </span>
                   <span className="block p-5">
                     <span className="block font-display text-lg font-bold text-navy-900">{video.title}</span>
@@ -334,8 +334,8 @@ function VideoModal({ video, onClose }: { video: (typeof videos)[number]; onClos
                       <h4 className="mt-2 font-display text-lg font-bold">Reforma estrutural • 45 m²</h4>
                       <p className="mt-2 text-sm leading-relaxed text-slate-600">Levantar 6 colunas, vigas e bater laje residencial.</p>
                       <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
-                        <span className="rounded-lg bg-[#FAF7F2] p-3"><strong>Local</strong><br />Andradina - SP</span>
-                        <span className="rounded-lg bg-[#FAF7F2] p-3"><strong>Orçamento</strong><br />R$ 4.500–6.000</span>
+                        <span className="rounded-lg bg-[#FFFDF9] p-3"><strong>Local</strong><br />Andradina - SP</span>
+                        <span className="rounded-lg bg-[#FFFDF9] p-3"><strong>Orçamento</strong><br />R$ 4.500–6.000</span>
                       </div>
                     </>
                   )}
@@ -345,7 +345,7 @@ function VideoModal({ video, onClose }: { video: (typeof videos)[number]; onClos
                       <h4 className="mt-2 font-display text-lg font-bold">Escolha pelo perfil certo</h4>
                       <div className="mt-4 space-y-2">
                         {['Experiência comprovada', 'Avaliações verificadas', 'Resposta rápida'].map((label) => (
-                          <div key={label} className="flex items-center justify-between rounded-lg bg-[#FAF7F2] px-3 py-2.5 text-sm">
+                          <div key={label} className="flex items-center justify-between rounded-lg bg-[#FFFDF9] px-3 py-2.5 text-sm">
                             <span>{label}</span>
                             <span className="font-extrabold text-green-700">✓</span>
                           </div>
@@ -357,7 +357,7 @@ function VideoModal({ video, onClose }: { video: (typeof videos)[number]; onClos
                     <>
                       <span className="text-xs font-extrabold uppercase tracking-wider text-orange-600">Contrato e contratação</span>
                       <h4 className="mt-2 font-display text-lg font-bold">Pronto para começar</h4>
-                      <p className="mt-3 rounded-xl border border-dashed border-orange-500/50 bg-[#FAF7F2] p-3 text-sm leading-relaxed text-slate-700">
+                      <p className="mt-3 rounded-xl border border-dashed border-orange-500/50 bg-[#FFFDF9] p-3 text-sm leading-relaxed text-slate-700">
                         Compare propostas, confirme o orçamento e avance para a página de contratação.
                       </p>
                     </>

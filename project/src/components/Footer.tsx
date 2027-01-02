@@ -46,9 +46,9 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-t border-[#5C4033] bg-[#1B302C] text-[#F5F2EB]">
+    <footer className="border-t border-[#64748B] bg-[#1B302C] text-[#F5F2EB]">
       <div className="border-b border-[#D6CFC7] bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-2 text-[11px] font-medium text-[#5C4033] sm:flex-row sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-2 text-[11px] font-medium text-[#64748B] sm:flex-row sm:px-6 lg:px-8">
           <span>Quem entende de obra, encontra na OneClickObra.</span>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <button type="button" onClick={() => handleNav({ name: 'home' })} className="hover:text-[#9E472A]">
@@ -66,7 +66,7 @@ export default function Footer() {
         </div>
       </div>
       {/* Seção Newsletter */}
-      <div className="border-b border-[#5C4033]">
+      <div className="border-b border-[#64748B]">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-10 sm:px-6 lg:flex-row lg:items-center lg:px-8">
           <div>
             <h3 className="flex items-center gap-2 text-xl font-bold text-[#F5F2EB]">
@@ -80,7 +80,7 @@ export default function Footer() {
 
           <div className="w-full lg:w-auto lg:min-w-[420px]">
             {inscrito ? (
-              <div className="flex items-center gap-2.5 rounded-xl border border-[#B88A44]/60 bg-[#243E39] px-4 py-3 text-sm text-[#F5F2EB]">
+              <div className="flex items-center gap-2.5 rounded-xl border border-[#B88A44]/60 bg-[#1B302C] px-4 py-3 text-sm text-[#F5F2EB]">
                 <CheckCircle2 className="h-5 w-5 shrink-0 text-[#B88A44]" />
                 <span>
                   Inscrição confirmada! Você receberá nossas novidades em breve.
@@ -100,7 +100,7 @@ export default function Footer() {
                     if (erroNewsletter) setErroNewsletter('');
                   }}
                   placeholder="Digite seu melhor e-mail"
-                  className="flex-1 rounded-xl border border-[#5C4033] bg-[#142522] px-4 py-2.5 text-sm text-[#F5F2EB] placeholder:text-[#F5F2EB]/55 focus:border-[#B88A44] focus:outline-none"
+                  className="flex-1 rounded-xl border border-[#64748B] bg-[#1B302C] px-4 py-2.5 text-sm text-[#F5F2EB] placeholder:text-[#F5F2EB]/55 focus:border-[#B88A44] focus:outline-none"
                 />
                 <button
                   type="submit"
@@ -216,7 +216,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-[#5C4033] pt-6 text-center text-xs text-[#F5F2EB]/75 sm:flex-row sm:text-left">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-[#64748B] pt-6 text-center text-xs text-[#F5F2EB]/75 sm:flex-row sm:text-left">
           <p>
             © 2026 OneClickObra — Todos os direitos reservados. Proibida a reprodução sem
             autorização.

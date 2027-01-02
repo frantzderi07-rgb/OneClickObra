@@ -73,7 +73,7 @@ export default function ProfessionalsPage({ initialSpecialty = 'all', initialCit
   const otherProfessionals = filteredProfessionals.filter((professional) => !communityTalentIds.has(professional.id));
 
   return (
-    <div className="min-h-screen animate-fade-in bg-[#F7F5F0]">
+    <div className="min-h-screen animate-fade-in bg-[#F5F2EB]">
       <PageHero
         pageLabel="Profissionais"
         eyebrow="Conexões que constroem"
@@ -90,7 +90,7 @@ export default function ProfessionalsPage({ initialSpecialty = 'all', initialCit
               >
                 <MapPin size={17} /> Encontrar na minha cidade
               </button>
-              <button type="button" onClick={() => setAuthOpen(true)} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#D95D24] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#C24E1B]">
+              <button type="button" onClick={() => setAuthOpen(true)} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#9E472A] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#9E472A]">
                 Sou Profissional: Cadastrar Grátis <ArrowRight size={17} />
               </button>
             </div>
@@ -140,7 +140,7 @@ export default function ProfessionalsPage({ initialSpecialty = 'all', initialCit
             <button type="button" onClick={() => navigate({ name: 'jobs' })} className="inline-flex items-center justify-center gap-2 rounded-full border border-stone-300 bg-white px-5 py-3 text-sm font-semibold text-stone-800 transition hover:border-blue-300">
               Ver Vagas Abertas <ArrowRight size={16} />
             </button>
-            <button type="button" onClick={() => openPlans(2)} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#D95D24] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#C24E1B]">
+            <button type="button" onClick={() => openPlans(2)} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#9E472A] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#9E472A]">
               Ativar Destaque VIP <Star size={16} fill="currentColor" />
             </button>
           </div>
@@ -191,7 +191,7 @@ export default function ProfessionalsPage({ initialSpecialty = 'all', initialCit
                   key={pill.value}
                   onClick={() => setSpecialty(pill.value)}
                   aria-pressed={specialty === pill.value}
-                  className={`rounded-full border px-4 py-2 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50 ${specialty === pill.value ? 'border-[#D95D24] bg-[#D95D24] text-white hover:!bg-[#C24E1B]' : 'border-stone-200 bg-white text-stone-700'}`}
+                  className={`rounded-full border px-4 py-2 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50 ${specialty === pill.value ? 'border-[#9E472A] bg-[#9E472A] text-white hover:!bg-[#9E472A]' : 'border-stone-200 bg-white text-stone-700'}`}
                 >
                   {pill.label}
                 </button>

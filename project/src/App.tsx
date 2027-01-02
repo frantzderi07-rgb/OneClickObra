@@ -432,7 +432,7 @@ function Breadcrumbs() {
   return (
     <nav aria-label="Caminho de navegação" className="border-b border-slate-100 bg-white">
       <ol className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-3 text-xs sm:px-6 lg:px-8">
-        <li><button type="button" onClick={() => navigate(backPage)} className="inline-flex items-center gap-1 font-semibold text-[#D95D24] transition hover:text-[#C24E1B]">← Voltar</button></li>
+        <li><button type="button" onClick={() => navigate(backPage)} className="inline-flex items-center gap-1 font-semibold text-[#9E472A] transition hover:text-[#9E472A]">← Voltar</button></li>
         <li aria-hidden="true" className="mr-1 text-slate-300">|</li>
         <li><button type="button" onClick={() => navigate({ name: 'home' })} className="font-medium text-slate-500 hover:text-orange-600">Início</button></li>
         <li aria-hidden="true" className="text-slate-300">›</li>

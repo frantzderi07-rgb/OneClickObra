@@ -148,7 +148,7 @@ export default function ContactPage({
           <div className="space-y-6 lg:col-span-5">
             <div className="rounded-3xl border border-[#D6CFC7] bg-white p-6 shadow-sm">
               <h2 className="text-xl font-extrabold text-[#1B302C]">Canais de Atendimento</h2>
-              <p className="mt-1.5 text-sm text-[#5C4033]">
+              <p className="mt-1.5 text-sm text-[#64748B]">
                 Fale diretamente com a equipe da OneClickObra para dúvidas, parcerias ou suporte.
               </p>
 
@@ -161,7 +161,7 @@ export default function ContactPage({
                     <Mail size={18} />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#5C4033]">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
                       E-mail Oficial
                     </p>
                     <p className="truncate text-sm font-semibold text-[#1B302C]">
@@ -175,7 +175,7 @@ export default function ContactPage({
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 rounded-2xl border border-[#D6CFC7] bg-[#1B302C] p-4 text-[#F5F2EB] transition hover:bg-[#27433E]"
+                    className="flex items-center gap-3 rounded-2xl border border-[#D6CFC7] bg-[#1B302C] p-4 text-[#F5F2EB] transition hover:bg-[#1B302C]"
                   >
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#B88A44] text-[#1B302C]">
                       <MessageCircle size={18} />
@@ -194,7 +194,7 @@ export default function ContactPage({
                     <MapPin size={18} />
                   </span>
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#5C4033]">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
                       Região Base
                     </p>
                     <p className="text-sm font-semibold text-[#1B302C]">
@@ -215,17 +215,17 @@ export default function ContactPage({
                 <div className="rounded-2xl border border-[#D6CFC7] bg-[#F5F2EB] p-4">
                   <Users size={18} className="text-[#9E472A]" />
                   <p className="mt-2 text-2xl font-extrabold text-[#1B302C]">{coverage.prosCount}</p>
-                  <p className="text-xs text-[#5C4033]">Profissionais cadastrados</p>
+                  <p className="text-xs text-[#64748B]">Profissionais cadastrados</p>
                 </div>
                 <div className="rounded-2xl border border-[#D6CFC7] bg-[#F5F2EB] p-4">
                   <Building2 size={18} className="text-[#1B302C]" />
                   <p className="mt-2 text-2xl font-extrabold text-[#1B302C]">
                     {coverage.companiesCount}
                   </p>
-                  <p className="text-xs text-[#5C4033]">Empresas na base</p>
+                  <p className="text-xs text-[#64748B]">Empresas na base</p>
                 </div>
               </div>
-              <p className="mt-3 text-xs text-[#5C4033]">
+              <p className="mt-3 text-xs text-[#64748B]">
                 Dados exibidos diretamente dos cadastros ativos da plataforma para {coords.label}.
               </p>
             </div>
@@ -235,7 +235,7 @@ export default function ContactPage({
           <div className="lg:col-span-7">
             <div className="overflow-hidden rounded-3xl border border-[#D6CFC7] bg-white shadow-sm">
               <div className="border-b border-[#D6CFC7] p-5 sm:p-6">
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#5C4033]">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#64748B]">
                   Pesquisar cidade no mapa
                 </label>
                 <form
@@ -272,7 +272,7 @@ export default function ContactPage({
                 )}
               </div>
 
-              <div className="relative h-[380px] w-full bg-[#EDE7DC] sm:h-[440px]">
+              <div className="relative h-[380px] w-full bg-[#F5F2EB] sm:h-[440px]">
                 <iframe
                   title={`Mapa dinâmico de ${coords.label}`}
                   src={mapEmbedUrl}
