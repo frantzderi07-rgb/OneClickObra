@@ -23,48 +23,48 @@ export function OneClickObraMonogramIcon({
   // Paleta executiva adaptada preservando 100% do desenho vetorial original
   const palette = isDark
     ? {
-        base: '#B88A44', // Bronze dourado
+        base: '#263026',
         roof: '#F5F2EB', // Bege areia
-        wallLeft: '#9E472A', // Terracota
-        wallRight: '#B88A44', // Bronze dourado
-        windowDark: '#1B302C', // Verde esmeralda profundo
-        glassMain: '#1B302C',
+        wallLeft: '#9E5B32',
+        wallRight: '#6E7F6B',
+        windowDark: '#263026', // Verde esmeralda profundo
+        glassMain: '#263026',
         glassStroke: '#F5F2EB',
         blockLeftMain: '#F5F2EB',
         blockLeftSide: '#D6CFC7',
-        doorAccent: '#9E472A',
-        glassLeft: '#1B302C',
-        glassMid: '#1B302C',
+        doorAccent: '#9E5B32',
+        glassLeft: '#263026',
+        glassMid: '#263026',
         glassReflection: '#F5F2EB',
-        overhang: '#B88A44',
-        blockRightDark: '#7D351E',
-        blockRightMain: '#9E472A',
-        windowRight: '#1B302C',
+        overhang: '#6E7F6B',
+        blockRightDark: '#263026',
+        blockRightMain: '#9E5B32',
+        windowRight: '#263026',
         windowRightStroke: '#F5F2EB',
         cursorFill: '#F5F2EB',
-        cursorStroke: '#9E472A',
+        cursorStroke: '#9E5B32',
       }
     : {
-        base: '#64748B', // Marrom madeira
-        roof: '#1B302C', // Verde esmeralda profundo
-        wallLeft: '#7D351E', // Terracota escuro
-        wallRight: '#9E472A', // Terracota
-        windowDark: '#1B302C',
+        base: '#263026',
+        roof: '#263026', // Verde esmeralda profundo
+        wallLeft: '#9E5B32',
+        wallRight: '#6E7F6B',
+        windowDark: '#263026',
         glassMain: '#E8E3D9',
-        glassStroke: '#1B302C',
-        blockLeftMain: '#1B302C',
-        blockLeftSide: '#64748B',
-        doorAccent: '#9E472A',
+        glassStroke: '#263026',
+        blockLeftMain: '#263026',
+        blockLeftSide: '#6E7F6B',
+        doorAccent: '#9E5B32',
         glassLeft: '#D6CFC7',
         glassMid: '#E8E3D9',
         glassReflection: '#FFFFFF',
-        overhang: '#64748B',
-        blockRightDark: '#7D351E',
-        blockRightMain: '#9E472A',
+        overhang: '#6E7F6B',
+        blockRightDark: '#263026',
+        blockRightMain: '#9E5B32',
         windowRight: '#E8E3D9',
-        windowRightStroke: '#1B302C',
+        windowRightStroke: '#263026',
         cursorFill: '#F5F2EB',
-        cursorStroke: '#1B302C',
+        cursorStroke: '#263026',
       };
 
   return (
@@ -186,9 +186,9 @@ export function Logo({
       {showWordmark && (
         <div className="flex flex-col leading-none">
           <div className={`${dims.title} font-extrabold tracking-tight`}>
-            <span className={isDark ? 'text-[#F5F2EB]' : 'text-[#1B302C]'}>One</span>
-            <span className="text-[#9E472A]">Click</span>
-            <span className={isDark ? 'text-[#F5F2EB]' : 'text-[#1B302C]'}>Obra</span>
+            <span className={isDark ? 'text-[#F5F2EB]' : 'text-[#263026]'}>One</span>
+            <span className="text-[#9E5B32]">Click</span>
+            <span className={isDark ? 'text-[#F5F2EB]' : 'text-[#263026]'}>Obra</span>
           </div>
           {showSlogan && (
             <span

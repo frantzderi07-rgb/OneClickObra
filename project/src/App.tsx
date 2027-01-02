@@ -270,7 +270,7 @@ function AppContent() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F2EB] text-[#1E1E1E]">
+    <div className="min-h-screen w-full max-w-none overflow-x-hidden flex flex-col bg-[#F5F2EB] text-[#1E1E1E]">
       <AnalyticsManager />
       <Navbar
         currentRoute={page.name}
@@ -394,16 +394,16 @@ function AppContent() {
       </main>
       <Footer />
       {showQuickBar && (
-        <aside className="fixed bottom-3 left-1/2 z-[65] w-[calc(100%-1.5rem)] max-w-5xl -translate-x-1/2 rounded-2xl border border-[#10B981]/30 bg-[#0D1B1E]/95 px-3 py-3 text-white shadow-2xl backdrop-blur-md sm:px-4">
+        <aside className="fixed bottom-3 left-1/2 z-[65] w-[calc(100%-1.5rem)] max-w-5xl -translate-x-1/2 rounded-2xl border border-[#6E7F6B]/30 bg-[#0D1B1E]/95 px-3 py-3 text-white shadow-2xl backdrop-blur-md sm:px-4">
           <div className="flex items-center gap-3">
-            <button type="button" onClick={() => setShowQuickBar(false)} aria-label="Fechar barra rápida" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-[#94A3B8] transition hover:border-[#10B981]/40 hover:text-white">
+            <button type="button" onClick={() => setShowQuickBar(false)} aria-label="Fechar barra rápida" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-[#94A3B8] transition hover:border-[#6E7F6B]/40 hover:text-white">
               ✕
             </button>
             <p className="hidden min-w-0 flex-1 text-sm text-[#94A3B8] sm:block">
               <strong className="text-white">Teste grátis</strong> — Peça seu primeiro orçamento ou gere uma prévia de contrato sem cartão
             </p>
             <div className="ml-auto flex shrink-0 items-center gap-2">
-              <button type="button" onClick={() => navigate({ name: 'register' })} className="rounded-full bg-[#10B981] px-4 py-2 text-xs font-extrabold text-[#0B1917] sm:text-sm">
+              <button type="button" onClick={() => navigate({ name: 'register' })} className="rounded-full bg-[#6E7F6B] px-4 py-2 text-xs font-extrabold text-[#0B1917] sm:text-sm">
                 Começar grátis
               </button>
               <button type="button" onClick={() => navigate({ name: 'learn' })} className="hidden rounded-full border border-white/15 px-4 py-2 text-xs font-bold text-white sm:block">

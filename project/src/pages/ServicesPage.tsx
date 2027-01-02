@@ -107,7 +107,7 @@ export default function ServicesPage() {
                     {badge}
                   </span>
                 </div>
-                <h2 className="mt-4 text-lg font-bold text-[#1B302C]">{title}</h2>
+                <h2 className="mt-4 text-lg font-bold text-[#263026]">{title}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-[#64748B]">{description}</p>
               </div>
               <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#9E472A]">
@@ -118,7 +118,7 @@ export default function ServicesPage() {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-3xl border border-[#D6CFC7] bg-[#1B302C] p-6 text-[#F5F2EB] sm:flex-row sm:items-center sm:p-8">
+        <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-3xl border border-[#D6CFC7] bg-[#263026] p-6 text-[#F5F2EB] sm:flex-row sm:items-center sm:p-8">
           <div className="flex items-start gap-3.5">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#9E472A] text-[#F5F2EB]">
               <Handshake size={21} />
@@ -135,7 +135,7 @@ export default function ServicesPage() {
           <button
             type="button"
             onClick={() => navigate({ name: 'partners' })}
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#B88A44] px-5 py-2.5 text-sm font-bold text-[#1B302C] transition hover:bg-[#cca059]"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#B88A44] px-5 py-2.5 text-sm font-bold text-[#263026] transition hover:bg-[#cca059]"
           >
             Ver Parceiros <ArrowRight size={15} />
           </button>

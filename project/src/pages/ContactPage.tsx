@@ -147,7 +147,7 @@ export default function ContactPage({
           {/* Coluna Esquerda: Canais Oficiais + Cobertura */}
           <div className="space-y-6 lg:col-span-5">
             <div className="rounded-3xl border border-[#D6CFC7] bg-white p-6 shadow-sm">
-              <h2 className="text-xl font-extrabold text-[#1B302C]">Canais de Atendimento</h2>
+              <h2 className="text-xl font-extrabold text-[#263026]">Canais de Atendimento</h2>
               <p className="mt-1.5 text-sm text-[#64748B]">
                 Fale diretamente com a equipe da OneClickObra para dúvidas, parcerias ou suporte.
               </p>
@@ -164,7 +164,7 @@ export default function ContactPage({
                     <p className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
                       E-mail Oficial
                     </p>
-                    <p className="truncate text-sm font-semibold text-[#1B302C]">
+                    <p className="truncate text-sm font-semibold text-[#263026]">
                       OneClickObra@gmail.com
                     </p>
                   </div>
@@ -175,9 +175,9 @@ export default function ContactPage({
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 rounded-2xl border border-[#D6CFC7] bg-[#1B302C] p-4 text-[#F5F2EB] transition hover:bg-[#1B302C]"
+                    className="flex items-center gap-3 rounded-2xl border border-[#D6CFC7] bg-[#263026] p-4 text-[#F5F2EB] transition hover:bg-[#263026]"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#B88A44] text-[#1B302C]">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#B88A44] text-[#263026]">
                       <MessageCircle size={18} />
                     </span>
                     <div>
@@ -190,14 +190,14 @@ export default function ContactPage({
                 )}
 
                 <div className="flex items-center gap-3 rounded-2xl border border-[#D6CFC7] bg-[#F5F2EB] p-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#1B302C] border border-[#D6CFC7]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#263026] border border-[#D6CFC7]">
                     <MapPin size={18} />
                   </span>
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
                       Região Base
                     </p>
-                    <p className="text-sm font-semibold text-[#1B302C]">
+                    <p className="text-sm font-semibold text-[#263026]">
                       Andradina — SP (atuação em todo o Brasil)
                     </p>
                   </div>
@@ -210,16 +210,16 @@ export default function ContactPage({
               <p className="text-xs font-bold uppercase tracking-wider text-[#9E472A]">
                 Cobertura na região selecionada
               </p>
-              <h3 className="mt-1 text-lg font-extrabold text-[#1B302C]">{coords.label}</h3>
+              <h3 className="mt-1 text-lg font-extrabold text-[#263026]">{coords.label}</h3>
               <div className="mt-4 grid grid-cols-2 gap-3">
                 <div className="rounded-2xl border border-[#D6CFC7] bg-[#F5F2EB] p-4">
                   <Users size={18} className="text-[#9E472A]" />
-                  <p className="mt-2 text-2xl font-extrabold text-[#1B302C]">{coverage.prosCount}</p>
+                  <p className="mt-2 text-2xl font-extrabold text-[#263026]">{coverage.prosCount}</p>
                   <p className="text-xs text-[#64748B]">Profissionais cadastrados</p>
                 </div>
                 <div className="rounded-2xl border border-[#D6CFC7] bg-[#F5F2EB] p-4">
-                  <Building2 size={18} className="text-[#1B302C]" />
-                  <p className="mt-2 text-2xl font-extrabold text-[#1B302C]">
+                  <Building2 size={18} className="text-[#263026]" />
+                  <p className="mt-2 text-2xl font-extrabold text-[#263026]">
                     {coverage.companiesCount}
                   </p>
                   <p className="text-xs text-[#64748B]">Empresas na base</p>
@@ -280,7 +280,7 @@ export default function ContactPage({
                   className="h-full w-full border-0"
                   referrerPolicy="no-referrer-when-downgrade"
                 />
-                <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-[#D6CFC7] bg-[#1B302C]/90 px-3.5 py-1.5 text-xs font-semibold text-[#F5F2EB] shadow-md backdrop-blur-sm">
+                <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-[#D6CFC7] bg-[#263026]/90 px-3.5 py-1.5 text-xs font-semibold text-[#F5F2EB] shadow-md backdrop-blur-sm">
                   <MapPin size={13} className="text-[#B88A44]" />
                   {coords.label}
                 </span>

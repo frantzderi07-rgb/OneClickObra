@@ -33,10 +33,10 @@ export default function RegisterPage() {
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         {user ? (
           <div className="mx-auto max-w-xl rounded-3xl border border-[#D6CFC7] bg-white p-8 text-center shadow-sm">
-            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#1B302C] text-[#B88A44]">
+            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#263026] text-[#B88A44]">
               <CheckCircle2 size={28} />
             </span>
-            <h2 className="mt-4 text-2xl font-extrabold text-[#1B302C]">Você já está conectado</h2>
+            <h2 className="mt-4 text-2xl font-extrabold text-[#263026]">Você já está conectado</h2>
             <p className="mt-2 text-sm text-[#64748B]">
               Acesse seu painel para editar seu perfil, portfólio, vagas e assinatura.
             </p>
@@ -57,7 +57,7 @@ export default function RegisterPage() {
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#9E472A]/15 text-[#9E472A]">
                     <Users size={24} />
                   </span>
-                  <h2 className="mt-4 text-xl font-bold text-[#1B302C]">Sou Profissional</h2>
+                  <h2 className="mt-4 text-xl font-bold text-[#263026]">Sou Profissional</h2>
                   <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
                     Pedreiros, eletricistas, encanadores, pintores, engenheiros e arquitetos que
                     querem mostrar seu trabalho e fechar obras direto no WhatsApp.
@@ -74,10 +74,10 @@ export default function RegisterPage() {
 
               <article className="flex flex-col justify-between rounded-3xl border border-[#D6CFC7] bg-white p-6 shadow-sm">
                 <div>
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1B302C]/10 text-[#1B302C]">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#263026]/10 text-[#263026]">
                     <Briefcase size={24} />
                   </span>
-                  <h2 className="mt-4 text-xl font-bold text-[#1B302C]">Quero Contratar</h2>
+                  <h2 className="mt-4 text-xl font-bold text-[#263026]">Quero Contratar</h2>
                   <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
                     Clientes pessoa física que desejam reformar ou construir com clareza,
                     comparando profissionais verificados da sua cidade.
@@ -86,7 +86,7 @@ export default function RegisterPage() {
                 <button
                   type="button"
                   onClick={() => openModal('signup', 'client')}
-                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1B302C] px-5 py-3 text-sm font-semibold text-[#F5F2EB] transition hover:bg-[#1B302C]"
+                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#263026] px-5 py-3 text-sm font-semibold text-[#F5F2EB] transition hover:bg-[#263026]"
                 >
                   Cadastrar Cliente <ArrowRight size={16} />
                 </button>
@@ -97,7 +97,7 @@ export default function RegisterPage() {
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#B88A44]/20 text-[#64748B]">
                     <Building2 size={24} />
                   </span>
-                  <h2 className="mt-4 text-xl font-bold text-[#1B302C]">Sou Empresa</h2>
+                  <h2 className="mt-4 text-xl font-bold text-[#263026]">Sou Empresa</h2>
                   <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
                     Construtoras, lojas e empresas que buscam divulgar vagas, contratar equipes e
                     receber propostas organizadas.
@@ -106,7 +106,7 @@ export default function RegisterPage() {
                 <button
                   type="button"
                   onClick={() => openModal('signup', 'company')}
-                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-[#1B302C] bg-transparent px-5 py-2.5 text-sm font-semibold text-[#1B302C] transition hover:bg-[#1B302C] hover:text-[#F5F2EB]"
+                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-[#263026] bg-transparent px-5 py-2.5 text-sm font-semibold text-[#263026] transition hover:bg-[#263026] hover:text-[#F5F2EB]"
                 >
                   Cadastrar Empresa <ArrowRight size={16} />
                 </button>

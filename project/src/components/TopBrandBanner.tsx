@@ -15,7 +15,7 @@ export default function TopBrandBanner({ onNavigateHome }: TopBrandBannerProps) 
   };
 
   return (
-    <div className="relative isolate overflow-hidden border-b border-[#D6CFC7] bg-[#F5F2EB] text-[#1B302C]">
+    <div className="relative isolate overflow-hidden border-b border-[#D6CFC7] bg-[#F5F2EB] text-[#263026]">
       <div className="mx-auto flex max-w-7xl items-center justify-center px-4 py-3 sm:px-6 lg:px-8">
         <button
           type="button"

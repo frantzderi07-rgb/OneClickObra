@@ -173,7 +173,7 @@ export default function Navbar({ currentRoute, activeSlideIndex = 1, onNavigate 
           gap: 6px;
           background: none;
           border: none;
-          color: #1B302C;
+          color: #263026;
           font-weight: 600;
           font-size: 0.9rem;
           padding: 8px 12px;
@@ -197,7 +197,7 @@ export default function Navbar({ currentRoute, activeSlideIndex = 1, onNavigate 
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          background-color: #1B302C;
+          background-color: #263026;
           color: #fff;
           border: none;
           padding: 8px 16px;
@@ -214,7 +214,7 @@ export default function Navbar({ currentRoute, activeSlideIndex = 1, onNavigate 
           padding: 8px 12px;
           font-size: 1.1rem;
           cursor: pointer;
-          color: #1B302C;
+          color: #263026;
         }
         .oco-mobile-drawer {
           display: none;

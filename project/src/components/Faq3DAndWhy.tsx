@@ -66,7 +66,7 @@ export default function Faq3DAndWhy() {
       <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[1.15fr_.85fr] lg:px-8">
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-[#9E472A]">Dúvidas frequentes</p>
-          <h2 className="mt-2 text-2xl font-extrabold text-[#1B302C] sm:text-3xl">Perguntas sobre a OneClickObra</h2>
+          <h2 className="mt-2 text-2xl font-extrabold text-[#263026] sm:text-3xl">Perguntas sobre a OneClickObra</h2>
 
           <div
             className="mt-6 overflow-hidden rounded-3xl border border-[#D6CFC7] bg-white p-5 shadow-lg sm:p-7"
@@ -86,15 +86,15 @@ export default function Faq3DAndWhy() {
                 {String(active + 1).padStart(2, '0')} / {FAQS.length}
               </span>
               <div className="flex gap-2">
-                <button type="button" onClick={(event) => { event.stopPropagation(); previous(); }} aria-label="Pergunta anterior" className="rounded-full border border-[#D6CFC7] p-2 text-[#1B302C] hover:border-[#9E472A]">
+                <button type="button" onClick={(event) => { event.stopPropagation(); previous(); }} aria-label="Pergunta anterior" className="rounded-full border border-[#D6CFC7] p-2 text-[#263026] hover:border-[#9E472A]">
                   <ChevronLeft size={18} />
                 </button>
-                <button type="button" onClick={(event) => { event.stopPropagation(); next(); }} aria-label="Próxima pergunta" className="rounded-full border border-[#D6CFC7] p-2 text-[#1B302C] hover:border-[#9E472A]">
+                <button type="button" onClick={(event) => { event.stopPropagation(); next(); }} aria-label="Próxima pergunta" className="rounded-full border border-[#D6CFC7] p-2 text-[#263026] hover:border-[#9E472A]">
                   <ChevronRight size={18} />
                 </button>
               </div>
             </div>
-            <h3 className="mt-5 text-xl font-bold text-[#1B302C]">{FAQS[active][0]}</h3>
+            <h3 className="mt-5 text-xl font-bold text-[#263026]">{FAQS[active][0]}</h3>
             <p className="mt-3 min-h-20 text-sm leading-relaxed text-[#64748B] sm:text-base">{FAQS[active][1]}</p>
             <button type="button" onClick={(event) => { event.stopPropagation(); navigate({ name: 'contact' }); }} className="mt-4 text-sm font-bold text-[#9E472A] hover:underline">
               Ainda tenho outra dúvida
@@ -102,7 +102,7 @@ export default function Faq3DAndWhy() {
           </div>
         </div>
 
-        <div className="rounded-3xl bg-[#1B302C] p-6 text-[#F5F2EB] shadow-xl sm:p-8">
+        <div className="rounded-3xl bg-[#263026] p-6 text-[#F5F2EB] shadow-xl sm:p-8">
           <p className="text-xs font-bold uppercase tracking-widest text-[#B88A44]">Simples e direto</p>
           <h2 className="mt-2 text-2xl font-extrabold">Por que OneClickObra?</h2>
           <div className="mt-6 space-y-5">

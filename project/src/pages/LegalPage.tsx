@@ -31,8 +31,8 @@ export default function LegalPage({ mode }: LegalPageProps) {
             onClick={() => navigate({ name: 'privacy' })}
             className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition ${
               isPrivacy
-                ? 'bg-[#10B981] text-[#0B1917] shadow-sm'
-                : 'border border-stone-300 bg-[#FFFDF9] text-slate-700 hover:border-[#10B981]'
+                ? 'bg-[#6E7F6B] text-[#0B1917] shadow-sm'
+                : 'border border-stone-300 bg-[#FFFDF9] text-slate-700 hover:border-[#6E7F6B]'
             }`}
           >
             <LockKeyhole size={14} />
@@ -43,8 +43,8 @@ export default function LegalPage({ mode }: LegalPageProps) {
             onClick={() => navigate({ name: 'terms' })}
             className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition ${
               !isPrivacy
-                ? 'bg-[#10B981] text-[#0B1917] shadow-sm'
-                : 'border border-stone-300 bg-[#FFFDF9] text-slate-700 hover:border-[#10B981]'
+                ? 'bg-[#6E7F6B] text-[#0B1917] shadow-sm'
+                : 'border border-stone-300 bg-[#FFFDF9] text-slate-700 hover:border-[#6E7F6B]'
             }`}
           >
             <FileText size={14} />
@@ -55,7 +55,7 @@ export default function LegalPage({ mode }: LegalPageProps) {
         <article className="space-y-6 rounded-3xl border border-stone-200 bg-[#FFFDF9] p-6 shadow-sm sm:p-10">
           {isPrivacy ? (
             <>
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#10B981]">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#6E7F6B]">
                 <ShieldCheck size={16} />
                 <span>Atualizado em 2026 • OneClickObra</span>
               </div>
@@ -104,7 +104,7 @@ export default function LegalPage({ mode }: LegalPageProps) {
                   eliminação de seus dados a qualquer momento pelo e-mail{' '}
                   <a
                     href="mailto:OneClickObra@gmail.com?subject=Privacidade%20e%20LGPD"
-                    className="font-semibold text-[#10B981] hover:underline"
+                    className="font-semibold text-[#6E7F6B] hover:underline"
                   >
                     OneClickObra@gmail.com
                   </a>
@@ -114,7 +114,7 @@ export default function LegalPage({ mode }: LegalPageProps) {
             </>
           ) : (
             <>
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#10B981]">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#6E7F6B]">
                 <FileText size={16} />
                 <span>Atualizado em 2026 • OneClickObra</span>
               </div>
@@ -162,7 +162,7 @@ export default function LegalPage({ mode }: LegalPageProps) {
                   enviadas para{' '}
                   <a
                     href="mailto:OneClickObra@gmail.com?subject=Termos%20de%20Uso"
-                    className="font-semibold text-[#10B981] hover:underline"
+                    className="font-semibold text-[#6E7F6B] hover:underline"
                   >
                     OneClickObra@gmail.com
                   </a>
@@ -209,7 +209,7 @@ export default function LegalPage({ mode }: LegalPageProps) {
                 <dd className="mt-1 font-semibold text-navy-900">
                   <a
                     href="mailto:OneClickObra@gmail.com?subject=Privacidade%20e%20LGPD"
-                    className="text-[#10B981] hover:underline"
+                    className="text-[#6E7F6B] hover:underline"
                   >
                     OneClickObra@gmail.com
                   </a>

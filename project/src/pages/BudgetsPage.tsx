@@ -37,7 +37,7 @@ export default function BudgetsPage() {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl text-center">
         <p className="text-xs font-extrabold uppercase tracking-widest text-[#9E472A]">Orçamentos da obra</p>
-        <h1 className="mt-2 text-3xl font-extrabold text-[#1B302C] sm:text-4xl">Peça, compare e contrate com segurança</h1>
+        <h1 className="mt-2 text-3xl font-extrabold text-[#263026] sm:text-4xl">Peça, compare e contrate com segurança</h1>
         <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
           Organize sua solicitação e compare propostas antes de aprovar o contrato.
         </p>
@@ -64,7 +64,7 @@ export default function BudgetsPage() {
         {activeTab === 'request' ? (
           <form onSubmit={saveRequest} className="grid gap-5 p-5 sm:p-8">
             <div className="grid gap-5 md:grid-cols-2">
-              <label className="text-sm font-bold text-[#1B302C]">
+              <label className="text-sm font-bold text-[#263026]">
                 Tipo de serviço
                 <input
                   required
@@ -74,7 +74,7 @@ export default function BudgetsPage() {
                   className="mt-2 w-full rounded-xl border border-stone-300 px-4 py-3 font-normal outline-none focus:border-[#9E472A]"
                 />
               </label>
-              <label className="text-sm font-bold text-[#1B302C]">
+              <label className="text-sm font-bold text-[#263026]">
                 Cidade
                 <input
                   required
@@ -85,7 +85,7 @@ export default function BudgetsPage() {
                 />
               </label>
             </div>
-            <label className="text-sm font-bold text-[#1B302C]">
+            <label className="text-sm font-bold text-[#263026]">
               Descrição do trabalho
               <textarea
                 required
@@ -96,7 +96,7 @@ export default function BudgetsPage() {
                 className="mt-2 w-full resize-y rounded-xl border border-stone-300 px-4 py-3 font-normal outline-none focus:border-[#9E472A]"
               />
             </label>
-            <label className="text-sm font-bold text-[#1B302C]">
+            <label className="text-sm font-bold text-[#263026]">
               Estimativa de orçamento
               <input
                 value={form.budget}
@@ -121,7 +121,7 @@ export default function BudgetsPage() {
                 <article key={proposal.name} className="rounded-2xl border border-stone-200 bg-[#FFFDF9] p-5">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <h2 className="font-extrabold text-[#1B302C]">{proposal.name}</h2>
+                      <h2 className="font-extrabold text-[#263026]">{proposal.name}</h2>
                       <p className="mt-1 text-xs text-slate-600">{proposal.specialty}</p>
                     </div>
                     <span className="flex items-center gap-1 rounded-full bg-green-100 px-2 py-1 text-xs font-bold text-green-800">
@@ -135,7 +135,7 @@ export default function BudgetsPage() {
                   <button
                     type="button"
                     onClick={() => navigate({ name: 'contracts' })}
-                    className="mt-5 w-full rounded-full bg-[#10B981] px-4 py-2.5 text-sm font-extrabold text-[#0B1917] hover:bg-[#059669]"
+                    className="mt-5 w-full rounded-full bg-[#6E7F6B] px-4 py-2.5 text-sm font-extrabold text-[#0B1917] hover:bg-[#4A5848]"
                   >
                     Aprovar e Gerar Contrato →
                   </button>

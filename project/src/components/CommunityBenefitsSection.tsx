@@ -126,7 +126,7 @@ export default function CommunityBenefitsSection() {
       <section className="bg-orange-50/70 py-12 sm:py-16" aria-labelledby="coupons-title">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-start gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#10B981] text-[#0B1917]"><BadgePercent size={23} /></span>
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#6E7F6B] text-[#0B1917]"><BadgePercent size={23} /></span>
             <div><p className="text-sm font-bold uppercase tracking-wider text-orange-700">Benefícios para a comunidade</p><h2 id="coupons-title" className="mt-1 section-title">Clube de Descontos OneClickObra</h2><p className="mt-2 text-sm text-slate-600">Resgate seu código e consulte os termos e disponibilidade com o parceiro.</p></div>
           </div>
           {message && <p role="status" className="mt-4 rounded-lg bg-white p-3 text-sm text-slate-700 shadow-sm">{message}</p>}
