@@ -59,7 +59,7 @@ export default function CrachaProfissional({
 
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5">
-              <div className="flex h-6 w-6 items-center justify-center rounded-md bg-orange-500 text-white">
+              <div className="flex h-6 w-6 items-center justify-center rounded-md bg-[#00D09C] text-[#0B1917]">
                 <HardHat className="h-3.5 w-3.5" />
               </div>
               <span className="text-sm font-extrabold tracking-tight">

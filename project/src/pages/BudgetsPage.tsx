@@ -135,7 +135,7 @@ export default function BudgetsPage() {
                   <button
                     type="button"
                     onClick={() => navigate({ name: 'contracts' })}
-                    className="mt-5 w-full rounded-full bg-[#FF6B00] px-4 py-2.5 text-sm font-extrabold text-white hover:bg-[#9E472A]"
+                    className="mt-5 w-full rounded-full bg-[#00D09C] px-4 py-2.5 text-sm font-extrabold text-[#0B1917] hover:bg-[#9E472A]"
                   >
                     Aprovar e Gerar Contrato →
                   </button>

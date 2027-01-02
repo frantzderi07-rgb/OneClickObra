@@ -145,7 +145,7 @@ export default function JobsPage({ initialSpecialty = 'all', initialCity = 'all'
               <button
                 type="button"
                 onClick={() => setCity('Andradina')}
-                className="rounded-full bg-orange-500 px-3 py-2 text-xs font-bold text-white"
+                className="rounded-full bg-[#00D09C] px-3 py-2 text-xs font-bold text-[#0B1917]"
               >
                 ⭐ Destaque Regional: Andradina - SP, Três Lagoas - MS e Ilha Solteira - SP
               </button>
