@@ -87,13 +87,13 @@ export default function ObraXRayComparator() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="inline-flex items-center gap-2 rounded-full border border-[#B88A44]/40 bg-[#F5F2EB] px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#9E472A]">
+          <p className="inline-flex items-center gap-2 rounded-full border border-[#D97706]/40 bg-[#F5F2EB] px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#9E472A]">
             <ArrowLeftRight size={14} />
             Raio-X da Obra
           </p>
           <h2
             id="obra-xray-title"
-            className="mt-3 text-2xl font-extrabold tracking-tight text-[#263026] sm:text-3xl lg:text-4xl"
+            className="mt-3 text-2xl font-extrabold tracking-tight text-[#1B302C] sm:text-3xl lg:text-4xl"
           >
             Antes vs. Depois com a OneClickObra
           </h2>
@@ -106,9 +106,9 @@ export default function ObraXRayComparator() {
         {/* Container do comparador interativo */}
         <div className="relative mt-10 select-none overflow-hidden rounded-3xl border border-[#D6CFC7] shadow-xl">
           {/* CAMADA BASE: LADO DIREITO (Com OneClickObra) */}
-          <div className="min-h-[430px] bg-[#263026] p-6 text-[#F5F2EB] sm:min-h-[400px] sm:p-10">
+          <div className="min-h-[430px] bg-[#1B302C] p-6 text-[#F5F2EB] sm:min-h-[400px] sm:p-10">
             <div className="ml-auto max-w-md lg:max-w-lg">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#B88A44]/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#B88A44]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D97706]/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#D97706]">
                 <CheckCircle2 size={14} />
                 Com OneClickObra
               </span>
@@ -122,7 +122,7 @@ export default function ObraXRayComparator() {
                     key={title}
                     type="button"
                     onClick={() => navigate(target)}
-                    className="relative z-20 group flex w-full items-center justify-between gap-3 rounded-2xl border border-[#64748B] bg-[#263026] p-3.5 text-left transition hover:border-[#B88A44] hover:bg-[#263026]"
+                    className="relative z-20 group flex w-full items-center justify-between gap-3 rounded-2xl border border-[#64748B] bg-[#1B302C] p-3.5 text-left transition hover:border-[#D97706] hover:bg-[#1B302C]"
                   >
                     <div className="flex items-start gap-3">
                       <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#9E472A] text-[#F5F2EB]">
@@ -133,7 +133,7 @@ export default function ObraXRayComparator() {
                         <p className="mt-0.5 text-xs leading-snug text-[#F5F2EB]/75">{detail}</p>
                       </div>
                     </div>
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#B88A44] px-3 py-1 text-[11px] font-bold text-[#263026] transition group-hover:translate-x-0.5">
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#D97706] px-3 py-1 text-[11px] font-bold text-[#1B302C] transition group-hover:translate-x-0.5">
                       {cta}
                       <ArrowRight size={12} />
                     </span>
@@ -181,7 +181,7 @@ export default function ObraXRayComparator() {
           <div
             aria-hidden="true"
             style={{ left: `${splitPercent}%` }}
-            className="pointer-events-none absolute inset-y-0 z-30 w-0.5 -translate-x-1/2 bg-[#B88A44] shadow-lg"
+            className="pointer-events-none absolute inset-y-0 z-30 w-0.5 -translate-x-1/2 bg-[#D97706] shadow-lg"
           >
             <div className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#F5F2EB] bg-[#9E472A] text-[#F5F2EB] shadow-xl">
               <ArrowLeftRight size={18} />
@@ -207,7 +207,7 @@ export default function ObraXRayComparator() {
               key={`shortcut-${title}`}
               type="button"
               onClick={() => navigate(target)}
-              className="group flex items-center justify-between gap-2 rounded-2xl border border-[#D6CFC7] bg-[#F5F2EB] px-4 py-3 text-left text-xs font-bold text-[#263026] transition hover:border-[#9E472A] hover:bg-white sm:text-sm"
+              className="group flex items-center justify-between gap-2 rounded-2xl border border-[#D6CFC7] bg-[#F5F2EB] px-4 py-3 text-left text-xs font-bold text-[#1B302C] transition hover:border-[#9E472A] hover:bg-white sm:text-sm"
             >
               <span className="flex items-center gap-2.5">
                 <Icon size={16} className="shrink-0 text-[#9E472A]" />

@@ -184,10 +184,10 @@ export function PracticalVideoCard() {
       <button type="button" onClick={() => setOpen(true)} className="group flex w-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-sm transition hover:shadow-lg sm:flex-row">
         <span className="relative block aspect-video shrink-0 overflow-hidden bg-navy-900 sm:aspect-auto sm:w-2/5">
           <img src={videos[2].thumbnail} alt={videos[2].alt} loading="lazy" className="h-full w-full object-cover" />
-          <span className="absolute inset-0 grid place-items-center bg-navy-950/20"><span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#6E7F6B] text-[#0B1917]"><Play size={20} fill="currentColor" /></span></span>
+          <span className="absolute inset-0 grid place-items-center bg-navy-950/20"><span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#00D09C] text-[#0B1917]"><Play size={20} fill="currentColor" /></span></span>
         </span>
         <span className="flex flex-1 flex-col justify-center p-5">
-          <span className="text-xs font-bold uppercase tracking-wide text-[#6E7F6B]">Vídeo prático</span>
+          <span className="text-xs font-bold uppercase tracking-wide text-[#00D09C]">Vídeo prático</span>
           <span className="mt-2 font-display text-lg font-bold text-navy-900">{videos[2].title}</span>
           <span className="mt-1 text-sm text-gray-600">Assista a orientações rápidas sobre materiais e execução.</span>
         </span>
@@ -262,13 +262,13 @@ function VideoModal({ video, onClose }: { video: (typeof videos)[number]; onClos
                   'linear-gradient(135deg, rgba(13,27,30,.98), rgba(19,38,42,.94) 58%, rgba(0,208,156,.18)), url(https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=85)',
               }}
             >
-              <span className="absolute right-3 top-3 z-10 rounded-full bg-[#6E7F6B] px-3 py-1 text-[10px] font-bold text-[#0B1917] sm:right-6 sm:top-6 sm:text-xs">
+              <span className="absolute right-3 top-3 z-10 rounded-full bg-[#00D09C] px-3 py-1 text-[10px] font-bold text-[#0B1917] sm:right-6 sm:top-6 sm:text-xs">
                 APRESENTAÇÃO DEMONSTRATIVA
               </span>
 
               <div className="relative z-[2] grid flex-1 gap-5 p-5 pt-14 sm:gap-8 sm:p-10 sm:pt-12 lg:grid-cols-[1fr_420px] lg:items-center">
                 <div>
-                  <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#6E7F6B]">
+                  <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#00D09C]">
                     {steps[step].eyebrow}
                   </span>
                   <h3 className="mt-3 max-w-xl font-display text-2xl font-extrabold sm:text-4xl">
@@ -286,7 +286,7 @@ function VideoModal({ video, onClose }: { video: (typeof videos)[number]; onClos
                         ['100%', 'processo gratuito'],
                       ].map(([value, label]) => (
                         <div key={label} className="rounded-xl border border-white/15 bg-white/10 p-3 backdrop-blur-sm sm:p-4">
-                          <strong className="block text-lg text-[#6E7F6B] sm:text-2xl">{value}</strong>
+                          <strong className="block text-lg text-[#00D09C] sm:text-2xl">{value}</strong>
                           <span className="mt-1 block text-[10px] leading-tight text-white/75 sm:text-xs">{label}</span>
                         </div>
                       ))}
@@ -318,8 +318,8 @@ function VideoModal({ video, onClose }: { video: (typeof videos)[number]; onClos
                         ['R$ 230', 'economia possível'],
                         ['24h', 'entrega disponível'],
                       ].map(([value, label]) => (
-                        <div key={label} className="rounded-xl border border-[#6E7F6B]/25 bg-white/10 p-3 backdrop-blur-sm sm:p-4">
-                          <strong className="block text-lg text-[#6E7F6B] sm:text-2xl">{value}</strong>
+                        <div key={label} className="rounded-xl border border-[#00D09C]/25 bg-white/10 p-3 backdrop-blur-sm sm:p-4">
+                          <strong className="block text-lg text-[#00D09C] sm:text-2xl">{value}</strong>
                           <span className="mt-1 block text-[10px] leading-tight text-white/75 sm:text-xs">{label}</span>
                         </div>
                       ))}
@@ -330,7 +330,7 @@ function VideoModal({ video, onClose }: { video: (typeof videos)[number]; onClos
                 <div className="rounded-2xl border border-white/15 bg-white p-4 text-navy-900 shadow-2xl sm:p-5">
                   {step === 0 && (
                     <>
-                      <span className="text-xs font-extrabold uppercase tracking-wider text-[#6E7F6B]">Pedido publicado</span>
+                      <span className="text-xs font-extrabold uppercase tracking-wider text-[#00D09C]">Pedido publicado</span>
                       <h4 className="mt-2 font-display text-lg font-bold">Reforma estrutural • 45 m²</h4>
                       <p className="mt-2 text-sm leading-relaxed text-slate-600">Levantar 6 colunas, vigas e bater laje residencial.</p>
                       <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
@@ -341,7 +341,7 @@ function VideoModal({ video, onClose }: { video: (typeof videos)[number]; onClos
                   )}
                   {step === 1 && (
                     <>
-                      <span className="text-xs font-extrabold uppercase tracking-wider text-[#6E7F6B]">Comparação de perfis</span>
+                      <span className="text-xs font-extrabold uppercase tracking-wider text-[#00D09C]">Comparação de perfis</span>
                       <h4 className="mt-2 font-display text-lg font-bold">Escolha pelo perfil certo</h4>
                       <div className="mt-4 space-y-2">
                         {['Experiência comprovada', 'Avaliações verificadas', 'Resposta rápida'].map((label) => (
@@ -355,9 +355,9 @@ function VideoModal({ video, onClose }: { video: (typeof videos)[number]; onClos
                   )}
                   {step === 2 && (
                     <>
-                      <span className="text-xs font-extrabold uppercase tracking-wider text-[#6E7F6B]">Contrato e contratação</span>
+                      <span className="text-xs font-extrabold uppercase tracking-wider text-[#00D09C]">Contrato e contratação</span>
                       <h4 className="mt-2 font-display text-lg font-bold">Pronto para começar</h4>
-                      <p className="mt-3 rounded-xl border border-dashed border-[#6E7F6B]/50 bg-[#FFFDF9] p-3 text-sm leading-relaxed text-slate-700">
+                      <p className="mt-3 rounded-xl border border-dashed border-[#00D09C]/50 bg-[#FFFDF9] p-3 text-sm leading-relaxed text-slate-700">
                         Compare propostas, confirme o orçamento e avance para a página de contratação.
                       </p>
                     </>
@@ -390,7 +390,7 @@ function VideoModal({ video, onClose }: { video: (typeof videos)[number]; onClos
                   <button
                     type="button"
                     onClick={handleNext}
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#6E7F6B] px-4 py-2.5 text-sm font-extrabold text-[#0B1917]"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#00D09C] px-4 py-2.5 text-sm font-extrabold text-[#0B1917]"
                   >
                     {step === steps.length - 1 ? 'Testar agora na prática →' : 'Próxima etapa'}
                     {step < steps.length - 1 && <ArrowRight size={16} />}

@@ -106,6 +106,16 @@ export default function Navbar({ currentRoute, activeSlideIndex = 1, onNavigate 
           0% { transform: translateX(100vw); }
           100% { transform: translateX(-100%); }
         }
+        @media (max-width: 640px) {
+          @keyframes ocoSmoothMarqueeMobile {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+          }
+          .oco-slogan-runner {
+            animation-name: ocoSmoothMarqueeMobile;
+            animation-duration: 14s;
+          }
+        }
         .oco-slogan-runner {
           white-space: nowrap;
           font-size: 0.78rem;
@@ -173,7 +183,7 @@ export default function Navbar({ currentRoute, activeSlideIndex = 1, onNavigate 
           gap: 6px;
           background: none;
           border: none;
-          color: #263026;
+          color: #1B302C;
           font-weight: 600;
           font-size: 0.9rem;
           padding: 8px 12px;
@@ -197,7 +207,7 @@ export default function Navbar({ currentRoute, activeSlideIndex = 1, onNavigate 
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          background-color: #263026;
+          background-color: #1B302C;
           color: #fff;
           border: none;
           padding: 8px 16px;
@@ -214,7 +224,7 @@ export default function Navbar({ currentRoute, activeSlideIndex = 1, onNavigate 
           padding: 8px 12px;
           font-size: 1.1rem;
           cursor: pointer;
-          color: #263026;
+          color: #1B302C;
         }
         .oco-mobile-drawer {
           display: none;

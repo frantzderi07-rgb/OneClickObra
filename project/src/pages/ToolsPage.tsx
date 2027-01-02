@@ -128,7 +128,7 @@ function buildQuotePrintableHtml(params: {
     * { box-sizing: border-box; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      color: #263026;
+      color: #1B302C;
       background: #ffffff;
       margin: 0;
       padding: 0;
@@ -177,16 +177,16 @@ function buildQuotePrintableHtml(params: {
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: #6E7F6B;
+      color: #00D09C;
     }
-    .company-title { margin: 2px 0 0; font-size: 18px; font-weight: 800; color: #263026; }
-    .brand-name { font-size: 18px; font-weight: 800; color: #263026; }
-    .brand-accent { color: #6E7F6B; }
+    .company-title { margin: 2px 0 0; font-size: 18px; font-weight: 800; color: #1B302C; }
+    .brand-name { font-size: 18px; font-weight: 800; color: #1B302C; }
+    .brand-accent { color: #00D09C; }
     .brand-sub { margin: 2px 0 0; font-size: 11px; color: #64748b; }
     .meta-right { text-align: right; }
     .pro-pill {
       display: inline-block;
-      background: #263026;
+      background: #1B302C;
       color: #ffffff;
       font-size: 10px;
       font-weight: 700;
@@ -195,7 +195,7 @@ function buildQuotePrintableHtml(params: {
       border-radius: 999px;
     }
     .date-text { margin: 5px 0 0; font-size: 11px; color: #475569; }
-    .doc-title { margin: 0 0 14px; font-size: 20px; font-weight: 800; color: #263026; }
+    .doc-title { margin: 0 0 14px; font-size: 20px; font-weight: 800; color: #1B302C; }
     .parties-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -216,7 +216,7 @@ function buildQuotePrintableHtml(params: {
       letter-spacing: 0.05em;
       color: #64748b;
     }
-    .party-value { display: block; margin-top: 3px; font-size: 13.5px; font-weight: 700; color: #263026; }
+    .party-value { display: block; margin-top: 3px; font-size: 13.5px; font-weight: 700; color: #1B302C; }
     table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 12px; }
     th {
       text-align: left;
@@ -242,7 +242,7 @@ function buildQuotePrintableHtml(params: {
       padding: 14px 18px;
     }
     .total-label { font-size: 13px; font-weight: 700; color: #334155; }
-    .total-value { font-size: 20px; font-weight: 800; color: #263026; }
+    .total-value { font-size: 20px; font-weight: 800; color: #1B302C; }
     .watermark-bg {
       position: fixed;
       top: 50%;
@@ -601,8 +601,8 @@ export default function ToolsPage() {
                 onClick={() => setActiveTab(card.id)}
                 className={`group overflow-hidden rounded-2xl border text-left transition-all duration-200 ${
                   selected
-                    ? 'border-[#6E7F6B] bg-[#FFFDF9] shadow-lg ring-2 ring-[#6E7F6B]/20'
-                    : 'border-stone-200/90 bg-[#FFFDF9] shadow-sm hover:-translate-y-1 hover:border-[#6E7F6B]/60 hover:shadow-md'
+                    ? 'border-[#00D09C] bg-[#FFFDF9] shadow-lg ring-2 ring-[#00D09C]/20'
+                    : 'border-stone-200/90 bg-[#FFFDF9] shadow-sm hover:-translate-y-1 hover:border-[#00D09C]/60 hover:shadow-md'
                 }`}
               >
                 <div className="relative h-44 w-full overflow-hidden bg-slate-900">
@@ -623,8 +623,8 @@ export default function ToolsPage() {
                     <span
                       className={`flex h-9 w-9 items-center justify-center rounded-xl transition ${
                         selected
-                          ? 'bg-[#6E7F6B] text-[#0B1917]'
-                          : 'bg-orange-100/80 text-[#6E7F6B] group-hover:bg-[#6E7F6B] group-hover:text-[#0B1917]'
+                          ? 'bg-[#00D09C] text-[#0B1917]'
+                          : 'bg-orange-100/80 text-[#00D09C] group-hover:bg-[#00D09C] group-hover:text-[#0B1917]'
                       }`}
                     >
                       <Icon size={18} />
@@ -646,7 +646,7 @@ export default function ToolsPage() {
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200/80 pb-4">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#6E7F6B]">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#00D09C]">
                     Calculadora de Materiais
                   </span>
                   <h3 className="mt-1 text-xl font-extrabold text-slate-900">
@@ -665,7 +665,7 @@ export default function ToolsPage() {
                     min={1}
                     value={areaM2}
                     onChange={(e) => setAreaM2(Math.max(1, Number(e.target.value)))}
-                    className="mt-2 w-full rounded-xl border border-stone-300 bg-[#FFFDF9] px-4 py-2.5 text-sm font-semibold text-slate-900 focus:border-[#6E7F6B] focus:outline-none"
+                    className="mt-2 w-full rounded-xl border border-stone-300 bg-[#FFFDF9] px-4 py-2.5 text-sm font-semibold text-slate-900 focus:border-[#00D09C] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -678,7 +678,7 @@ export default function ToolsPage() {
                     max={30}
                     value={wastePercent}
                     onChange={(e) => setWastePercent(Math.max(0, Number(e.target.value)))}
-                    className="mt-2 w-full rounded-xl border border-stone-300 bg-[#FFFDF9] px-4 py-2.5 text-sm font-semibold text-slate-900 focus:border-[#6E7F6B] focus:outline-none"
+                    className="mt-2 w-full rounded-xl border border-stone-300 bg-[#FFFDF9] px-4 py-2.5 text-sm font-semibold text-slate-900 focus:border-[#00D09C] focus:outline-none"
                   />
                 </div>
               </div>
@@ -716,7 +716,7 @@ export default function ToolsPage() {
             <div>
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200/80 pb-4">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#6E7F6B]">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#00D09C]">
                     Guia de Orçamento
                   </span>
                   <h3 className="mt-1 text-xl font-extrabold text-slate-900">
@@ -735,7 +735,7 @@ export default function ToolsPage() {
                   <button
                     type="button"
                     onClick={addStage}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#6E7F6B] px-4 py-2 text-xs font-semibold text-[#0B1917] shadow-xs transition hover:bg-[#4A5848] sm:text-sm"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#00D09C] px-4 py-2 text-xs font-semibold text-[#0B1917] shadow-xs transition hover:bg-[#059669] sm:text-sm"
                   >
                     <Plus size={16} />
                     <span>Adicionar etapa</span>
@@ -761,7 +761,7 @@ export default function ToolsPage() {
                     type="text"
                     value={clientName}
                     onChange={(e) => setClientName(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-stone-300 bg-[#FFFDF9] px-3.5 py-2 text-sm text-slate-900 focus:border-[#6E7F6B] focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-stone-300 bg-[#FFFDF9] px-3.5 py-2 text-sm text-slate-900 focus:border-[#00D09C] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -772,7 +772,7 @@ export default function ToolsPage() {
                     type="text"
                     value={professionalName}
                     onChange={(e) => setProfessionalName(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-stone-300 bg-[#FFFDF9] px-3.5 py-2 text-sm text-slate-900 focus:border-[#6E7F6B] focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-stone-300 bg-[#FFFDF9] px-3.5 py-2 text-sm text-slate-900 focus:border-[#00D09C] focus:outline-none"
                   />
                 </div>
               </div>
@@ -786,7 +786,7 @@ export default function ToolsPage() {
                       Logotipo da Empresa (Cabeçalho PDF PRO)
                     </label>
                     <div className="mt-2 flex flex-wrap items-center gap-3">
-                      <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-stone-300 bg-[#FFFDF9] px-3.5 py-2 text-xs font-semibold text-slate-800 transition hover:border-[#6E7F6B] hover:text-[#6E7F6B]">
+                      <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-stone-300 bg-[#FFFDF9] px-3.5 py-2 text-xs font-semibold text-slate-800 transition hover:border-[#00D09C] hover:text-[#00D09C]">
                         <ImagePlus size={15} />
                         <span>Enviar logo (PNG/JPG)</span>
                         <input
@@ -801,7 +801,7 @@ export default function ToolsPage() {
                         value={companyLogo.startsWith('data:') ? '' : companyLogo}
                         onChange={(e) => setCompanyLogo(e.target.value)}
                         placeholder="Ou cole a URL da sua logo..."
-                        className="min-w-0 flex-1 rounded-xl border border-stone-300 bg-[#FFFDF9] px-3 py-2 text-xs text-slate-900 focus:border-[#6E7F6B] focus:outline-none"
+                        className="min-w-0 flex-1 rounded-xl border border-stone-300 bg-[#FFFDF9] px-3 py-2 text-xs text-slate-900 focus:border-[#00D09C] focus:outline-none"
                       />
                       {companyLogo.trim() && !isSafeImageUrl(companyLogo) && (
                         <p role="alert" className="w-full text-[11px] font-medium text-red-600">
@@ -839,7 +839,7 @@ export default function ToolsPage() {
                         value={templateName}
                         onChange={(e) => setTemplateName(e.target.value)}
                         placeholder="Nome do modelo (ex.: Reforma Banheiro)"
-                        className="min-w-0 flex-1 rounded-xl border border-stone-300 bg-[#FFFDF9] px-3 py-2 text-xs text-slate-900 focus:border-[#6E7F6B] focus:outline-none"
+                        className="min-w-0 flex-1 rounded-xl border border-stone-300 bg-[#FFFDF9] px-3 py-2 text-xs text-slate-900 focus:border-[#00D09C] focus:outline-none"
                       />
                       <button
                         type="submit"
@@ -869,7 +869,7 @@ export default function ToolsPage() {
                             <button
                               type="button"
                               onClick={() => handleApplyTemplate(tpl)}
-                              className="inline-flex items-center gap-1 hover:text-[#6E7F6B]"
+                              className="inline-flex items-center gap-1 hover:text-[#00D09C]"
                             >
                               <FolderOpen size={12} />
                               <span>{tpl.name}</span>
@@ -1003,7 +1003,7 @@ export default function ToolsPage() {
           {/* Encart OneClickObra PRO integrado ao Mercado Pago */}
           <div className="mt-8 flex flex-col justify-between gap-4 rounded-2xl border border-orange-300/70 bg-gradient-to-r from-slate-900 via-slate-900 to-zinc-900 p-6 text-white shadow-md sm:flex-row sm:items-center">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-[#6E7F6B]/20 px-3 py-0.5 text-xs font-bold text-[#6E7F6B]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-[#00D09C]/20 px-3 py-0.5 text-xs font-bold text-[#00D09C]">
                 <Crown size={14} />
                 <span>PLANO ORÇAMENTO PRO</span>
               </div>
@@ -1034,7 +1034,7 @@ export default function ToolsPage() {
                 type="button"
                 disabled={authLoading}
                 onClick={handleProClick}
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#6E7F6B] px-5 py-3 text-sm font-semibold text-[#0B1917] shadow-sm transition hover:bg-[#4A5848] disabled:opacity-60"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#00D09C] px-5 py-3 text-sm font-semibold text-[#0B1917] shadow-sm transition hover:bg-[#059669] disabled:opacity-60"
               >
                 <Sparkles size={16} />
                 <span>Ativar Plano Orçamento PRO</span>
@@ -1046,7 +1046,7 @@ export default function ToolsPage() {
           {/* Atalho para o Gerador de Contratos Blindados */}
           <div className="mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-stone-200 bg-[#FFFDF9] p-6 sm:flex-row sm:items-center">
             <div className="flex items-start gap-3.5">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-[#6E7F6B]">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-[#00D09C]">
                 <FileText size={21} />
               </span>
               <div>
@@ -1102,7 +1102,7 @@ export default function ToolsPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-100 px-3 py-1 text-xs font-bold text-[#6E7F6B]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-100 px-3 py-1 text-xs font-bold text-[#00D09C]">
                 <Crown size={14} /> OneClickObra PRO
               </span>
               <button
@@ -1140,7 +1140,7 @@ export default function ToolsPage() {
                   setProLimitModalOpen(false);
                   handleProClick();
                 }}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#6E7F6B] px-5 py-2 text-sm font-semibold text-[#0B1917] transition hover:bg-[#4A5848]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#00D09C] px-5 py-2 text-sm font-semibold text-[#0B1917] transition hover:bg-[#059669]"
               >
                 <Sparkles size={15} />
                 <span>Ativar OneClickObra PRO</span>

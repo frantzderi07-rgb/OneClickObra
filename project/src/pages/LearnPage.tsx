@@ -445,7 +445,7 @@ export default function LearnPage() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         {/* Section Cursos e capacitações */}
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-[#6E7F6B]">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#00D09C]">
             Cursos e capacitações
           </p>
           <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
@@ -456,14 +456,14 @@ export default function LearnPage() {
             {COURSES.map((course) => (
               <div
                 key={course.id}
-                className="flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-[#FFFDF9] p-6 shadow-sm transition hover:-translate-y-1 hover:border-[#6E7F6B]/70 hover:shadow-md"
+                className="flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-[#FFFDF9] p-6 shadow-sm transition hover:-translate-y-1 hover:border-[#00D09C]/70 hover:shadow-md"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="rounded-full bg-[#F5F2EB] px-3 py-1 text-xs font-bold text-slate-800">
                       {course.level}
                     </span>
-                    <span className="text-xs font-semibold text-[#6E7F6B]">
+                    <span className="text-xs font-semibold text-[#00D09C]">
                       Carga horária: {course.hours}
                     </span>
                   </div>
@@ -478,7 +478,7 @@ export default function LearnPage() {
                   <button
                     type="button"
                     onClick={() => openCourseModal(course)}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#6E7F6B] px-4 py-2.5 text-sm font-semibold text-[#0B1917] transition hover:bg-[#4A5848]"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#00D09C] px-4 py-2.5 text-sm font-semibold text-[#0B1917] transition hover:bg-[#059669]"
                   >
                     <Award size={17} />
                     <span>Emitir selo grátis</span>
@@ -491,7 +491,7 @@ export default function LearnPage() {
 
         {/* Section Guias práticos e planilhas */}
         <div className="mt-14">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#6E7F6B]">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#00D09C]">
             Guias práticos e planilhas
           </p>
           <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
@@ -502,11 +502,11 @@ export default function LearnPage() {
             {PRACTICAL_GUIDES.map((guide) => (
               <div
                 key={guide.id}
-                className="flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-[#FFFDF9] p-6 shadow-sm transition hover:border-[#6E7F6B]/60"
+                className="flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-[#FFFDF9] p-6 shadow-sm transition hover:border-[#00D09C]/60"
               >
                 <div>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F2EB] px-3 py-1 text-xs font-semibold text-slate-800">
-                    <FileText size={13} className="text-[#6E7F6B]" />
+                    <FileText size={13} className="text-[#00D09C]" />
                     <span>{guide.format}</span>
                   </span>
                   <h3 className="mt-3 text-lg font-bold text-slate-900">{guide.title}</h3>
@@ -519,7 +519,7 @@ export default function LearnPage() {
                   <button
                     type="button"
                     onClick={() => handleGuideOpen(guide)}
-                    className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-[#FFFDF9] px-5 py-2.5 text-sm font-semibold text-slate-900 transition hover:border-[#6E7F6B] hover:bg-[#F5F2EB] hover:text-[#6E7F6B]"
+                    className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-[#FFFDF9] px-5 py-2.5 text-sm font-semibold text-slate-900 transition hover:border-[#00D09C] hover:bg-[#F5F2EB] hover:text-[#00D09C]"
                   >
                     <BookOpen size={16} />
                     <span>Acessar material interativo</span>
@@ -546,7 +546,7 @@ export default function LearnPage() {
             <div className="flex items-start justify-between gap-4 border-b border-stone-200 pb-4">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-orange-100 px-3 py-0.5 text-xs font-bold text-[#6E7F6B]">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-orange-100 px-3 py-0.5 text-xs font-bold text-[#00D09C]">
                     <Sparkles size={13} /> Assistente Técnico IA
                   </span>
                   <span className="text-xs font-semibold text-slate-500">
@@ -577,7 +577,7 @@ export default function LearnPage() {
                 <button
                   type="button"
                   onClick={regenerateAiPack}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-[#FFFDF9] px-3 py-1 text-xs font-semibold text-slate-700 transition hover:border-[#6E7F6B] hover:text-[#6E7F6B]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-[#FFFDF9] px-3 py-1 text-xs font-semibold text-slate-700 transition hover:border-[#00D09C] hover:text-[#00D09C]"
                 >
                   <RefreshCw size={12} />
                   <span>Novo resumo e perguntas (IA)</span>
@@ -587,7 +587,7 @@ export default function LearnPage() {
               <ul className="mt-3 space-y-2 text-sm text-slate-700">
                 {studyPack.summaryPoints.map((point, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#6E7F6B]" />
+                    <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#00D09C]" />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -617,7 +617,7 @@ export default function LearnPage() {
                             key={optIndex}
                             className={`flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 text-xs font-medium transition sm:text-sm ${
                               checked
-                                ? 'border-[#6E7F6B] bg-orange-50/70 text-slate-900'
+                                ? 'border-[#00D09C] bg-orange-50/70 text-slate-900'
                                 : 'border-stone-200 bg-[#FFFDF9] text-slate-700 hover:border-stone-300'
                             }`}
                           >
@@ -629,7 +629,7 @@ export default function LearnPage() {
                                 setAnswers((prev) => ({ ...prev, [qIndex]: optIndex }));
                                 setQuizSubmitted(false);
                               }}
-                              className="accent-[#6E7F6B]"
+                              className="accent-[#00D09C]"
                             />
                             <span>{opt}</span>
                           </label>
@@ -685,7 +685,7 @@ export default function LearnPage() {
                       placeholder="Ex: João da Silva"
                       value={studentName}
                       onChange={(e) => setStudentName(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-stone-300 bg-[#FFFDF9] px-3.5 py-2 text-sm text-slate-900 focus:border-[#6E7F6B] focus:outline-none"
+                      className="mt-1 w-full rounded-xl border border-stone-300 bg-[#FFFDF9] px-3.5 py-2 text-sm text-slate-900 focus:border-[#00D09C] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -701,7 +701,7 @@ export default function LearnPage() {
                         setStudentCpf(formatCpf(e.target.value));
                         if (cpfError) setCpfError('');
                       }}
-                      className="mt-1 w-full rounded-xl border border-stone-300 bg-[#FFFDF9] px-3.5 py-2 text-sm text-slate-900 focus:border-[#6E7F6B] focus:outline-none"
+                      className="mt-1 w-full rounded-xl border border-stone-300 bg-[#FFFDF9] px-3.5 py-2 text-sm text-slate-900 focus:border-[#00D09C] focus:outline-none"
                     />
                     {cpfError && (
                       <p role="alert" className="mt-1 text-xs font-medium text-red-600">
@@ -718,7 +718,7 @@ export default function LearnPage() {
                   <div className="sm:col-span-2">
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-2 rounded-full bg-[#6E7F6B] px-5 py-2.5 text-sm font-semibold text-[#0B1917] transition hover:bg-[#4A5848]"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#00D09C] px-5 py-2.5 text-sm font-semibold text-[#0B1917] transition hover:bg-[#059669]"
                     >
                       <Award size={16} />
                       <span>Gerar Certificado / Selo Digital</span>
@@ -727,12 +727,12 @@ export default function LearnPage() {
                 </form>
 
                 {certificateCode && (
-                  <div className="mt-6 rounded-2xl border-2 border-[#6E7F6B] bg-slate-900 p-6 text-white shadow-lg">
+                  <div className="mt-6 rounded-2xl border-2 border-[#00D09C] bg-slate-900 p-6 text-white shadow-lg">
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-3">
                       <span className="text-sm font-extrabold tracking-tight">
-                        One<span className="text-[#6E7F6B]">Click</span>Obra — SELO VERIFICADO
+                        One<span className="text-[#00D09C]">Click</span>Obra — SELO VERIFICADO
                       </span>
-                      <span className="rounded-full bg-[#6E7F6B]/20 px-3 py-0.5 text-xs font-mono font-bold text-[#6E7F6B]">
+                      <span className="rounded-full bg-[#00D09C]/20 px-3 py-0.5 text-xs font-mono font-bold text-[#00D09C]">
                         {certificateCode}
                       </span>
                     </div>
@@ -745,7 +745,7 @@ export default function LearnPage() {
 
                     <p className="mt-3 text-sm text-slate-200">
                       concluiu com êxito a avaliação técnica de{' '}
-                      <strong className="text-[#6E7F6B]">{selectedCourse.title}</strong>, com
+                      <strong className="text-[#00D09C]">{selectedCourse.title}</strong>, com
                       carga horária de <strong>{selectedCourse.hours}</strong>.
                     </p>
 
@@ -785,7 +785,7 @@ export default function LearnPage() {
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <span className="rounded-full bg-[#F5F2EB] px-3 py-1 text-xs font-semibold text-[#6E7F6B]">
+                <span className="rounded-full bg-[#F5F2EB] px-3 py-1 text-xs font-semibold text-[#00D09C]">
                   {activeGuide.format}
                 </span>
                 <h3 className="mt-2 text-xl font-extrabold text-slate-900">
@@ -809,7 +809,7 @@ export default function LearnPage() {
               </p>
               {activeGuide.previewHighlights.map((item) => (
                 <div key={item} className="flex items-start gap-2 text-sm text-slate-800">
-                  <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#6E7F6B]" />
+                  <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#00D09C]" />
                   <span>{item}</span>
                 </div>
               ))}
@@ -817,13 +817,13 @@ export default function LearnPage() {
 
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
               <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">
-                <ShieldAlert size={14} className="text-[#6E7F6B]" />
+                <ShieldAlert size={14} className="text-[#00D09C]" />
                 <span>Pronto para vincular seu link em CHECKOUT_URL</span>
               </span>
               <button
                 type="button"
                 onClick={() => setActiveGuide(null)}
-                className="rounded-full bg-[#6E7F6B] px-5 py-2 text-sm font-semibold text-[#0B1917] hover:bg-[#4A5848]"
+                className="rounded-full bg-[#00D09C] px-5 py-2 text-sm font-semibold text-[#0B1917] hover:bg-[#059669]"
               >
                 Concluir visualização
               </button>

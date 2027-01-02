@@ -143,7 +143,7 @@ export default function HomePage({
           <p className="text-xs font-bold uppercase tracking-widest text-[#9E472A] sm:text-sm">
             UMA PLATAFORMA PARA CONSTRUIR JUNTO
           </p>
-          <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#263026] sm:text-3xl lg:text-4xl">
+          <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#1B302C] sm:text-3xl lg:text-4xl">
             Da primeira busca à entrega da obra.
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#64748B] sm:text-base">
@@ -165,12 +165,12 @@ export default function HomePage({
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F5F2EB] text-[#9E472A] transition group-hover:bg-[#9E472A] group-hover:text-[#F5F2EB]">
                     <Icon size={22} />
                   </div>
-                  <span className="rounded-full border border-[#D6CFC7] bg-[#F5F2EB] px-2.5 py-1 text-[11px] font-semibold text-[#64748B] group-hover:border-[#B88A44] group-hover:text-[#263026]">
+                  <span className="rounded-full border border-[#D6CFC7] bg-[#F5F2EB] px-2.5 py-1 text-[11px] font-semibold text-[#64748B] group-hover:border-[#D97706] group-hover:text-[#1B302C]">
                     {badge}
                   </span>
                 </div>
 
-                <h3 className="mt-4 text-base font-bold text-[#263026] transition group-hover:text-[#9E472A]">
+                <h3 className="mt-4 text-base font-bold text-[#1B302C] transition group-hover:text-[#9E472A]">
                   {title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
@@ -190,7 +190,7 @@ export default function HomePage({
         </div>
 
         <div className="mt-8 flex flex-wrap items-center gap-2 text-xs font-medium text-[#64748B] sm:text-sm">
-          <CheckCircle2 size={16} className="text-[#B88A44]" />
+          <CheckCircle2 size={16} className="text-[#D97706]" />
           <span>OneClickObra — Quem entende de obra, encontra na OneClickObra.</span>
         </div>
       </section>

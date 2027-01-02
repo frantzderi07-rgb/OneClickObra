@@ -29,17 +29,17 @@ export function SecoesComplementares() {
     <div className="w-full space-y-16 py-10">
       {/* Números de Confiança */}
       <section className="max-w-5xl mx-auto px-4">
-        <div className="rounded-2xl border border-[#64748B]/40 bg-[#263026] text-[#F5F2EB] p-6 shadow-md grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+        <div className="rounded-2xl border border-[#64748B]/40 bg-[#1B302C] text-[#F5F2EB] p-6 shadow-md grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
           <div>
-            <p className="text-3xl font-extrabold text-[#B88A44]">1.200+</p>
+            <p className="text-3xl font-extrabold text-[#D97706]">1.200+</p>
             <p className="text-sm text-[#F5F2EB]/80 mt-1">Profissionais</p>
           </div>
           <div>
-            <p className="text-3xl font-extrabold text-[#B88A44]">350+</p>
+            <p className="text-3xl font-extrabold text-[#D97706]">350+</p>
             <p className="text-sm text-[#F5F2EB]/80 mt-1">Empresas</p>
           </div>
           <div>
-            <p className="text-3xl font-extrabold text-[#B88A44]">4.9/5 ★</p>
+            <p className="text-3xl font-extrabold text-[#D97706]">4.9/5 ★</p>
             <p className="text-sm text-[#F5F2EB]/80 mt-1">Avaliação média</p>
           </div>
         </div>
@@ -47,7 +47,7 @@ export function SecoesComplementares() {
 
       {/* Depoimentos */}
       <section className="max-w-5xl mx-auto px-4">
-        <h2 className="text-2xl sm:text-3xl font-bold text-center text-[#263026] mb-8">
+        <h2 className="text-2xl sm:text-3xl font-bold text-center text-[#1B302C] mb-8">
           Quem usa recomenda
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -57,7 +57,7 @@ export function SecoesComplementares() {
               className="p-6 rounded-2xl bg-white border border-[#D6CFC7] shadow-sm flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center gap-1 text-[#B88A44] mb-3">
+                <div className="flex items-center gap-1 text-[#D97706] mb-3">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="w-4 h-4 fill-current" />
                   ))}
@@ -71,7 +71,7 @@ export function SecoesComplementares() {
                   {dep.iniciais}
                 </div>
                 <div>
-                  <p className="font-semibold text-sm text-[#263026]">
+                  <p className="font-semibold text-sm text-[#1B302C]">
                     {dep.nome}
                   </p>
                   <p className="text-xs text-[#64748B]">{dep.cargo}</p>

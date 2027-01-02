@@ -34,7 +34,7 @@ export default function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 h-[82px] overflow-hidden border-b border-[#D6CFC7] bg-[#F5F2EB]/95 text-[#263026] shadow-sm backdrop-blur-md">
+      <header className="sticky top-0 z-40 h-[82px] overflow-hidden border-b border-[#D6CFC7] bg-[#F5F2EB]/95 text-[#1B302C] shadow-sm backdrop-blur-md">
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <div
             className="relative z-[15] flex h-full items-center"
@@ -63,7 +63,7 @@ export default function Header() {
                 <button
                   type="button"
                   onClick={() => goTo({ name: 'dashboard' })}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#D6CFC7] bg-white px-4 py-2 text-sm font-semibold text-[#263026] transition hover:border-[#263026]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#D6CFC7] bg-white px-4 py-2 text-sm font-semibold text-[#1B302C] transition hover:border-[#1B302C]"
                 >
                   <LayoutDashboard size={16} /> Painel
                 </button>
@@ -80,7 +80,7 @@ export default function Header() {
                 <button
                   type="button"
                   onClick={() => openAuth('signin', 'professional')}
-                  className="whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold text-[#263026] transition hover:text-[#9E472A]"
+                  className="whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold text-[#1B302C] transition hover:text-[#9E472A]"
                 >
                   Entrar
                 </button>
@@ -94,7 +94,7 @@ export default function Header() {
                 <button
                   type="button"
                   onClick={() => openAuth('signup', 'client')}
-                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#263026] px-4 py-2 text-sm font-semibold text-[#F5F2EB] shadow-sm transition hover:bg-[#263026]"
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#1B302C] px-4 py-2 text-sm font-semibold text-[#F5F2EB] shadow-sm transition hover:bg-[#1B302C]"
                 >
                   <Briefcase size={15} /> Contratar
                 </button>
@@ -104,7 +104,7 @@ export default function Header() {
 
           <button
             type="button"
-            className="relative z-[15] rounded-lg border border-[#D6CFC7] bg-white p-2 text-[#263026] transition hover:border-[#9E472A] hover:text-[#9E472A] lg:hidden"
+            className="relative z-[15] rounded-lg border border-[#D6CFC7] bg-white p-2 text-[#1B302C] transition hover:border-[#9E472A] hover:text-[#9E472A] lg:hidden"
             onClick={() => setMobileOpen((open) => !open)}
             aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={mobileOpen}
@@ -124,7 +124,7 @@ export default function Header() {
                   <button
                     type="button"
                     onClick={() => goTo({ name: 'dashboard' })}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#263026] px-4 py-2.5 text-sm font-semibold text-[#263026]"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#1B302C] px-4 py-2.5 text-sm font-semibold text-[#1B302C]"
                   >
                     <LayoutDashboard size={17} /> Painel
                   </button>
@@ -144,7 +144,7 @@ export default function Header() {
                   <button
                     type="button"
                     onClick={() => openAuth('signin', 'professional')}
-                    className="inline-flex w-full items-center justify-center rounded-full border border-[#263026] px-4 py-2.5 text-sm font-semibold text-[#263026]"
+                    className="inline-flex w-full items-center justify-center rounded-full border border-[#1B302C] px-4 py-2.5 text-sm font-semibold text-[#1B302C]"
                   >
                     Entrar
                   </button>
@@ -158,7 +158,7 @@ export default function Header() {
                   <button
                     type="button"
                     onClick={() => openAuth('signup', 'client')}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#263026] px-4 py-3 text-sm font-semibold text-[#F5F2EB]"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1B302C] px-4 py-3 text-sm font-semibold text-[#F5F2EB]"
                   >
                     <Briefcase size={17} /> Contratar
                   </button>

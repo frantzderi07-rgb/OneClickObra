@@ -50,7 +50,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-t border-[#6E7F6B]/10 bg-[#0A1417] text-white">
+    <footer className="border-t border-[#00D09C]/10 bg-[#162623] text-white">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-4">
@@ -61,13 +61,13 @@ export default function Footer() {
               Conectando profissionais, clientes e lojas para construir obras melhores em todo o Brasil.
             </p>
             <div className="mt-6 flex items-center gap-3" aria-label="Redes sociais OneClickObra">
-              <a href="https://wa.me/5567996936753" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#6E7F6B]/20 bg-[#13262A] text-[#6E7F6B] transition hover:border-[#6E7F6B]/50 hover:bg-[#6E7F6B] hover:text-[#0B1917]">
+              <a href="https://wa.me/5567996936753" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#00D09C]/20 bg-[#1B302C] text-[#00D09C] transition hover:border-[#00D09C]/50 hover:bg-[#00D09C] hover:text-[#0B1917]">
                 <MessageCircle size={19} strokeWidth={2} />
               </a>
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-[#13262A] text-white transition hover:border-[#6E7F6B]/50 hover:text-[#6E7F6B]">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-[#1B302C] text-white transition hover:border-[#00D09C]/50 hover:text-[#00D09C]">
                 <Instagram size={19} strokeWidth={2} />
               </a>
-              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-[#13262A] text-white transition hover:border-[#6E7F6B]/50 hover:text-[#6E7F6B]">
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-[#1B302C] text-white transition hover:border-[#00D09C]/50 hover:text-[#00D09C]">
                 <Facebook size={19} strokeWidth={2} />
               </a>
             </div>
@@ -79,7 +79,7 @@ export default function Footer() {
               <ul className="mt-5 space-y-3">
                 {column.links.map((link) => (
                   <li key={link.label}>
-                    <button type="button" onClick={() => handleNav(link.page)} className="text-sm text-white/85 transition hover:text-[#6E7F6B]">
+                    <button type="button" onClick={() => handleNav(link.page)} className="text-sm text-white/85 transition hover:text-[#00D09C]">
                       {link.label}
                     </button>
                   </li>
@@ -92,7 +92,7 @@ export default function Footer() {
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#94A3B8] sm:flex-row">
           <p>© 2026 OneClickObra. Todos os direitos reservados.</p>
           <div className="flex items-center gap-2">
-            <Mail size={14} className="text-[#6E7F6B]" />
+            <Mail size={14} className="text-[#00D09C]" />
             <span>contato@oneclickobra.com.br</span>
           </div>
         </div>

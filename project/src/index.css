@@ -31,11 +31,11 @@
   }
 
   :root {
-    --color-forest: #263026;
+    --color-forest: #1B302C;
     --color-terracotta: #9E472A;
-    --color-sage-cta: #6E7F6B;
-    --color-sage-hover: #4A5848;
-    --color-teak-accent: #9E5B32;
+    --color-mint-cta: #00D09C;
+    --color-mint-hover: #059669;
+    --color-gold-accent: #D97706;
     --color-cream-bg: #F5F2EB;
     --color-cream-card: #FFFDF9;
 
@@ -45,17 +45,17 @@
     --oco-border: #D8CEBE;
     --oco-primary: #9E472A;
     --oco-primary-hover: #7D351E;
-    --oco-secondary: #263026;
+    --oco-secondary: #1B302C;
     --oco-wood: #5C3824;
     --oco-oak: #C8A878;
-    --oco-bronze: #B88A44;
+    --oco-bronze: #D97706;
     --oco-ink: #1E1E1E;
 
     /* Aliases de compatibilidade amadeirados */
     --oco-cream: #F5F2EB;
     --oco-cream-soft: #FFFDF9;
     --oco-cream-warm: #F5F2EB;
-    --oco-navy: #263026;
+    --oco-navy: #1B302C;
     --oco-charcoal: #1E1E1E;
     --oco-orange: #9E472A;
   }
@@ -79,9 +79,9 @@ main button[class*="rounded"][class*="border"] {
 main article:nth-child(4n + 1),
 main a[class*="rounded"][class*="border"]:nth-child(4n + 1),
 main button[class*="rounded"][class*="border"]:nth-child(4n + 1) {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F1F4F0 100%);
-  border: 1px solid rgba(110, 127, 107, 0.38);
-  --platform-card-accent: #6E7F6B;
+  background: linear-gradient(180deg, #FFFFFF 0%, #ECFDF5 100%);
+  border: 1px solid rgba(0, 208, 156, 0.35);
+  --platform-card-accent: #00D09C;
 }
 
 main article:nth-child(4n + 2),
@@ -89,7 +89,7 @@ main a[class*="rounded"][class*="border"]:nth-child(4n + 2),
 main button[class*="rounded"][class*="border"]:nth-child(4n + 2) {
   background: linear-gradient(180deg, #FFFFFF 0%, #F0F5F4 100%);
   border: 1px solid rgba(27, 48, 44, 0.30);
-  --platform-card-accent: #263026;
+  --platform-card-accent: #1B302C;
 }
 
 main article:nth-child(4n + 3),
@@ -121,21 +121,21 @@ main button[class*="rounded"][class*="border"]:active {
 main article svg,
 main a[class*="rounded"][class*="border"] svg,
 main button[class*="rounded"][class*="border"] svg {
-  color: var(--platform-card-accent, #6E7F6B);
+  color: var(--platform-card-accent, #00D09C);
 }
 
 main article [class*="rounded-full"],
 main a[class*="rounded"][class*="border"] [class*="rounded-full"],
 main button[class*="rounded"][class*="border"] [class*="rounded-full"] {
-  border-color: color-mix(in srgb, var(--platform-card-accent, #6E7F6B) 35%, transparent);
-  color: var(--platform-card-accent, #6E7F6B);
+  border-color: color-mix(in srgb, var(--platform-card-accent, #00D09C) 35%, transparent);
+  color: var(--platform-card-accent, #00D09C);
 }
 
 main article.dark-platform-card,
 main article.dark-platform-card:nth-child(n) {
-  background: #13262A;
+  background: #1B302C;
   border: 1px solid rgba(16, 185, 129, 0.25);
-  --platform-card-accent: #6E7F6B;
+  --platform-card-accent: #00D09C;
   color: #FFFFFF;
 }
 

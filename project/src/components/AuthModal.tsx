@@ -400,7 +400,7 @@ export default function AuthModal({
                             {SPECIALTIES.map((item) => {
                               const selected = specialties.includes(item);
                               return <button key={item} type="button" aria-pressed={selected} onClick={() => selectSpecialty(item)}
-                                className={`rounded-full border px-3 py-1.5 text-sm transition ${selected ? 'border-orange-500 bg-[#6E7F6B] text-[#0B1917]' : 'border-gray-200 bg-white text-gray-600 hover:border-orange-300'}`}>{item}</button>;
+                                className={`rounded-full border px-3 py-1.5 text-sm transition ${selected ? 'border-orange-500 bg-[#00D09C] text-[#0B1917]' : 'border-gray-200 bg-white text-gray-600 hover:border-orange-300'}`}>{item}</button>;
                             })}
                           </div>
                         </div>

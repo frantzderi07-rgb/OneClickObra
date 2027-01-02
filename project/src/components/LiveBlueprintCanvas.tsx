@@ -71,12 +71,12 @@ export default function LiveBlueprintCanvas({ onOpenSignup }: LiveBlueprintCanva
       <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:py-16 lg:px-8">
         {/* Coluna Esquerda: Headline Executiva & CTAs */}
         <div className="lg:col-span-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#B88A44]/50 bg-white px-4 py-1.5 text-xs font-semibold text-[#64748B] shadow-sm">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#D97706]/50 bg-white px-4 py-1.5 text-xs font-semibold text-[#64748B] shadow-sm">
             <Compass size={15} className="text-[#9E472A]" />
             <span>Planta Baixa Viva • Engenharia de Precisão</span>
           </div>
 
-          <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-[#263026] sm:text-4xl lg:text-[2.85rem] lg:leading-[1.12]">
+          <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-[#1B302C] sm:text-4xl lg:text-[2.85rem] lg:leading-[1.12]">
             Transforme o improviso da obra em{' '}
             <span className="text-[#9E472A]">engenharia de precisão.</span>
           </h1>
@@ -100,7 +100,7 @@ export default function LiveBlueprintCanvas({ onOpenSignup }: LiveBlueprintCanva
             <button
               type="button"
               onClick={() => onOpenSignup('client')}
-              className="inline-flex items-center gap-2 rounded-full bg-[#263026] px-6 py-3.5 text-sm font-semibold text-[#F5F2EB] shadow-md transition hover:bg-[#263026] active:scale-[0.98]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#1B302C] px-6 py-3.5 text-sm font-semibold text-[#F5F2EB] shadow-md transition hover:bg-[#1B302C] active:scale-[0.98]"
             >
               <Briefcase size={17} />
               <span>Quero Contratar</span>
@@ -111,10 +111,10 @@ export default function LiveBlueprintCanvas({ onOpenSignup }: LiveBlueprintCanva
           <div className="mt-8 rounded-2xl border border-[#D6CFC7] bg-white/90 p-4 shadow-sm backdrop-blur-sm">
             <div className="mb-2.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
               <span className="inline-flex items-center gap-1.5">
-                <Layers size={13} className="text-[#B88A44]" />
+                <Layers size={13} className="text-[#D97706]" />
                 Evolução do Projeto
               </span>
-              <span className="text-[#263026]">{Math.round(scrollProgress * 100)}% traçado</span>
+              <span className="text-[#1B302C]">{Math.round(scrollProgress * 100)}% traçado</span>
             </div>
 
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -125,7 +125,7 @@ export default function LiveBlueprintCanvas({ onOpenSignup }: LiveBlueprintCanva
                     key={stage.id}
                     className={`rounded-lg border px-2.5 py-1.5 text-center text-[11px] font-semibold transition-all duration-300 ${
                       active
-                        ? 'border-[#263026] bg-[#263026] text-[#F5F2EB]'
+                        ? 'border-[#1B302C] bg-[#1B302C] text-[#F5F2EB]'
                         : 'border-[#D6CFC7] bg-[#F5F2EB] text-[#64748B]'
                     }`}
                   >
@@ -155,7 +155,7 @@ export default function LiveBlueprintCanvas({ onOpenSignup }: LiveBlueprintCanva
             {/* Véu suave bege areia para integrar a planta vetorial com elegância */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#F5F2EB]/65 via-[#F5F2EB]/15 to-[#263026]/15"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#F5F2EB]/65 via-[#F5F2EB]/15 to-[#1B302C]/15"
             />
 
             {/* Planta Baixa SVG Vetorial animada (Fundação, Estrutura, Instalações, Acabamento) */}
@@ -183,7 +183,7 @@ export default function LiveBlueprintCanvas({ onOpenSignup }: LiveBlueprintCanva
                   y1="396"
                   x2="612"
                   y2="396"
-                  stroke="#263026"
+                  stroke="#1B302C"
                   strokeWidth="1.8"
                   className="oco-bp-draw"
                 />
@@ -204,7 +204,7 @@ export default function LiveBlueprintCanvas({ onOpenSignup }: LiveBlueprintCanva
                       y1="62"
                       x2={cx}
                       y2="408"
-                      stroke="#263026"
+                      stroke="#1B302C"
                       strokeWidth="0.7"
                       strokeDasharray="3 5"
                       opacity="0.55"
@@ -217,13 +217,13 @@ export default function LiveBlueprintCanvas({ onOpenSignup }: LiveBlueprintCanva
               <g style={{ opacity: layerOpacity(0.28, 0.6) }} className="transition-opacity duration-500">
                 <path
                   d="M78 300 V138 H340 V86 H560 V300"
-                  stroke="#263026"
+                  stroke="#1B302C"
                   strokeWidth="2.4"
                   className="oco-bp-draw"
                 />
                 <path
                   d="M210 300 V138 M340 300 V138 M470 300 V86"
-                  stroke="#263026"
+                  stroke="#1B302C"
                   strokeWidth="1.6"
                   className="oco-bp-draw"
                 />
@@ -232,7 +232,7 @@ export default function LiveBlueprintCanvas({ onOpenSignup }: LiveBlueprintCanva
                   y1="218"
                   x2="560"
                   y2="218"
-                  stroke="#263026"
+                  stroke="#1B302C"
                   strokeWidth="1.4"
                   className="oco-bp-draw"
                 />
@@ -284,7 +284,7 @@ export default function LiveBlueprintCanvas({ onOpenSignup }: LiveBlueprintCanva
                   x="320"
                   y="56"
                   textAnchor="middle"
-                  fill="#263026"
+                  fill="#1B302C"
                   fontSize="10"
                   fontWeight="700"
                   fontFamily="Inter, sans-serif"
@@ -293,25 +293,25 @@ export default function LiveBlueprintCanvas({ onOpenSignup }: LiveBlueprintCanva
                 </text>
 
                 {/* Moldura técnica de canto */}
-                <path d="M22 46 V22 H46" stroke="#B88A44" strokeWidth="2.2" />
-                <path d="M618 46 V22 H594" stroke="#B88A44" strokeWidth="2.2" />
-                <path d="M22 394 V418 H46" stroke="#B88A44" strokeWidth="2.2" />
-                <path d="M618 394 V418 H594" stroke="#B88A44" strokeWidth="2.2" />
+                <path d="M22 46 V22 H46" stroke="#D97706" strokeWidth="2.2" />
+                <path d="M618 46 V22 H594" stroke="#D97706" strokeWidth="2.2" />
+                <path d="M22 394 V418 H46" stroke="#D97706" strokeWidth="2.2" />
+                <path d="M618 394 V418 H594" stroke="#D97706" strokeWidth="2.2" />
               </g>
             </svg>
 
             {/* Selo Flutuante 1: Perfis Verificados */}
             <div className="absolute left-4 top-5 inline-flex items-center gap-2 rounded-xl border border-[#D6CFC7] bg-white/95 px-3.5 py-2 shadow-md backdrop-blur-sm">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F5F2EB] text-[#263026]">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F5F2EB] text-[#1B302C]">
                 <ShieldCheck size={16} />
               </span>
-              <span className="text-xs font-semibold text-[#263026] sm:text-sm">
+              <span className="text-xs font-semibold text-[#1B302C] sm:text-sm">
                 Perfis Verificados
               </span>
             </div>
 
             {/* Selo Flutuante 2: Vagas e Obras Ativas */}
-            <div className="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-xl border border-[#D6CFC7] bg-[#263026]/95 px-4 py-2.5 shadow-md backdrop-blur-sm">
+            <div className="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-xl border border-[#D6CFC7] bg-[#1B302C]/95 px-4 py-2.5 shadow-md backdrop-blur-sm">
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#9E472A] text-[#F5F2EB]">
                 <Briefcase size={15} />
               </span>
