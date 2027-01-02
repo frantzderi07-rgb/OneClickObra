@@ -659,7 +659,7 @@ export default function DashboardPage() {
                                   onClick={() => setEditForm((prev) => ({ ...prev, specialties: selected
                                     ? prev.specialties.filter((item) => item !== specialty)
                                     : prev.specialties.length < 3 ? [...prev.specialties, specialty] : prev.specialties }))}
-                                  className={`rounded-full border px-3 py-1.5 text-sm ${selected ? 'border-orange-500 bg-[#00D09C] text-[#0B1917]' : 'border-gray-200 text-gray-600'}`}>{specialty}</button>;
+                                  className={`rounded-full border px-3 py-1.5 text-sm ${selected ? 'border-orange-500 bg-[#10B981] text-[#0B1917]' : 'border-gray-200 text-gray-600'}`}>{specialty}</button>;
                               })}
                             </div>
                           </div>

@@ -7,11 +7,11 @@ export default function NotFoundPage() {
   return (
     <section className="flex min-h-[70vh] items-center justify-center bg-[#F5F2EB] px-4 py-16">
       <div className="w-full max-w-xl rounded-3xl border border-stone-200 bg-[#FFFDF9] p-8 text-center shadow-sm sm:p-10">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#00D09C]/10 text-[#00D09C]">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#10B981]/10 text-[#10B981]">
           <Compass size={32} />
         </div>
 
-        <p className="mt-5 text-xs font-extrabold uppercase tracking-widest text-[#00D09C]">
+        <p className="mt-5 text-xs font-extrabold uppercase tracking-widest text-[#10B981]">
           Erro 404
         </p>
         <h1 className="mt-2 font-display text-2xl font-extrabold text-navy-900 sm:text-3xl">
@@ -26,7 +26,7 @@ export default function NotFoundPage() {
           <button
             type="button"
             onClick={() => navigate({ name: 'home' })}
-            className="inline-flex items-center gap-2 rounded-full bg-[#00D09C] px-6 py-3 text-sm font-semibold text-[#0B1917] shadow-sm transition hover:bg-[#9E472A]"
+            className="inline-flex items-center gap-2 rounded-full bg-[#10B981] px-6 py-3 text-sm font-semibold text-[#0B1917] shadow-sm transition hover:bg-[#059669]"
           >
             <ArrowLeft size={16} />
             <span>Voltar ao início</span>
@@ -35,7 +35,7 @@ export default function NotFoundPage() {
           <button
             type="button"
             onClick={() => navigate({ name: 'professionals' })}
-            className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-[#FFFDF9] px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-[#00D09C]/60"
+            className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-[#FFFDF9] px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-[#10B981]/60"
           >
             <Search size={16} />
             <span>Buscar profissionais</span>
@@ -44,7 +44,7 @@ export default function NotFoundPage() {
           <button
             type="button"
             onClick={() => navigate({ name: 'tools' })}
-            className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-[#FFFDF9] px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-[#00D09C]/60"
+            className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-[#FFFDF9] px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-[#10B981]/60"
           >
             <HardHat size={16} />
             <span>Ferramentas da obra</span>

@@ -287,7 +287,7 @@ export default function HowItWorksInteractive({ onNavigate }: HowItWorksInteract
                   <button
                     type="button"
                     onClick={() => handleAction(store.badge === 'Melhor Preço ✓' ? 'contratar' : 'cadastro')}
-                    className="mt-4 w-full rounded-full bg-[#00D09C] px-4 py-2.5 text-sm font-bold text-[#0B1917] transition hover:bg-[#9E472A]"
+                    className="mt-4 w-full rounded-full bg-[#10B981] px-4 py-2.5 text-sm font-bold text-[#0B1917] transition hover:bg-[#059669]"
                   >
                     {store.badge === 'Melhor Preço ✓' ? 'Contratar loja →' : 'Solicitar cotação →'}
                   </button>
@@ -312,7 +312,7 @@ export default function HowItWorksInteractive({ onNavigate }: HowItWorksInteract
           <button
             type="button"
             onClick={() => handleAction(currentScenario.targetRoute)}
-            className="rounded-full bg-[#00D09C] px-5 py-3 text-sm font-bold text-[#0B1917] transition hover:bg-[#9E472A]"
+            className="rounded-full bg-[#10B981] px-5 py-3 text-sm font-bold text-[#0B1917] transition hover:bg-[#059669]"
           >
             {currentScenario.ctaLabel}
           </button>
